@@ -16,17 +16,18 @@
         <?php endif; ?>
 
         <div id="primary" class="content-area">
-          <main id="main" class="site-main">
+          <main id="main" class="site-main my-3">
+
+            <h1 class="text-uppercase">Store Directory</h1>
 
             <?php 
               $wpb_all_query = new WP_Query (
                 array (
-                  'post_type'=>'post', 
-                  'post_status'=>'publish', 
-                  'category_name'=>'store', 
-                  'order'=>'ASC',
-                  'orderby'=>'title',
-                  'posts_per_page'=>-1,
+                  'post_type' => 'store', 
+                  'post_status' => 'publish', 
+                  'order' => 'ASC',
+                  'orderby' => 'title',
+                  'posts_per_page' => -1,
                 )
               ); 
             ?>
@@ -38,15 +39,24 @@
               <!-- the loop -->
               <?php while ($wpb_all_query->have_posts()): 
                 $wpb_all_query->the_post(); 
-                $post_category = get_the_category();
+                $category = get_field ('store_category');
+                $image = get_field ('store_logo');
+                $address = get_field ('store_address');
+                $phone = get_field ('store_phone');
+                $website = get_field ('store_website');
               ?>
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 mb-4">
-                <a href="<?php the_permalink(); ?>">
-                  <div class="p-3 rounded-lg shadow h-100 d-flex flex-column" data-category="<?php echo $post_category[0]->slug; ?>">
-                    <h5><b><?php the_title(); ?></b></h5>
+                <div class="p-3 rounded-lg shadow h-100 d-flex flex-column" data-category="<?php echo $category; ?>">
+                  <div class="flex-grow-1 d-flex align-items-center"><?php if ($image): ?><a href="<?php the_permalink(); ?>"><img class="img-fluid mb-2" src="<?php echo $image['url']; ?>"></a><?php endif; ?></div>
+                  <div class="flex-grow-0">
+                    <div><a href="<?php the_permalink(); ?>"><b><?php the_title(); ?></b></a></div>
+                    <div class="text-muted"><small><?php echo $address; ?></small></div>
+                    <div class="text-muted"><small><?php if ($phone) { echo $phone; } ?></small></div>
+                    <div class="text-muted"><?php if ($website): ?><a target="_blank" href="<?php echo $website; ?>"><small>Visit website</small></a><?php else: ?>&nbsp;<?php endif; ?></div>
                   </div>
-                </a>
+                </div>                
               </div>
+              <?php wp_reset_query(); ?>
               <?php endwhile; ?>
               <!-- end of the loop -->
 

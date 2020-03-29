@@ -339,6 +339,11 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   border-left-color: inherit;
 }
 
+.wh-logo-store {
+  max-width: 9rem;
+  max-height: 9rem;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/

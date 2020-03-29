@@ -21,9 +21,8 @@
             <?php 
               $wpb_all_query = new WP_Query (
                 array (
-                  'post_type'=>'post', 
+                  'post_type'=>'promotion', 
                   'post_status'=>'publish', 
-                  'category_name'=>'promotions', 
                   'posts_per_page'=>-1,
                 )
               ); 

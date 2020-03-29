@@ -21,9 +21,8 @@
             <?php 
               $wpb_all_query = new WP_Query (
                 array (
-                  'post_type'=>'post', 
+                  'post_type'=>'event', 
                   'post_status'=>'publish', 
-                  'category_name'=>'events', 
                   'posts_per_page'=>-1,
                 )
               ); 
