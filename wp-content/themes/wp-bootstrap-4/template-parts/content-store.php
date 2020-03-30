@@ -15,6 +15,7 @@ $logo = get_field ('store_logo');
 $address = get_field ('store_address');
 $phone = get_field ('store_phone');
 $website = get_field ('store_website');
+$voucher = get_field ('store_accept_sunvoucher');
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card mt-3r' ); ?>>
@@ -25,7 +26,8 @@ $website = get_field ('store_website');
 		<?php endif; ?>
 		<header class="entry-header">
       <?php if ($logo): ?><img class="img-fluid mb-3 wh-logo-store" src="<?php echo $logo['url']; ?>"><?php endif; ?>
-      <div class="text-muted"><small><?php echo $category['label']; ?></small></div>
+			<?php if (count($voucher) > 0 && $voucher[0]['value'] === "Yes"): ?>(Sun Plaza voucher accepted)<?php endif; ?>
+      <div class="text-muted"><?php echo $category['label']; ?></div>
 			<?php
 			if ( is_singular() ) :
 				the_title( '<h1 class="entry-title card-title h2 my-0">', '</h1>' );
@@ -33,7 +35,7 @@ $website = get_field ('store_website');
 				the_title( '<h2 class="entry-title card-title h3 my-0"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark" class="text-dark">', '</a></h2>' );
       endif;
       ?>
-      <div class="text-muted"><small><?php echo $address; ?></small></div>
+      <div class="text-muted"><?php echo $address; ?></div>
       <?php
 
 			if ( 'post' === get_post_type() ) : ?>

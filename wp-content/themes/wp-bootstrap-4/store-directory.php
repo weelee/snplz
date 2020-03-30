@@ -18,8 +18,6 @@
         <div id="primary" class="content-area">
           <main id="main" class="site-main my-3">
 
-            <h1 class="text-uppercase">Store Directory</h1>
-
             <?php 
               $wpb_all_query = new WP_Query (
                 array (
@@ -34,6 +32,24 @@
 
             <?php if ($wpb_all_query->have_posts()): ?>
 
+              <?php
+              while ( have_posts() ) : the_post();
+
+                get_template_part( 'template-parts/content', get_post_type() );
+
+                the_post_navigation(array(
+                        'prev_text' => esc_html__( '&laquo; Previous Post', 'wp-bootstrap-4' ),
+                        'next_text' => esc_html__( 'Next Post &raquo;', 'wp-bootstrap-4' ),
+                    ) );
+
+                // If comments are open or we have at least one comment, load up the comment template.
+                if ( comments_open() || get_comments_number() ) :
+                  comments_template();
+                endif;
+
+              endwhile; // End of the loop.
+              ?>
+
             <div class="row my-4">
 
               <!-- the loop -->
@@ -46,7 +62,7 @@
                 $website = get_field ('store_website');
               ?>
               <div class="col-12 col-sm-6 col-md-4 col-xl-3 mb-4">
-                <div class="p-3 rounded-lg shadow h-100 d-flex flex-column" data-category="<?php echo $category; ?>">
+                <div class="p-3 bg-white rounded-lg shadow h-100 d-flex flex-column" data-category="<?php echo $category['value']; ?>">
                   <div class="flex-grow-1 d-flex align-items-center"><?php if ($image): ?><a href="<?php the_permalink(); ?>"><img class="img-fluid mb-2" src="<?php echo $image['url']; ?>"></a><?php endif; ?></div>
                   <div class="flex-grow-0">
                     <div><a href="<?php the_permalink(); ?>"><b><?php the_title(); ?></b></a></div>

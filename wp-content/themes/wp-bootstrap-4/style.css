@@ -344,6 +344,11 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   max-height: 9rem;
 }
 
+.wh-logo-store-small {
+  max-width: 5rem;
+  max-height: 5rem;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
