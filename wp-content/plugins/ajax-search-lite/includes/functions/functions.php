@@ -560,20 +560,31 @@ if (!function_exists("wpdreams_ismobile")) {
     return $is_mobile;
   }
 }
-if (!function_exists("current_page_url")) {  
-  function current_page_url() {
-  	$pageURL = 'http';
-  	if( isset($_SERVER["HTTPS"]) ) {
-  		if ($_SERVER["HTTPS"] == "on") {$pageURL .= "s";}
-  	}
-  	$pageURL .= "://";
-  	if ($_SERVER["SERVER_PORT"] != "80") {
-  		$pageURL .= $_SERVER["SERVER_NAME"].":".$_SERVER["SERVER_PORT"].$_SERVER["REQUEST_URI"];
-  	} else {
-  		$pageURL .= $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-  	}
-  	return $pageURL;
-  }  
+if (!function_exists("wd_current_page_url")) {
+    /**
+     * Returns the current page url
+     *
+     * @return string
+     */
+    function wd_current_page_url() {
+        $pageURL = 'http';
+
+        $port = !empty($_SERVER["SERVER_PORT"]) ? $_SERVER["SERVER_PORT"] : 80;
+
+        $server_name = !empty($_SERVER["SERVER_NAME"]) ? $_SERVER["SERVER_NAME"] : "";
+        $server_name = empty($server_name) && !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : $server_name;
+
+        if( isset($_SERVER["HTTPS"]) ) {
+            if ($_SERVER["HTTPS"] == "on") {$pageURL .= "s";}
+        }
+        $pageURL .= "://";
+        if ($port != "80") {
+            $pageURL .= $server_name.":".$port.$_SERVER["REQUEST_URI"];
+        } else {
+            $pageURL .= $server_name.$_SERVER["REQUEST_URI"];
+        }
+        return $pageURL;
+    }
 } 
 if (!function_exists("wpdreams_hex2rgb")) {  
   function wpdreams_hex2rgb($color)
@@ -662,19 +673,38 @@ if (!function_exists("setval_or_getoption")) {
   }  
 }
 
-if (!function_exists("wpdreams_get_image_from_content")) {
+if (!function_exists("asl_get_image_from_content")) {
     /**
      * Gets an image from the HTML content
      *
      * @param $content
      * @param int $number
+     * @param array|string $exclude
      * @return bool|string
      */
-    function wpdreams_get_image_from_content($content, $number = 0) {
+    function asl_get_image_from_content($content, $number = 0, $exclude = array()) {
         if ($content == "" || !class_exists('domDocument'))
             return false;
 
-        $dom = new domDocument;
+        // The arguments expects 1 as the first image, while it is the 0th
+        $number = intval($number) - 1;
+        $number = $number < 0 ? 0 : $number;
+
+        if ( !is_array($exclude) ) {
+            $exclude = strval($exclude);
+            $exclude = explode(',', $exclude);
+        }
+        foreach ( $exclude as $k => &$v ) {
+            $v = trim($v);
+            if ( $v == '' ) {
+                unset($exclude[$k]);
+            }
+        }
+
+		$attributes = array('src', 'data-src-fg');
+		$im = false;
+
+        $dom = new domDocument();
         if ( function_exists('mb_convert_encoding') )
             @$dom->loadHTML(mb_convert_encoding($content, 'HTML-ENTITIES', 'UTF-8'));
         else
@@ -682,11 +712,21 @@ if (!function_exists("wpdreams_get_image_from_content")) {
         $dom->preserveWhiteSpace = false;
         @$images = $dom->getElementsByTagName('img');
         if ($images->length > 0) {
-            if ($images->length > $number) {
-                $im = $images->item($number)->getAttribute('src');
-            } else {
-                $im = $images->item(0)->getAttribute('src');
-            }
+			$get = $images->length > $number ? $number : 0;
+			for ($i=$get;$i<$images->length;$i++) {
+                foreach ( $attributes as $att ) {
+                    $im = $images->item($i)->getAttribute($att);
+                    if ( !empty($im) )
+                        break;
+                }
+				foreach ( $exclude as $ex ) {
+					if ( strpos($im, $ex) !== false ) {
+					    $im = '';
+						continue 2;
+					}
+				}
+				break;
+			}
             return $im;
         } else {
             return false;
@@ -735,7 +775,7 @@ if (!function_exists("wpdreams_on_backend_post_editor")) {
      * @return bool
      */
     function wpdreams_on_backend_post_editor() {
-        $current_url = current_page_url();
+        $current_url = wd_current_page_url();
         return (strpos($current_url, 'post-new.php')!==false ||
             strpos($current_url, 'post.php')!==false);
     }

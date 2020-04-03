@@ -126,6 +126,69 @@ if (!class_exists("WD_ASL_StyleSheets_Action")) {
                 div.asl_m.asl_w .probox {border: none !important;}
                 ";
             }
+            if ( intval($asl_options['v_res_column_count']) > 1 ) {
+                // Columns specific
+                self::$inline_css .= "
+                div.asl_r.asl_w.vertical .resdrg {
+                    display: flex;
+                    flex-wrap: wrap;
+                }
+                div.asl_r.asl_w.vertical .results .item {
+                    min-width: ". $asl_options['v_res_column_min_width'] . ";
+                    width: " . floor( 100 / intval($asl_options['v_res_column_count']) - 1 ) . "%;
+                    flex-grow: 1;
+                    box-sizing: border-box;
+                    border-radius: 0;
+                }
+                @media only screen and (min-width: 641px) and (max-width: 1024px) {
+                    div.asl_r.asl_w.vertical .results .item {
+                        min-width: ". $asl_options['v_res_column_min_width_tablet'] . ";
+                    }
+                }
+                @media only screen and (max-width: 640px) {
+                    div.asl_r.asl_w.vertical .results .item {
+                        min-width: ". $asl_options['v_res_column_min_width_phone'] . ";
+                    }
+                }
+                ";
+            } else {
+                // Spacer, if there are no columns
+                self::$inline_css .= "
+                div.asl_r.asl_w.vertical .results .item::after {
+                    display: block;
+                    position: absolute;
+                    bottom: 0;
+                    content: '';
+                    height: 1px;
+                    width: 100%;
+                    background: #D8D8D8;
+                }
+                div.asl_r.asl_w.vertical .results .item.asp_last_item::after {
+                    display: none;
+                }
+                ";
+            }
+
+            if ( !empty($asl_options['box_width_tablet']) && $asl_options['box_width'] != $asl_options['box_width_tablet'] ) {
+                self::$inline_css .= "
+                    @media only screen and (min-width: 641px) and (max-width: 1024px) {
+                        div.asl_w.asl_m {
+                            width: ".$asl_options['box_width_tablet']." !important;
+                        }
+                    }
+                ";
+            }
+
+            if ( !empty($asl_options['box_width_tablet']) && $asl_options['box_width'] != $asl_options['box_width_phone'] ) {
+                self::$inline_css .= "
+                    @media only screen and (max-width: 640px) {
+                        div.asl_w.asl_m {
+                            width: ".$asl_options['box_width_phone']." !important;
+                        }
+                    }
+                ";
+            }
+
             if ( $asl_options['custom_css'] != '' && base64_decode($asl_options['custom_css'], true) == true ) {
                 self::$inline_css .= ' ' . stripcslashes( base64_decode($asl_options['custom_css']) );
             }

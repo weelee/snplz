@@ -26,7 +26,7 @@ function asl_do_init_options() {
         // CSS JS
         'js_source' => "min",
         'js_init' => "dynamic",
-        'load_mcustom_js' => 'yes',
+        'load_scroll_js' => 'yes',
         'js_fix_duplicates' => 1,
         "detect_ajax" => 0,
         "js_retain_popstate" => 0,
@@ -86,6 +86,7 @@ function asl_do_init_options() {
         'image_bg_color' => "#FFFFFF",
         'image_width' => 70,
         'image_height' => 70,
+        'image_parser_image_number' => 1,
 
         'image_crop_location' => 'c',
         'image_crop_location_selects' => array(
@@ -160,6 +161,8 @@ function asl_do_init_options() {
         /* Layout Options */
         // Box layout
         'box_width' => "100%",
+        'box_width_tablet' => '100%',
+        'box_width_phone' => '100%',
         'box_margin' => "||0px||0px||0px||0px||",
         'box_font' => 'Open Sans',
         'override_bg' => 0,
@@ -185,6 +188,12 @@ function asl_do_init_options() {
         'resultsmargintop' => '12px',
 
         'v_res_max_height' => 'none',
+
+        'v_res_column_count' => 1,
+        'v_res_column_min_width' => '200px',
+        'v_res_column_min_width_tablet' => '200px',
+        'v_res_column_min_width_phone' => '200px',
+
         'defaultsearchtext' => 'Search here..',
         'showmoreresults' => 0,
         'showmoreresultstext' => 'More results...',
@@ -274,6 +283,27 @@ function asl_decode_params( $params ) {
         }
     }
     return $params;
+}
+
+function asl_reset_option($key, $global = false) {
+    if ( isset(wd_asl()->o[$key], wd_asl()->o[$key . '_def']) ) {
+        wd_asl()->o[$key] = wd_asl()->o[$key . '_def'];
+        asl_save_option($key, $global);
+    }
+}
+
+/*
+ * Updates the option value from the wd_asl()->o[key] array to the database
+ */
+function asl_save_option($key, $global = false) {
+    if ( !isset(wd_asl()->o[$key]) )
+        return false;
+
+    if ( $global ) {
+        return update_site_option($key, wd_asl()->o[$key]);
+    } else {
+        return update_option($key, wd_asl()->o[$key]);
+    }
 }
 
 asl_do_init_options();

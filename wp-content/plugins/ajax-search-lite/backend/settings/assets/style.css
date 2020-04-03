@@ -243,24 +243,46 @@ Generic classes
 #wpdreams input,
 #wpdreams textarea,
 #wpdreams select {
-  border: 1px solid #E5E5E5;
-  box-shadow: none;
-  height: auto;
-  margin: 0 5px;
-  outline: 0 none;
-  padding: 3px;
-  width: 200px;
+    border: 1px solid #E5E5E5;
+    box-shadow: none;
+    height: auto;
+    margin: 0 5px;
+    outline: 0 none;
+    padding: 3px;
+    width: 200px;
+    line-height: initial;
+    border-radius: unset;
+    min-height: auto;
 }
 
-#wpdreams select {
-  width: auto;
-  max-width: 200px;
+#wpdreams select:not([multiple]) {
+    width: auto;
+    max-width: 200px;
+    -webkit-appearance: menulist;
+    padding: 2px;
 }
 
 #wpdreams input[type=checkbox],
 #wpdreams input[type=radio] {
   width: auto;
   height: 16px;
+}
+
+#wpdreams .wpdreamsTextSmall .wpd-txt-small-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+#wpdreams .wpdreamsTextSmall .wpd-txt-small-icon.wpd-txt-small-icon-desktop {
+    background: url(icons/icon-desktop.png) no-repeat center;
+}
+#wpdreams .wpdreamsTextSmall .wpd-txt-small-icon.wpd-txt-small-icon-tablet {
+   background: url(icons/icon-tablet.png) no-repeat 3px 0;
+}
+#wpdreams .wpdreamsTextSmall .wpd-txt-small-icon.wpd-txt-small-icon-phone {
+    background: url(icons/icon-phone.png) no-repeat 5px 0;
 }
 
 #wpdreams .wpdreamsTextSmall input,
@@ -706,6 +728,18 @@ Generic classes
 
 #wpdreams .item.item-flex-nogrow > div:first-child {
   flex-grow: 1;
+}
+
+#wpdreams .item.item-flex-wrap {
+    flex-wrap: wrap;
+}
+
+#wpdreams .item .item-flex-100 {
+    min-width: 100%;
+    flex-wrap: wrap;
+    flex-basis: auto;
+    flex-grow: 1 !important;
+    box-sizing: border-box;
 }
 
 

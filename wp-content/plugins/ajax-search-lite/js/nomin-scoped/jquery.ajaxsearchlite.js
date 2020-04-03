@@ -52,10 +52,10 @@
             $this.cleanUp();
             $this.n.textAutocomplete.val('');
             $this.o.resultitemheight = parseInt($this.o.resultitemheight);
-            $this.scroll = new Object();
+            $this.scroll = {};
             $this.savedScrollTop = 0;   // Save the window scroll on IOS devices
             $this.savedContainerTop = 0;
-            $this.is_scroll = typeof $.fn.mCustScr != "undefined";
+            $this.is_scroll =  typeof asl_SimpleBar != "undefined";
             // Force noscroll on minified version
             if ( typeof ASL.scrollbar != "undefined" && ASL.scrollbar == 0 )
                 $this.is_scroll = false;
@@ -216,46 +216,13 @@
         createVerticalScroll: function () {
             var $this = this;
 
-            if ( $this.is_scroll ) {
-                $this.scroll = $this.n.results.mCustScr({
-                    contentTouchScroll: true,
-                    scrollButtons: {
-                        enable: true
-                    },
-                    callbacks: {
-                        onScroll: function () {
-                            if (isMobile()) return;
-                            var top = parseInt($('.mCSBap_container', $this.n.results).position().top);
-                            var children = $('.mCSBap_container .resdrg').children();
-                            var overall = 0;
-                            var prev = 3000;
-                            var diff = 4000;
-                            var s_diff = 10000;
-                            var s_overall = 10000;
-                            var $last = null;
-                            children.each(function () {
-                                diff = Math.abs((Math.abs(top) - overall));
-                                if (diff < prev) {
-                                    s_diff = diff;
-                                    s_overall = overall;
-                                    $last = $(this);
-                                }
-                                overall += $(this).outerHeight(true);
-                                prev = diff;
-                            });
-                            if ($last.hasClass('group'))
-                                s_overall = s_overall + ($last.outerHeight(true) - $last.outerHeight(false));
-
-                            $this.scroll.mCustScr("scrollTo", $last, {
-                                scrollInertia: 200,
-                                callbacks: false
-                            });
-                        }
-                    }
-                });
-                // Accessibility for scroll buttons
-                $('a.mCSBap_buttonUp').text('Scroll up the results');
-                $('a.mCSBap_buttonDown').text('Scroll down the results');
+            if ( $this.is_scroll && typeof $this.scroll.recalculate === 'undefined' ) {
+                setTimeout(function(){
+                    $this.scroll = new asl_SimpleBar($this.n.results.get(0), {
+                        direction: $('body').hasClass('rtl') ? 'rtl' : 'ltr',
+                        autoHide: true
+                    });
+                }, 25);
             }
 
         },
@@ -462,41 +429,35 @@
                 }
 
                 if ($('.item', $this.n.resultsDiv).length > 0 && $this.n.resultsDiv.css('display') != 'none') {
-                    if (keycode == 40) {
+                    if ( keycode == 40 || keycode == 38 ) {
+                        if (keycode == 40) {
+                            $this.n.text.blur();
+                            if ($('.item.hovered', $this.n.resultsDiv).length == 0) {
+                                $('.item', $this.n.resultsDiv).first().addClass('hovered');
+                            } else {
+                                $('.item.hovered', $this.n.resultsDiv).removeClass('hovered').next('.item').addClass('hovered');
+                            }
+                        }
+                        if (keycode == 38) {
+                            $this.n.text.blur();
+                            if ($('.item.hovered', $this.n.resultsDiv).length == 0) {
+                                $('.item', $this.n.resultsDiv).last().addClass('hovered');
+                            } else {
+                                $('.item.hovered', $this.n.resultsDiv).removeClass('hovered').prev('.item').addClass('hovered');
+                            }
+                        }
                         e.stopPropagation();
                         e.preventDefault();
-                        $this.n.text.blur();
-
-                        if ($this.post != null) $this.post.abort();
-                        if ($('.item.hovered', $this.n.resultsDiv).length == 0) {
-                            $('.item', $this.n.resultsDiv).first().addClass('hovered');
-                        } else {
-                            $('.item.hovered', $this.n.resultsDiv).removeClass('hovered').next().next('.item').addClass('hovered');
+                        var $container = $this.is_scroll ? $( $this.scroll.getScrollElement() ) : $this.n.results;
+                        var $scrollTo = $this.n.resultsDiv.find('.resdrg .item.hovered');
+                        if ( $scrollTo.length == 0 ) {
+                            $scrollTo = $this.n.resultsDiv.children().first();
                         }
-                        if ($this.is_scroll) {
-                            $this.scroll.mCustScr("scrollTo", ".resdrg .item.hovered", {
-                                scrollInertia: 200,
-                                callbacks: false
-                            });
-                        }
-                    }
-                    if (keycode == 38) {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        $this.n.text.blur();
-
-                        if ($this.post != null) $this.post.abort();
-                        if ($('.item.hovered', $this.n.resultsDiv).length == 0) {
-                            $('.item', $this.n.resultsDiv).last().addClass('hovered');
-                        } else {
-                            $('.item.hovered', $this.n.resultsDiv).removeClass('hovered').prev().prev('.item').addClass('hovered');
-                        }
-                        if ($this.is_scroll) {
-                            $this.scroll.mCustScr("scrollTo", ".resdrg .item.hovered", {
-                                scrollInertia: 200,
-                                callbacks: false
-                            });
-                        }
+                        $container.animate({
+                            "scrollTop": $scrollTo.offset().top - $container.offset().top + $container.scrollTop()
+                        }, {
+                            "duration": 120
+                        });
                     }
 
                     // Trigger click on return key
@@ -986,8 +947,11 @@
                 }
             }
 
-            /*if (isMobile() && $this.o.mobile.hide_keyboard)
-                document.activeElement.blur();*/
+            if ( $this.is_scroll && typeof $this.scroll.recalculate !== 'undefined' ) {
+                setTimeout(function(){
+                    $this.scroll.recalculate();
+                }, 500);
+            }
 
             $this.resultsOpened = true;
         },
@@ -1059,44 +1023,41 @@
                     $this.n.results.css({
                         height: 30
                     });
-                    if ($this.is_scroll) {
-                        $this.scroll.mCustScr('update');
-                    }
                     $this.resize();
 
                     // Here now we have the correct item height values with the scrollbar enabled
                     var i = 0;
                     var h = 0;
+                    var final_h = 0;
+                    var highest = 0;
 
                     $this.n.items.each(function () {
                         h += $(this).outerHeight(true);
+                        if ($(this).outerHeight(true) > highest)
+                            highest = $(this).outerHeight(true);
                         i++;
                     });
+
+                    // Get an initial height based on the highest item x viewport
+                    final_h = highest * count;
+                    // Reduce the final height to the overall height if exceeds it
+                    if (final_h > h)
+                        final_h = h;
 
                     // Count the average height * viewport size
                     i = i < 1 ? 1 : i;
                     h = h / i * count;
 
                     $this.n.results.css({
-                        height: h
+                        height: final_h
                     });
                 }
 
-                window.sscroll = $this.scroll;
-
-                if ($this.is_scroll) {
-                    // Disable the scrollbar first, to avoid glitches
-                    $this.scroll.mCustScr('disable', true);
-
-                    // After making the changes trigger an update to re-enable
-                    $this.scroll.mCustScr('update');
-                }
                 // ..then all the other math stuff from the resize event
                 $this.resize();
-                if ($this.is_scroll) {
-                    // .. and finally scroll back to the first item nicely
-                    $this.scroll.mCustScr('scrollTo', 0);
-                }
+
+                // Mark the last item
+                $this.n.items.last().addClass('asp_last_item');
 
                 if ($this.o.highlight == 1) {
                     var wholew = (($this.o.highlightwholewords == 1) ? true : false);
@@ -1106,51 +1067,22 @@
             }
             $this.resize();
             if ($this.n.items.length == 0) {
-                var h = ($('.nores', $this.n.results).outerHeight(true) > ($this.o.resultitemheight) ? ($this.o.resultitemheight) : $('.nores', $this.n.results).outerHeight(true));
-                if ($this.is_scroll) {
-                    $this.n.results.css({
-                        height: 11110
-                    });
-                    $this.scroll.mCustScr('update');
-                    $this.n.results.css({
-                        height: 'auto'
-                    });
-                } else {
-                    $this.n.results.css({
-                        height: 'auto'
-                    });
-                }
-            }
-
-            if (!$this.is_scroll) {
                 $this.n.results.css({
-                    'overflowY': 'auto'
+                    height: 'auto'
                 });
             }
+
+            $this.n.results.css({
+                'overflowY': 'auto'
+            });
+
+            // Scroll to top
+            var $container = $this.is_scroll ? $($this.scroll.getScrollElement()) : $this.n.results;
+            $container.scrollTop(0);
 
             $this.addAnimation();
             $this.fixResultsPosition(true);
             $this.searching = false;
-        },
-
-        hideVerticalResults: function () {
-            var $this = this;
-
-            $this.disableMobileScroll = false;
-
-            $this.n.resultsDiv
-                .animate({
-                    opacity: 0,
-                    height: 0
-                }, {
-                    duration: 120,
-                    complete: function () {
-                        $(this).css({
-                            visibility: "hidden",
-                            display: "none"
-                        });
-                    }
-                });
         },
 
         addAnimation: function () {
@@ -1236,8 +1168,16 @@
             $this.n.searchsettings.removeClass($this.settAnim.hideClass).addClass($this.settAnim.showClass);
 
             if ($this.settScroll == null && ($this.is_scroll) ) {
-                $this.settScroll = $('.asl_sett_scroll', $this.n.searchsettings).mCustScr({
-                    contentTouchScroll: true
+                $this.settScroll = [];
+                $('.asl_sett_scroll', $this.n.searchsettings).each(function(i, o){
+                    var _this = this;
+                    // Small delay to fix a rendering issue
+                    setTimeout(function(){
+                        $this.settScroll[i] = new asl_SimpleBar($(_this).get(0), {
+                            direction: $('body').hasClass('rtl') ? 'rtl' : 'ltr',
+                            autoHide: true
+                        });
+                    }, 20);
                 });
             }
             $this.n.prosettings.data('opened', 1);

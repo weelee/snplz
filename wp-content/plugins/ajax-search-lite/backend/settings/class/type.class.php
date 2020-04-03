@@ -16,7 +16,10 @@ if (!class_exists("wpdreamsType")) {
         protected static $_instancenumber = 0;
         protected static $_errors = 0;
         protected static $_globalerrormsg = "Only integer values are accepted!";
-        protected $data;
+
+        protected $name, $label, $constraints, $errormsg, $defaultData, $newData, $isError;
+        protected $value;       // Contains only the value
+        protected $data;        // Contains everything passed (arguments and value), array or string
 
         function __construct($name, $label, $data, $constraints = null, $errormsg = "") {
             $this->name = $name;
@@ -25,6 +28,7 @@ if (!class_exists("wpdreamsType")) {
             $this->errormsg = $errormsg;
             $this->defaultData = $data; // Preserving constructor default data after posting
             $this->data = $data;
+            $this->value = is_array($this->data) && isset($this->data['value']) ? $this->data['value'] : $this->data;
             $this->isError = false;
             self::$_instancenumber++;
             $this->getType();
@@ -122,18 +126,19 @@ if (!class_exists("wpdreamsType")) {
          * Called in the constructor by default.
          *
          * Checks for errors when a new value was posted.
-         *
          */
         protected function getType() {
-            if (isset($_POST[$this->name])) {
+            if ( isset($_POST[$this->name]) ) {
                 if (!$this->checkData() || $this->getError()) {
                     /*errormessage*/
                     echo "<div class='errorMsg'>" . (($this->errormsg != "") ? $this->errormsg : self::$_globalerrormsg) . "</div>";
                 } else {
                     if (is_array($this->data) && isset($this->data['value'])) {
                         $this->data['value'] = $_POST[$this->name];
+                        $this->value = $this->data['value'];
                     } else {
                         $this->data = $_POST[$this->name];
+                        $this->value = $this->data;
                     }
                 }
             }
@@ -161,7 +166,7 @@ if (!class_exists("wpdreamsType")) {
          *
          * @return int
          */
-        static function getErrorNum() {
+        public static function getErrorNum() {
             return self::$_errors;
         }
     }

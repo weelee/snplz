@@ -117,7 +117,7 @@ if ( function_exists('qtranxf_getLanguage') ) {
         <fieldset class="asl_sett_scroll">
             <legend style="display: none;">Generic selectors</legend>
             <div class="asl_option_inner hiddend">
-                <input type='hidden' name='qtranslate_lang' id='qtranslate_lang'
+                <input type='hidden' name='qtranslate_lang' id='qtranslate_lang<?php echo $id; ?>'
                        value='<?php echo $qtr_lg; ?>'/>
             </div>
 

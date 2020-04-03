@@ -26,11 +26,30 @@ $themes = array(
     $params[$o->getName()] = $o->getData();
     ?>
 </div>
-<div class="item"><?php
-    $o = new wpdreamsTextSmall("box_width", __("Search Box width", "ajax-search-lite"), $sd['box_width']);
+<div class="item item-flex-nogrow item-flex-wrap wpd-isotopic-width">
+    <?php
+    $o = new wpdreamsTextSmall("box_width", __('Search box width', 'ajax-search-pro'), array(
+        'icon' => 'desktop',
+        'value' => $sd['box_width']
+    ));
+    $params[$o->getName()] = $o->getData();
+    $o = new wpdreamsTextSmall("box_width_tablet", '', array(
+        'icon' => 'tablet',
+        'value' => $sd['box_width_tablet']
+    ));
+    $params[$o->getName()] = $o->getData();
+    $o = new wpdreamsTextSmall("box_width_phone", '', array(
+        'icon' => 'phone',
+        'value' => $sd['box_width_phone']
+    ));
     $params[$o->getName()] = $o->getData();
     ?>
-    <p class="descMsg"><?php echo __("Include the unit as well, example: 10px or 1em or 90%", "ajax-search-lite"); ?></p>
+    <div class="descMsg item-flex-grow item-flex-100">
+        <?php echo sprintf(
+            __('Use with <a href="%s" target="_blank">CSS units</a> (like %s or %s or %s ..) Default: <strong>%s</strong>', 'ajax-search-lite'),
+            'https://www.w3schools.com/cssref/css_units.asp', '10px', '50%', 'auto', '100%'
+        ); ?>
+    </div>
 </div>
 <div class="item">
     <?php

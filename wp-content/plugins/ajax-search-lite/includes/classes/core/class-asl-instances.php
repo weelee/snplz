@@ -154,13 +154,17 @@ class WD_ASL_Instances {
             );
 
             $this->instances[$k]['id'] = $k;
-            if ( is_array($instance) )
+
+            if ( is_array($instance) ) {
+                $this->instances[$k]['raw_data'] = $this->decode_params($instance);
                 $this->instances[$k]['data'] = array_merge(
                     wd_asl()->options['asl_defaults'],
-                    $this->decode_params($instance)
+                    $this->instances[$k]['raw_data']
                 );
-            else
+            } else {
+                $this->instances[$k]['raw_data'] = wd_asl()->options['asl_defaults'];
                 $this->instances[$k]['data'] = wd_asl()->options['asl_defaults'];
+            }
         }
     }
 

@@ -56,13 +56,21 @@ class WD_ASL_Init {
      * Fix known backwards incompatibilities
      */
     public function backwards_compatibility_fixes() {
+
+        // 4.18.1
+        $comp = wd_asl()->o['asl_compatibility'];
+        if ( isset($comp['load_mcustom_js']) ) {
+            wd_asl()->o['asl_compatibility']['load_scroll_js'] = $comp['load_mcustom_js'];
+            unset( wd_asl()->o['asl_compatibility']['load_mcustom_js']);
+            asl_save_option('asl_compatibility');
+        }
+
         /*
          * - Get instances
          * - Check options
          * - Transition to new options based on old ones
          * - Save instances
          */
-
         foreach (wd_asl()->instances->get() as $si) {
             $sd = $si['data'];
 
@@ -125,6 +133,13 @@ class WD_ASL_Init {
                 unset($sd['searchinposts']);
             }
 
+            // ------------------------- 4.18.1 -----------------------------
+            // For non-existence checks use the raw_data array
+            if ( !isset($si['raw_data']['box_width_tablet']) ) {
+                $sd['box_width_tablet'] = $sd['box_width'];
+                $sd['box_width_phone'] = $sd['box_width'];
+            }
+
             // At the end, update
             wd_asl()->instances->update(0, $sd);
         }
@@ -169,7 +184,7 @@ class WD_ASL_Init {
         $js_source = $com_opt['js_source'];
 
         $load_in_footer = w_isset_def($performance_options['load_in_footer'], 1) == 1 ? true : false;
-        $load_mcustom = w_isset_def($com_opt['load_mcustom_js'], "yes") == "yes";
+        $load_mcustom = w_isset_def($com_opt['load_scroll_js'], "yes") == "yes";
 
         if ($js_source == 'nomin' || $js_source == 'nomin-scoped') {
             if ($js_source == "nomin-scoped") {
@@ -182,7 +197,7 @@ class WD_ASL_Init {
             wp_register_script('wpdreams-highlight', ASL_URL . 'js/' . $js_source . '/jquery.highlight.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-highlight');
             if ($load_mcustom) {
-                wp_register_script('wpdreams-scroll', ASL_URL . 'js/' . $js_source . '/jquery.mCustomScrollbar.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
+                wp_register_script('wpdreams-scroll', ASL_URL . 'js/' . $js_source . '/simplebar.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
                 wp_enqueue_script('wpdreams-scroll');
             }
             wp_register_script('wpdreams-ajaxsearchlite', ASL_URL . 'js/' . $js_source . '/jquery.ajaxsearchlite.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);

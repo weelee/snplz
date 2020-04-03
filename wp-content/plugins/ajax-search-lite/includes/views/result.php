@@ -17,8 +17,6 @@ defined('ABSPATH') or die("You can't access this file directly.");
  *      Object() $r - holding the result details
  *      Array[]  $s_options - holding the search options
  *
- * I DO NOT RECOMMEND PUTTING ANYTHING BEFORE OR AFTER THE
- * <div class='item'>..</div><div class="asl_spacer"></div> structure
  *
  * You can leave empty lines for better visibility, they are cleared before output.
  *
@@ -88,4 +86,3 @@ defined('ABSPATH') or die("You can't access this file directly.");
     <?php do_action('asl_res_vertical_end_item'); ?>
 
 </div>
-<div class="asl_spacer"></div>

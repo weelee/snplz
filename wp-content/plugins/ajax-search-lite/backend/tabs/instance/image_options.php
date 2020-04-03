@@ -123,6 +123,13 @@
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
+    <div class="item">
+        <?php
+        $o = new wpdreamsTextSmall('image_parser_image_number', 'Image number the parser should get from the fields',
+            $sd['image_parser_image_number']);
+        $params[$o->getName()] = $o->getData();
+        ?>
+    </div>
 </fieldset>
 <div class="item">
     <input type="hidden" name='asl_submit' value=1 />

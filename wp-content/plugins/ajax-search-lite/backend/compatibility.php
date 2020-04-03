@@ -84,12 +84,12 @@ if (ASL_DEMO) $_POST = null;
             </div>
             <div class="item">
                 <?php
-                $o = new wpdreamsCustomSelect("load_mcustom_js", "Load the scrollbar script?", array(
+                $o = new wpdreamsCustomSelect("load_scroll_js", "Load the scrollbar script?", array(
                         'selects'=>array(
                             array('option'=>'Yes', 'value'=>'yes'),
                             array('option'=>'No', 'value'=>'no')
                         ),
-                        'value'=>$com_options['load_mcustom_js']
+                        'value'=>$com_options['load_scroll_js']
                     )
                 );
                 $params[$o->getName()] = $o->getData();
@@ -162,7 +162,7 @@ if (ASL_DEMO) $_POST = null;
                 // CSS and JS
                 "js_source" => $_POST['js_source'],
                 "js_init" => $_POST['js_init'],
-                "load_mcustom_js" => $_POST['load_mcustom_js'],
+                "load_scroll_js" => $_POST['load_scroll_js'],
                 "detect_ajax" => $_POST['detect_ajax'],
                 "js_retain_popstate" => $_POST['js_retain_popstate'],
                 'js_fix_duplicates' => $_POST['js_fix_duplicates'],

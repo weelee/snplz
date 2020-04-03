@@ -8,9 +8,29 @@ window.ASL.getScope = function() {
     /**
      * Explanation:
      * If the sript is scoped, the first argument is always passed in a localized jQuery
-     * variable, while the actual parameter can be asljQuery or jQuery (or anything) as well.
+     * variable, while the actual parameter can be aspjQuery or jQuery (or anything) as well.
      */
-    if (typeof jQuery !== "undefined") return jQuery;
+    if (typeof jQuery !== "undefined") {
+        // Is there more than one jQuery? Let's try to find the one where ajax search pro is added
+        if ( typeof jQuery.fn.ajaxsearchlite == 'undefined' ) {
+            // Let's try noconflicting through all the versions
+            var temp = jQuery;
+            var original = jQuery;
+            for (var i = 0; i < 10; i++) {
+                if (typeof temp.fn.ajaxsearchlite == 'undefined') {
+                    temp = jQuery.noConflict(true);
+                } else {
+                    // Restore the globals to the initial, original one
+                    if ( temp.fn.jquery != original.fn.jquery ) {
+                        window.jQuery = window.$ = original;
+                    }
+                    return temp;
+                }
+            }
+        } else {
+            return jQuery;
+        }
+    }
 
     // The code should never reach this point, but sometimes magic happens (unloaded or undefined jQuery??)
     // .. I am almost positive at this point this is going to fail anyways, but worth a try.

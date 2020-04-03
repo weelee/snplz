@@ -1,3 +1,43 @@
+<div class="item item-flex-nogrow item-flex-wrap">
+    <?php
+    $o = new wpdreamsCustomSelect("v_res_column_count", __('Number of result columns', 'ajax-search-lite'), array(
+        'selects'=>array(
+            array('option' => '1', 'value' => 1),
+            array('option' => '2', 'value' => 2),
+            array('option' => '3', 'value' => 3),
+            array('option' => '4', 'value' => 4),
+            array('option' => '5', 'value' => 5),
+            array('option' => '6', 'value' => 6),
+            array('option' => '7', 'value' => 7),
+            array('option' => '8', 'value' => 8)
+        ),
+        'value'=>$sd['v_res_column_count']
+    ));
+    $params[$o->getName()] = $o->getData();
+
+    $o = new wpdreamsTextSmall("v_res_column_min_width", __('Column minimum width (px)', 'ajax-search-lite'), array(
+        'icon' => 'desktop',
+        'value' => $sd['v_res_column_min_width']
+    ));
+    $params[$o->getName()] = $o->getData();
+    $o = new wpdreamsTextSmall("v_res_column_min_width_tablet", '', array(
+        'icon' => 'tablet',
+        'value' => $sd['v_res_column_min_width_tablet']
+    ));
+    $params[$o->getName()] = $o->getData();
+    $o = new wpdreamsTextSmall("v_res_column_min_width_phone", '', array(
+        'icon' => 'phone',
+        'value' => $sd['v_res_column_min_width_phone']
+    ));
+    $params[$o->getName()] = $o->getData();
+    ?>
+    <div class="descMsg item-flex-grow item-flex-100">
+    <?php echo ' '. sprintf(
+        __('Use with <a href="%s" target="_blank">CSS units</a> (like %s or %s or %s ..) Default: <strong>%s</strong>', 'ajax-search-lite'),
+        'https://www.w3schools.com/cssref/css_units.asp', '200px', '30vw', '30%', '200px'
+    ); ?>
+    </div>
+</div>
 <div class="item">
     <?php
     $o = new wpdreamsYesNo("description_context", __("Display the description context?", "ajax-search-lite"),

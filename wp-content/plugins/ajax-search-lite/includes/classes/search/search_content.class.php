@@ -1146,6 +1146,7 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
          * @return string image URL
 		 */
 		protected function getBFIimage( $post ) {
+		    $image_num = $this->searchData['image_parser_image_number'];
 
 			if ( ! isset( $post->image ) || $post->image == null ) {
 
@@ -1169,7 +1170,7 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 						case "content":
                             $content = apply_filters('the_content', get_post_field('post_content', $post->id));
 
-							$im = wpdreams_get_image_from_content( $content, 0 );
+							$im = asl_get_image_from_content( $content, $image_num );
 							if ( is_multisite() ) {
 								$im = str_replace( home_url(), network_home_url(), $im );
 							}
@@ -1177,7 +1178,7 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 						case "excerpt":
                             $excerpt = get_post_field('post_excerpt', $post->id);
 
-							$im = wpdreams_get_image_from_content( $excerpt, 0 );
+							$im = asl_get_image_from_content( $excerpt, $image_num );
 							if ( is_multisite() ) {
 								$im = str_replace( home_url(), network_home_url(), $im );
 							}
