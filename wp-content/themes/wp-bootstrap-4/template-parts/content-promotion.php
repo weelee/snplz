@@ -18,6 +18,34 @@ $stores = get_field ('promo_store');
 $voucher = get_field ('promo_accepts_sunvoucher');
 ?>
 
+<?php 
+/* breadcrumb */
+if (!is_front_page ()) {
+?>
+	<a href="/">Home</a> &gt;
+<?php
+
+	if (is_page ()) { 
+		global $post;
+		/* Get an array of Ancestors and Parents if they exist */
+		$parents = get_post_ancestors ($post->ID );
+		/* Get the top Level page->ID count base 1, array base 0 so -1 */
+		$id = ($parents) ? $parents[count ($parents) - 1]: null;
+		for ($i = 0; $i < count ($parents); $i++) {
+			$id = $parents[$i];
+			$parent = get_post ($id);
+			$slug = '/' . $parent->post_name;
+	?>
+	<a href="<?php echo $slug;?>"><?php echo $parent->post_title; ?></a> &gt;
+	<?php
+		}
+	}
+
+	the_title( '<h1 class="entry-title h2">', '</h1>' );
+
+}
+?>
+
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card mt-3r' ); ?>>
 	<div class="card-body">
 
