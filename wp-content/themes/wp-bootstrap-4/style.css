@@ -58,7 +58,7 @@ table { margin: 0 0 1.5em; width: 100%; }
 
 .updated:not(.published) { display: none; }
 
-.page-content, .entry-content, .entry-summary { margin: 1.5em 0 0; }
+/* .page-content, .entry-content, .entry-summary { margin: 1.5em 0 0; } */
 
 .page-links { clear: both; margin: 0 0 1.5em; }
 
@@ -332,6 +332,33 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 .wb-bp-front-page .wp-bp-feat-card-img { -o-object-fit: cover; object-fit: cover; height: 200px; width: 100%; }
 
 .wp-caption .wp-caption-text { font-size: 0.95rem; }
+
+.bg-theme {
+  background-color: #F88216 !important;
+}
+
+.text-theme {
+  color: #F88216 !important
+}
+
+.snplz-top-bar .menu-social .menu {
+  list-style: none;
+  list-style-image: none;
+  padding: 0;
+  display: flex;
+  margin-bottom: 0;
+  margin-right: -1rem;
+  margin-left: -1rem;
+}
+
+.snplz-top-bar .menu-social .menu .menu-item {
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+.snplz-top-bar .menu-social .menu a {
+  color: #fff;
+}
 
 .has-separator:not(:first-of-type) {
   border-left-style: solid;

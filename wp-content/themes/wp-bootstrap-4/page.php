@@ -19,6 +19,9 @@ get_header(); ?>
 ?>
 
 	<div class="container">
+
+<?php get_template_part( 'template-parts/breadcrumb-with-title', 'page' ); ?>
+
 		<div class="row">
 
 			<?php if ( $default_sidebar_position === 'no' ) : ?>
