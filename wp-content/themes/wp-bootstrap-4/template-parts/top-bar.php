@@ -29,7 +29,7 @@ wp_reset_query ();
 ?>
 <div class="snplz-top-bar bg-theme text-white py-2">
   <div class="container">
-    <div class="d-flex">
+    <div class="d-sm-flex">
       <div class="flex-grow-0">
         <?php echo $ophours; ?>
       </div>

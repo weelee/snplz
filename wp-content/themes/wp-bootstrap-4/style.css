@@ -337,6 +337,12 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   background-color: #F88216 !important;
 }
 
+.bg-img {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50%;
+}
+
 .text-theme {
   color: #F88216 !important
 }
@@ -360,6 +366,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   color: #fff;
 }
 
+.snplz-store-banner {
+  height: 40vw;
+}
+
 .has-separator:not(:first-of-type) {
   border-left-style: solid;
   border-left-width: 1px;
@@ -376,8 +386,29 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   max-height: 5rem;
 }
 
+.ratio-square {
+  position: relative;
+  padding-bottom: 100%;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
-@media (min-width: 768px) { .hentry.card .card-body { padding: 2.5rem 4rem; }
-  .wb-hide-mobile-sidebar .wp-bp-sidebar-width { display: block; } }
+@media (min-width: 768px) { 
+  .hentry.card .card-body { 
+    padding: 2.5rem 4rem; 
+  }
+  
+  .wb-hide-mobile-sidebar .wp-bp-sidebar-width { 
+    display: block; 
+  } 
+
+}
+
+@media (min-width:992px) {
+
+}
+
+@media (min-width:1200px) {
+
+}

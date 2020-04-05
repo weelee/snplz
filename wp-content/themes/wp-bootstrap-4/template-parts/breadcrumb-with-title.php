@@ -7,7 +7,7 @@
 
 ?>
 
-<div class="my-4">
+<div class="snplz-breadcrumb my-4">
 <?php 
 /* breadcrumb */
 if (!is_front_page ()): {

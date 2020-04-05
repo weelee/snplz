@@ -14,6 +14,9 @@ get_header(); ?>
 ?>
 
 	<div class="container">
+
+<?php get_template_part ('template-parts/breadcrumb-store', get_post_type ()); ?>
+
 		<div class="row">
 
 			<?php if ( $default_sidebar_position === 'no' ) : ?>
