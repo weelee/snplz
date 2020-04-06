@@ -17,7 +17,7 @@ $address = get_field ('store_address');
 $phone = get_field ('store_phone');
 $website = get_field ('store_website');
 $voucher = get_field ('store_accept_sunvoucher');
-$gallery = get_field ('store_gallery');
+$gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02'), get_field ('store_gallery_03'), get_field ('store_gallery_04'));
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
@@ -83,18 +83,20 @@ $gallery = get_field ('store_gallery');
 
 	<?php if ($phone): ?><div class="text-muted"><?php echo $phone; ?></div><?php endif; ?>
 	<?php if ($website): ?><div class="text-muted"><a target="_blank" href="<?php echo $website; ?>">Visit website</a></div><?php endif; ?>
-	
+
 	<?php 
 		if ($gallery && count ($gallery) > 0):
 	?>
 		<div class="row mx-n2">
 	<?php
 			foreach ($gallery as $item): 
+				if ($item):
 	?>
 			<div class="col-6 col-md-4 col-lg-3 px-2 my-2">
-				<div class="bg-img ratio-square rounded shadow" style="background-image:url('<?php echo wp_get_attachment_url ($item->ID); ?>');"></div>
+				<div class="bg-img ratio-square rounded shadow" style="background-image:url('<?php echo $item['sizes']['medium_large']; ?>');"></div>
 			</div>
 	<?php 
+				endif;
 			endforeach; 
 	?>
 		</div>
