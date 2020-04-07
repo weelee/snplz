@@ -260,7 +260,7 @@ INSERT INTO `wp_options` (`option_id`, `option_name`, `option_value`, `autoload`
 (100, 'widget_archives', 'a:2:{i:2;a:3:{s:5:\"title\";s:0:\"\";s:5:\"count\";i:0;s:8:\"dropdown\";i:0;}s:12:\"_multiwidget\";i:1;}', 'yes'),
 (101, 'widget_meta', 'a:2:{i:2;a:1:{s:5:\"title\";s:0:\"\";}s:12:\"_multiwidget\";i:1;}', 'yes'),
 (102, 'sidebars_widgets', 'a:8:{s:9:\"sidebar-2\";a:1:{i:0;s:6:\"text-5\";}s:19:\"wp_inactive_widgets\";a:8:{i:0;s:10:\"archives-2\";i:1;s:6:\"meta-2\";i:2;s:8:\"search-2\";i:3;s:6:\"text-2\";i:4;s:6:\"text-3\";i:5;s:12:\"categories-2\";i:6;s:14:\"recent-posts-2\";i:7;s:17:\"recent-comments-2\";}s:9:\"sidebar-1\";a:0:{}s:8:\"footer-1\";a:0:{}s:8:\"footer-2\";a:0:{}s:8:\"footer-3\";a:0:{}s:8:\"footer-4\";a:0:{}s:13:\"array_version\";i:3;}', 'yes'),
-(103, 'cron', 'a:9:{i:1586270610;a:1:{s:26:\"action_scheduler_run_queue\";a:1:{s:32:\"0d04ed39571b55704c122d726248bbac\";a:3:{s:8:\"schedule\";s:12:\"every_minute\";s:4:\"args\";a:1:{i:0;s:7:\"WP Cron\";}s:8:\"interval\";i:60;}}}i:1586271274;a:1:{s:34:\"wp_privacy_delete_old_export_files\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"hourly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:3600;}}}i:1586289274;a:3:{s:16:\"wp_version_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}s:17:\"wp_update_plugins\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}s:16:\"wp_update_themes\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}}i:1586310726;a:1:{s:30:\"wp_scheduled_auto_draft_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586332474;a:1:{s:32:\"recovery_mode_clean_expired_keys\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586332497;a:2:{s:19:\"wp_scheduled_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}s:25:\"delete_expired_transients\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586617767;a:1:{s:30:\"wp_site_health_scheduled_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"weekly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:604800;}}}i:1586757600;a:1:{s:28:\"wpforms_email_summaries_cron\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:30:\"wpforms_email_summaries_weekly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:604800;}}}s:7:\"version\";i:2;}', 'yes'),
+(103, 'cron', 'a:9:{i:1586275590;a:1:{s:26:\"action_scheduler_run_queue\";a:1:{s:32:\"0d04ed39571b55704c122d726248bbac\";a:3:{s:8:\"schedule\";s:12:\"every_minute\";s:4:\"args\";a:1:{i:0;s:7:\"WP Cron\";}s:8:\"interval\";i:60;}}}i:1586278474;a:1:{s:34:\"wp_privacy_delete_old_export_files\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"hourly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:3600;}}}i:1586289274;a:3:{s:16:\"wp_version_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}s:17:\"wp_update_plugins\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}s:16:\"wp_update_themes\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:10:\"twicedaily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:43200;}}}i:1586310726;a:1:{s:30:\"wp_scheduled_auto_draft_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586332474;a:1:{s:32:\"recovery_mode_clean_expired_keys\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586332497;a:2:{s:19:\"wp_scheduled_delete\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}s:25:\"delete_expired_transients\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:5:\"daily\";s:4:\"args\";a:0:{}s:8:\"interval\";i:86400;}}}i:1586617767;a:1:{s:30:\"wp_site_health_scheduled_check\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:6:\"weekly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:604800;}}}i:1586757600;a:1:{s:28:\"wpforms_email_summaries_cron\";a:1:{s:32:\"40cd750bba9870f18aada2478b24840a\";a:3:{s:8:\"schedule\";s:30:\"wpforms_email_summaries_weekly\";s:4:\"args\";a:0:{}s:8:\"interval\";i:604800;}}}s:7:\"version\";i:2;}', 'yes'),
 (104, 'widget_pages', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 (105, 'widget_calendar', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 (106, 'widget_media_audio', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
@@ -295,7 +295,7 @@ INSERT INTO `wp_options` (`option_id`, `option_name`, `option_value`, `autoload`
 (347, 'schema-ActionScheduler_LoggerSchema', '2.0.1585551330', 'yes'),
 (348, 'wpforms_version', '1.5.9.5', 'yes'),
 (349, 'wpforms_activated', 'a:1:{s:4:\"lite\";i:1585551330;}', 'yes'),
-(352, 'action_scheduler_lock_async-request-runner', '1586270607', 'yes'),
+(352, 'action_scheduler_lock_async-request-runner', '1586275618', 'yes'),
 (353, 'wpforms_version_lite', '1.5.9.5', 'yes'),
 (354, 'widget_wpforms-widget', 'a:1:{s:12:\"_multiwidget\";i:1;}', 'yes'),
 (358, 'wpforms_review', 'a:2:{s:4:\"time\";i:1585551331;s:9:\"dismissed\";b:0;}', 'yes'),
@@ -901,9 +901,9 @@ INSERT INTO `wp_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`) VALUE
 (746, 165, 'store_gallery_04', ''),
 (747, 165, '_store_gallery_04', 'field_5e8ad50286e1c'),
 (748, 231, '_edit_lock', '1586270020:1'),
-(749, 232, '_edit_lock', '1586270363:1'),
+(749, 232, '_edit_lock', '1586272688:1'),
 (750, 232, '_edit_last', '1'),
-(751, 235, '_edit_lock', '1586270387:1'),
+(751, 235, '_edit_lock', '1586274655:1'),
 (752, 236, '_wp_attached_file', '2020/04/slide01.jpg'),
 (753, 236, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:1921;s:6:\"height\";i:823;s:4:\"file\";s:19:\"2020/04/slide01.jpg\";s:5:\"sizes\";a:5:{s:6:\"medium\";a:4:{s:4:\"file\";s:19:\"slide01-300x129.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:129;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:5:\"large\";a:4:{s:4:\"file\";s:20:\"slide01-1024x439.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:439;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:19:\"slide01-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:19:\"slide01-768x329.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:329;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"1536x1536\";a:4:{s:4:\"file\";s:20:\"slide01-1536x658.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:658;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
 (754, 236, '_wp_attachment_image_alt', 'Slide 01'),
@@ -911,7 +911,73 @@ INSERT INTO `wp_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`) VALUE
 (756, 235, 'slide_image', '236'),
 (757, 235, '_slide_image', 'field_5e8c902ce8923'),
 (758, 235, 'slide_show', 'a:1:{i:0;s:4:\"show\";}'),
-(759, 235, '_slide_show', 'field_5e8c905ce8924');
+(759, 235, '_slide_show', 'field_5e8c905ce8924'),
+(760, 238, '_wp_attached_file', '2020/04/slide01_m.jpg'),
+(761, 238, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:823;s:6:\"height\";i:823;s:4:\"file\";s:21:\"2020/04/slide01_m.jpg\";s:5:\"sizes\";a:3:{s:6:\"medium\";a:4:{s:4:\"file\";s:21:\"slide01_m-300x300.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:21:\"slide01_m-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:21:\"slide01_m-768x768.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(762, 238, '_wp_attachment_image_alt', 'Slide 01 mob'),
+(763, 235, 'slide_image_deskop', '236'),
+(764, 235, '_slide_image_deskop', 'field_5e8c902ce8923'),
+(765, 235, 'slide_image_phone', '238'),
+(766, 235, '_slide_image_phone', 'field_5e8c998cf8bf2'),
+(767, 235, '_wp_old_slug', 'sun-plaza'),
+(768, 239, '_edit_lock', '1586275015:1'),
+(769, 240, '_wp_attached_file', '2020/04/slide02.jpg'),
+(770, 240, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:1920;s:6:\"height\";i:960;s:4:\"file\";s:19:\"2020/04/slide02.jpg\";s:5:\"sizes\";a:5:{s:6:\"medium\";a:4:{s:4:\"file\";s:19:\"slide02-300x150.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:5:\"large\";a:4:{s:4:\"file\";s:20:\"slide02-1024x512.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:19:\"slide02-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:19:\"slide02-768x384.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:384;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"1536x1536\";a:4:{s:4:\"file\";s:20:\"slide02-1536x768.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(771, 240, '_wp_attachment_image_alt', 'Slide 02'),
+(772, 241, '_wp_attached_file', '2020/04/slide02_m.jpg'),
+(773, 241, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:960;s:6:\"height\";i:960;s:4:\"file\";s:21:\"2020/04/slide02_m.jpg\";s:5:\"sizes\";a:3:{s:6:\"medium\";a:4:{s:4:\"file\";s:21:\"slide02_m-300x300.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:21:\"slide02_m-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:21:\"slide02_m-768x768.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(774, 241, '_wp_attachment_image_alt', 'Slide 02 mob'),
+(775, 239, '_edit_last', '1'),
+(776, 239, 'slide_image_deskop', '240'),
+(777, 239, '_slide_image_deskop', 'field_5e8c902ce8923'),
+(778, 239, 'slide_image_phone', '241'),
+(779, 239, '_slide_image_phone', 'field_5e8c998cf8bf2'),
+(780, 239, 'slide_show', 'a:1:{i:0;s:4:\"show\";}'),
+(781, 239, '_slide_show', 'field_5e8c905ce8924'),
+(782, 242, '_edit_lock', '1586275071:1'),
+(783, 243, '_wp_attached_file', '2020/04/slide03.jpg'),
+(784, 243, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:1440;s:6:\"height\";i:480;s:4:\"file\";s:19:\"2020/04/slide03.jpg\";s:5:\"sizes\";a:4:{s:6:\"medium\";a:4:{s:4:\"file\";s:19:\"slide03-300x100.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:100;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:5:\"large\";a:4:{s:4:\"file\";s:20:\"slide03-1024x341.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:341;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:19:\"slide03-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:19:\"slide03-768x256.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:256;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(785, 243, '_wp_attachment_image_alt', 'Slide 03'),
+(786, 244, '_wp_attached_file', '2020/04/slide03_m.jpg'),
+(787, 244, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:480;s:6:\"height\";i:480;s:4:\"file\";s:21:\"2020/04/slide03_m.jpg\";s:5:\"sizes\";a:2:{s:6:\"medium\";a:4:{s:4:\"file\";s:21:\"slide03_m-300x300.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:21:\"slide03_m-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(788, 244, '_wp_attachment_image_alt', 'Slide 03 mob'),
+(789, 242, '_edit_last', '1'),
+(790, 242, 'slide_image_deskop', '243'),
+(791, 242, '_slide_image_deskop', 'field_5e8c902ce8923'),
+(792, 242, 'slide_image_phone', '244'),
+(793, 242, '_slide_image_phone', 'field_5e8c998cf8bf2'),
+(794, 242, 'slide_show', 'a:1:{i:0;s:4:\"show\";}'),
+(795, 242, '_slide_show', 'field_5e8c905ce8924'),
+(796, 245, '_edit_lock', '1586275385:1'),
+(797, 246, '_wp_attached_file', '2020/04/slide04.jpg'),
+(798, 246, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:1920;s:6:\"height\";i:960;s:4:\"file\";s:19:\"2020/04/slide04.jpg\";s:5:\"sizes\";a:5:{s:6:\"medium\";a:4:{s:4:\"file\";s:19:\"slide04-300x150.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:5:\"large\";a:4:{s:4:\"file\";s:20:\"slide04-1024x512.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:19:\"slide04-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:19:\"slide04-768x384.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:384;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"1536x1536\";a:4:{s:4:\"file\";s:20:\"slide04-1536x768.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(799, 246, '_wp_attachment_image_alt', 'Slide 04'),
+(800, 247, '_wp_attached_file', '2020/04/slide04_m.jpg'),
+(801, 247, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:960;s:6:\"height\";i:960;s:4:\"file\";s:21:\"2020/04/slide04_m.jpg\";s:5:\"sizes\";a:3:{s:6:\"medium\";a:4:{s:4:\"file\";s:21:\"slide04_m-300x300.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:21:\"slide04_m-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:21:\"slide04_m-768x768.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(802, 247, '_wp_attachment_image_alt', 'Slide 04 mob'),
+(803, 245, '_wp_old_date', '2020-04-07'),
+(804, 245, '_edit_last', '1'),
+(805, 245, 'slide_image_deskop', '246'),
+(806, 245, '_slide_image_deskop', 'field_5e8c902ce8923'),
+(807, 245, 'slide_image_phone', '247'),
+(808, 245, '_slide_image_phone', 'field_5e8c998cf8bf2'),
+(809, 245, 'slide_show', 'a:1:{i:0;s:4:\"show\";}'),
+(810, 245, '_slide_show', 'field_5e8c905ce8924'),
+(811, 248, '_edit_lock', '1586275442:1'),
+(812, 249, '_wp_attached_file', '2020/04/slide05.jpg');
+INSERT INTO `wp_postmeta` (`meta_id`, `post_id`, `meta_key`, `meta_value`) VALUES
+(813, 249, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:1920;s:6:\"height\";i:960;s:4:\"file\";s:19:\"2020/04/slide05.jpg\";s:5:\"sizes\";a:5:{s:6:\"medium\";a:4:{s:4:\"file\";s:19:\"slide05-300x150.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:5:\"large\";a:4:{s:4:\"file\";s:20:\"slide05-1024x512.jpg\";s:5:\"width\";i:1024;s:6:\"height\";i:512;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:19:\"slide05-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:19:\"slide05-768x384.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:384;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"1536x1536\";a:4:{s:4:\"file\";s:20:\"slide05-1536x768.jpg\";s:5:\"width\";i:1536;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(814, 249, '_wp_attachment_image_alt', 'Slide 05'),
+(815, 250, '_wp_attached_file', '2020/04/slide05_m.jpg'),
+(816, 250, '_wp_attachment_metadata', 'a:5:{s:5:\"width\";i:960;s:6:\"height\";i:960;s:4:\"file\";s:21:\"2020/04/slide05_m.jpg\";s:5:\"sizes\";a:3:{s:6:\"medium\";a:4:{s:4:\"file\";s:21:\"slide05_m-300x300.jpg\";s:5:\"width\";i:300;s:6:\"height\";i:300;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:9:\"thumbnail\";a:4:{s:4:\"file\";s:21:\"slide05_m-150x150.jpg\";s:5:\"width\";i:150;s:6:\"height\";i:150;s:9:\"mime-type\";s:10:\"image/jpeg\";}s:12:\"medium_large\";a:4:{s:4:\"file\";s:21:\"slide05_m-768x768.jpg\";s:5:\"width\";i:768;s:6:\"height\";i:768;s:9:\"mime-type\";s:10:\"image/jpeg\";}}s:10:\"image_meta\";a:12:{s:8:\"aperture\";s:1:\"0\";s:6:\"credit\";s:0:\"\";s:6:\"camera\";s:0:\"\";s:7:\"caption\";s:0:\"\";s:17:\"created_timestamp\";s:1:\"0\";s:9:\"copyright\";s:0:\"\";s:12:\"focal_length\";s:1:\"0\";s:3:\"iso\";s:1:\"0\";s:13:\"shutter_speed\";s:1:\"0\";s:5:\"title\";s:0:\"\";s:11:\"orientation\";s:1:\"0\";s:8:\"keywords\";a:0:{}}}'),
+(817, 250, '_wp_attachment_image_alt', 'Slide 05 mob'),
+(818, 248, '_edit_last', '1'),
+(819, 248, 'slide_image_deskop', '249'),
+(820, 248, '_slide_image_deskop', 'field_5e8c902ce8923'),
+(821, 248, 'slide_image_phone', '250'),
+(822, 248, '_slide_image_phone', 'field_5e8c998cf8bf2'),
+(823, 248, 'slide_show', 'a:1:{i:0;s:4:\"show\";}'),
+(824, 248, '_slide_show', 'field_5e8c905ce8924');
 
 CREATE TABLE `wp_posts` (
   `ID` bigint UNSIGNED NOT NULL,
@@ -1124,11 +1190,25 @@ INSERT INTO `wp_posts` (`ID`, `post_author`, `post_date`, `post_date_gmt`, `post
 (229, 1, '2020-04-06 15:07:34', '2020-04-06 07:07:34', 'a:15:{s:4:\"type\";s:5:\"image\";s:12:\"instructions\";s:0:\"\";s:8:\"required\";i:0;s:17:\"conditional_logic\";a:1:{i:0;a:1:{i:0;a:2:{s:5:\"field\";s:19:\"field_5e8ad4e486e1b\";s:8:\"operator\";s:7:\"!=empty\";}}}s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:13:\"return_format\";s:5:\"array\";s:12:\"preview_size\";s:9:\"thumbnail\";s:7:\"library\";s:10:\"uploadedTo\";s:9:\"min_width\";s:0:\"\";s:10:\"min_height\";s:0:\"\";s:8:\"min_size\";s:0:\"\";s:9:\"max_width\";s:0:\"\";s:10:\"max_height\";s:0:\"\";s:8:\"max_size\";s:0:\"\";s:10:\"mime_types\";s:0:\"\";}', 'Gallery image', 'store_gallery_04', 'publish', 'closed', 'closed', '', 'field_5e8ad50286e1c', '', '', '2020-04-06 15:12:33', '2020-04-06 07:12:33', '', 120, 'http://snplz.local/?post_type=acf-field&#038;p=229', 6, 'acf-field', '', 0),
 (230, 1, '2020-04-06 15:11:55', '0000-00-00 00:00:00', '', 'Auto Draft', '', 'auto-draft', 'closed', 'closed', '', '', '', '', '2020-04-06 15:11:55', '0000-00-00 00:00:00', '', 0, 'http://snplz.local/?post_type=acf-field-group&p=230', 0, 'acf-field-group', '', 0),
 (231, 1, '2020-04-07 22:35:58', '0000-00-00 00:00:00', '', 'Auto Draft', '', 'auto-draft', 'closed', 'closed', '', '', '', '', '2020-04-07 22:35:58', '0000-00-00 00:00:00', '', 0, 'http://snplz.local/?post_type=slide&p=231', 0, 'slide', '', 0),
-(232, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:7:{s:8:\"location\";a:1:{i:0;a:1:{i:0;a:3:{s:5:\"param\";s:9:\"post_type\";s:8:\"operator\";s:2:\"==\";s:5:\"value\";s:5:\"slide\";}}}s:8:\"position\";s:6:\"normal\";s:5:\"style\";s:7:\"default\";s:15:\"label_placement\";s:4:\"left\";s:21:\"instruction_placement\";s:5:\"field\";s:14:\"hide_on_screen\";s:0:\"\";s:11:\"description\";s:0:\"\";}', 'Carousel Slide', 'carousel-slide', 'publish', 'closed', 'closed', '', 'group_5e8c901161cca', '', '', '2020-04-07 22:41:46', '2020-04-07 14:41:46', '', 0, 'http://snplz.local/?post_type=acf-field-group&#038;p=232', 0, 'acf-field-group', '', 0),
-(233, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:15:{s:4:\"type\";s:5:\"image\";s:12:\"instructions\";s:0:\"\";s:8:\"required\";i:1;s:17:\"conditional_logic\";i:0;s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:13:\"return_format\";s:5:\"array\";s:12:\"preview_size\";s:9:\"thumbnail\";s:7:\"library\";s:3:\"all\";s:9:\"min_width\";s:0:\"\";s:10:\"min_height\";s:0:\"\";s:8:\"min_size\";s:0:\"\";s:9:\"max_width\";s:0:\"\";s:10:\"max_height\";s:0:\"\";s:8:\"max_size\";s:0:\"\";s:10:\"mime_types\";s:0:\"\";}', 'Image', 'slide_image', 'publish', 'closed', 'closed', '', 'field_5e8c902ce8923', '', '', '2020-04-07 22:39:16', '2020-04-07 14:39:16', '', 232, 'http://snplz.local/?post_type=acf-field&p=233', 0, 'acf-field', '', 0),
-(234, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:12:{s:4:\"type\";s:8:\"checkbox\";s:12:\"instructions\";s:43:\"Check to include this slide in the carousel\";s:8:\"required\";i:0;s:17:\"conditional_logic\";i:0;s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:7:\"choices\";a:1:{s:4:\"show\";s:3:\"Yes\";}s:12:\"allow_custom\";i:0;s:13:\"default_value\";a:1:{i:0;s:4:\"show\";}s:6:\"layout\";s:10:\"horizontal\";s:6:\"toggle\";i:0;s:13:\"return_format\";s:5:\"array\";s:11:\"save_custom\";i:0;}', 'Show', 'slide_show', 'publish', 'closed', 'closed', '', 'field_5e8c905ce8924', '', '', '2020-04-07 22:41:46', '2020-04-07 14:41:46', '', 232, 'http://snplz.local/?post_type=acf-field&#038;p=234', 1, 'acf-field', '', 0),
-(235, 1, '2020-04-07 22:40:59', '2020-04-07 14:40:59', '<!-- wp:paragraph -->\n<p>First carousel slide item</p>\n<!-- /wp:paragraph -->', 'Sun Plaza', '', 'publish', 'closed', 'closed', '', 'sun-plaza', '', '', '2020-04-07 22:41:00', '2020-04-07 14:41:00', '', 0, 'http://snplz.local/?post_type=slide&#038;p=235', 0, 'slide', '', 0),
-(236, 1, '2020-04-07 22:40:39', '2020-04-07 14:40:39', 'Slide 01', 'Slide 01', 'Slide 01', 'inherit', 'closed', 'closed', '', 'slide01', '', '', '2020-04-07 22:40:50', '2020-04-07 14:40:50', '', 235, 'http://snplz.local/wp-content/uploads/2020/04/slide01.jpg', 0, 'attachment', 'image/jpeg', 0);
+(232, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:7:{s:8:\"location\";a:1:{i:0;a:1:{i:0;a:3:{s:5:\"param\";s:9:\"post_type\";s:8:\"operator\";s:2:\"==\";s:5:\"value\";s:5:\"slide\";}}}s:8:\"position\";s:6:\"normal\";s:5:\"style\";s:7:\"default\";s:15:\"label_placement\";s:4:\"left\";s:21:\"instruction_placement\";s:5:\"field\";s:14:\"hide_on_screen\";s:0:\"\";s:11:\"description\";s:0:\"\";}', 'Carousel Slide', 'carousel-slide', 'publish', 'closed', 'closed', '', 'group_5e8c901161cca', '', '', '2020-04-07 23:20:10', '2020-04-07 15:20:10', '', 0, 'http://snplz.local/?post_type=acf-field-group&#038;p=232', 0, 'acf-field-group', '', 0),
+(233, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:15:{s:4:\"type\";s:5:\"image\";s:12:\"instructions\";s:41:\"Upload desktop version of carousel image.\";s:8:\"required\";i:1;s:17:\"conditional_logic\";i:0;s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:13:\"return_format\";s:5:\"array\";s:12:\"preview_size\";s:9:\"thumbnail\";s:7:\"library\";s:3:\"all\";s:9:\"min_width\";s:0:\"\";s:10:\"min_height\";s:0:\"\";s:8:\"min_size\";s:0:\"\";s:9:\"max_width\";s:0:\"\";s:10:\"max_height\";s:0:\"\";s:8:\"max_size\";s:0:\"\";s:10:\"mime_types\";s:0:\"\";}', 'Desktop Image', 'slide_image_deskop', 'publish', 'closed', 'closed', '', 'field_5e8c902ce8923', '', '', '2020-04-07 23:20:10', '2020-04-07 15:20:10', '', 232, 'http://snplz.local/?post_type=acf-field&#038;p=233', 0, 'acf-field', '', 0),
+(234, 1, '2020-04-07 22:39:16', '2020-04-07 14:39:16', 'a:12:{s:4:\"type\";s:8:\"checkbox\";s:12:\"instructions\";s:43:\"Check to include this slide in the carousel\";s:8:\"required\";i:0;s:17:\"conditional_logic\";i:0;s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:7:\"choices\";a:1:{s:4:\"show\";s:3:\"Yes\";}s:12:\"allow_custom\";i:0;s:13:\"default_value\";a:1:{i:0;s:4:\"show\";}s:6:\"layout\";s:10:\"horizontal\";s:6:\"toggle\";i:0;s:13:\"return_format\";s:5:\"array\";s:11:\"save_custom\";i:0;}', 'Show', 'slide_show', 'publish', 'closed', 'closed', '', 'field_5e8c905ce8924', '', '', '2020-04-07 23:18:46', '2020-04-07 15:18:46', '', 232, 'http://snplz.local/?post_type=acf-field&#038;p=234', 2, 'acf-field', '', 0),
+(235, 1, '2020-04-07 22:40:59', '2020-04-07 14:40:59', '<!-- wp:paragraph -->\n<p>First carousel slide item</p>\n<!-- /wp:paragraph -->', 'Slide 01', '', 'publish', 'closed', 'closed', '', 'slide-01', '', '', '2020-04-07 23:41:55', '2020-04-07 15:41:55', '', 0, 'http://snplz.local/?post_type=slide&#038;p=235', 0, 'slide', '', 0),
+(236, 1, '2020-04-07 22:40:39', '2020-04-07 14:40:39', 'Slide 01', 'Slide 01', 'Slide 01', 'inherit', 'closed', 'closed', '', 'slide01', '', '', '2020-04-07 22:40:50', '2020-04-07 14:40:50', '', 235, 'http://snplz.local/wp-content/uploads/2020/04/slide01.jpg', 0, 'attachment', 'image/jpeg', 0),
+(237, 1, '2020-04-07 23:18:46', '2020-04-07 15:18:46', 'a:15:{s:4:\"type\";s:5:\"image\";s:12:\"instructions\";s:36:\"Upload a phone version of the image.\";s:8:\"required\";i:0;s:17:\"conditional_logic\";i:0;s:7:\"wrapper\";a:3:{s:5:\"width\";s:0:\"\";s:5:\"class\";s:0:\"\";s:2:\"id\";s:0:\"\";}s:13:\"return_format\";s:5:\"array\";s:12:\"preview_size\";s:9:\"thumbnail\";s:7:\"library\";s:3:\"all\";s:9:\"min_width\";s:0:\"\";s:10:\"min_height\";s:0:\"\";s:8:\"min_size\";s:0:\"\";s:9:\"max_width\";s:0:\"\";s:10:\"max_height\";s:0:\"\";s:8:\"max_size\";s:0:\"\";s:10:\"mime_types\";s:0:\"\";}', 'Phone Image', 'slide_image_phone', 'publish', 'closed', 'closed', '', 'field_5e8c998cf8bf2', '', '', '2020-04-07 23:18:46', '2020-04-07 15:18:46', '', 232, 'http://snplz.local/?post_type=acf-field&p=237', 1, 'acf-field', '', 0),
+(238, 1, '2020-04-07 23:34:56', '2020-04-07 15:34:56', 'Slide 01 mob', 'Slide 01 mob', 'Slide 01 mob', 'inherit', 'closed', 'closed', '', 'slide01_m', '', '', '2020-04-07 23:35:06', '2020-04-07 15:35:06', '', 235, 'http://snplz.local/wp-content/uploads/2020/04/slide01_m.jpg', 0, 'attachment', 'image/jpeg', 0),
+(239, 1, '2020-04-07 23:56:55', '2020-04-07 15:56:55', '', 'Slide 02', '', 'publish', 'closed', 'closed', '', 'slide-02', '', '', '2020-04-07 23:56:55', '2020-04-07 15:56:55', '', 0, 'http://snplz.local/?post_type=slide&#038;p=239', 0, 'slide', '', 0),
+(240, 1, '2020-04-07 23:56:18', '2020-04-07 15:56:18', 'Slide 02', 'Slide 02', 'Slide 02', 'inherit', 'closed', 'closed', '', 'slide02', '', '', '2020-04-07 23:56:27', '2020-04-07 15:56:27', '', 239, 'http://snplz.local/wp-content/uploads/2020/04/slide02.jpg', 0, 'attachment', 'image/jpeg', 0),
+(241, 1, '2020-04-07 23:56:40', '2020-04-07 15:56:40', 'Slide 02 mob', 'Slide 02 mob', 'Slide 02 mob', 'inherit', 'closed', 'closed', '', 'slide02_m', '', '', '2020-04-07 23:56:50', '2020-04-07 15:56:50', '', 239, 'http://snplz.local/wp-content/uploads/2020/04/slide02_m.jpg', 0, 'attachment', 'image/jpeg', 0),
+(242, 1, '2020-04-07 23:57:51', '2020-04-07 15:57:51', '', 'Slide 03', '', 'publish', 'closed', 'closed', '', 'slide-03', '', '', '2020-04-07 23:57:51', '2020-04-07 15:57:51', '', 0, 'http://snplz.local/?post_type=slide&#038;p=242', 0, 'slide', '', 0),
+(243, 1, '2020-04-07 23:57:15', '2020-04-07 15:57:15', 'Slide 03', 'Slide 03', 'Slide 03', 'inherit', 'closed', 'closed', '', 'slide03', '', '', '2020-04-07 23:57:28', '2020-04-07 15:57:28', '', 242, 'http://snplz.local/wp-content/uploads/2020/04/slide03.jpg', 0, 'attachment', 'image/jpeg', 0),
+(244, 1, '2020-04-07 23:57:36', '2020-04-07 15:57:36', 'Slide 03 mob', 'Slide 03 mob', 'Slide 03 mob', 'inherit', 'closed', 'closed', '', 'slide03_m', '', '', '2020-04-07 23:57:47', '2020-04-07 15:57:47', '', 242, 'http://snplz.local/wp-content/uploads/2020/04/slide03_m.jpg', 0, 'attachment', 'image/jpeg', 0),
+(245, 1, '2020-04-08 00:03:05', '2020-04-07 16:03:05', '', 'Slide 04', '', 'publish', 'closed', 'closed', '', 'slide-04', '', '', '2020-04-08 00:03:05', '2020-04-07 16:03:05', '', 0, 'http://snplz.local/?post_type=slide&#038;p=245', 0, 'slide', '', 0),
+(246, 1, '2020-04-08 00:00:10', '2020-04-07 16:00:10', 'Slide 04', 'Slide 04', 'Slide 04', 'inherit', 'closed', 'closed', '', 'slide04', '', '', '2020-04-08 00:00:53', '2020-04-07 16:00:53', '', 245, 'http://snplz.local/wp-content/uploads/2020/04/slide04.jpg', 0, 'attachment', 'image/jpeg', 0),
+(247, 1, '2020-04-08 00:02:50', '2020-04-07 16:02:50', 'Slide 04 mob', 'Slide 04 mob', 'Slide 04 mob', 'inherit', 'closed', 'closed', '', 'slide04_m', '', '', '2020-04-08 00:03:00', '2020-04-07 16:03:00', '', 245, 'http://snplz.local/wp-content/uploads/2020/04/slide04_m.jpg', 0, 'attachment', 'image/jpeg', 0),
+(248, 1, '2020-04-08 00:04:02', '2020-04-07 16:04:02', '', 'Slide 05', '', 'publish', 'closed', 'closed', '', 'slide-05', '', '', '2020-04-08 00:04:02', '2020-04-07 16:04:02', '', 0, 'http://snplz.local/?post_type=slide&#038;p=248', 0, 'slide', '', 0),
+(249, 1, '2020-04-08 00:03:25', '2020-04-07 16:03:25', 'Slide 05', 'Slide 05', 'Slide 05', 'inherit', 'closed', 'closed', '', 'slide05', '', '', '2020-04-08 00:03:34', '2020-04-07 16:03:34', '', 248, 'http://snplz.local/wp-content/uploads/2020/04/slide05.jpg', 0, 'attachment', 'image/jpeg', 0),
+(250, 1, '2020-04-08 00:03:51', '2020-04-07 16:03:51', 'Slide 05 mob', 'Slide 05 mob', 'Slide 05 mob', 'inherit', 'closed', 'closed', '', 'slide05_m', '', '', '2020-04-08 00:03:58', '2020-04-07 16:03:58', '', 248, 'http://snplz.local/wp-content/uploads/2020/04/slide05_m.jpg', 0, 'attachment', 'image/jpeg', 0);
 
 CREATE TABLE `wp_termmeta` (
   `meta_id` bigint UNSIGNED NOT NULL,
@@ -1260,7 +1340,7 @@ INSERT INTO `wp_usermeta` (`umeta_id`, `user_id`, `meta_key`, `meta_value`) VALU
 (26, 1, 'screen_layout_page', '2'),
 (27, 1, 'enable_custom_fields', ''),
 (28, 1, 'wp_user-settings', 'libraryContent=browse&editor_expand=on'),
-(29, 1, 'wp_user-settings-time', '1585469847'),
+(29, 1, 'wp_user-settings-time', '1586275380'),
 (30, 1, 'wp_media_library_mode', 'list'),
 (31, 1, 'closedpostboxes_store', 'a:0:{}'),
 (32, 1, 'metaboxhidden_store', 'a:0:{}'),
@@ -1405,7 +1485,7 @@ ALTER TABLE `wp_actionscheduler_actions`
   MODIFY `action_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=182;
 
 ALTER TABLE `wp_actionscheduler_claims`
-  MODIFY `claim_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=551;
+  MODIFY `claim_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=594;
 
 ALTER TABLE `wp_actionscheduler_groups`
   MODIFY `group_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
@@ -1423,13 +1503,13 @@ ALTER TABLE `wp_links`
   MODIFY `link_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 ALTER TABLE `wp_options`
-  MODIFY `option_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1090;
+  MODIFY `option_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1136;
 
 ALTER TABLE `wp_postmeta`
-  MODIFY `meta_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=760;
+  MODIFY `meta_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=825;
 
 ALTER TABLE `wp_posts`
-  MODIFY `ID` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=237;
+  MODIFY `ID` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=251;
 
 ALTER TABLE `wp_termmeta`
   MODIFY `meta_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
