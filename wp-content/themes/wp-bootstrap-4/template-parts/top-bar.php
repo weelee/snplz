@@ -44,15 +44,15 @@ wp_reset_query ();
           <div class="px-2"><span>Connect with us</span></div>
           <div class="px-2">
 <?php 
-wp_nav_menu (
-  array (
-    'menu' => 'Social Links Menu',
-    'container_class' => 'menu-social',
-    'menu_class' => 'menu menu-icon',
-    'link_before' => '<span>',
-    'link_after' => '</span>',
-  ) 
-); 
+$social_menu = array (
+  'menu' => 'Social Links Menu',
+  'container_class' => 'menu-social',
+  'menu_class' => 'menu menu-icon',
+  'link_before' => '<span>',
+  'link_after' => '</span>',
+);
+
+wp_nav_menu ($social_menu); 
 
 ?>
           </div>

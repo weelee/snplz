@@ -86,7 +86,7 @@ wp_reset_query ();
 				</div>
 				<div class="col-12 col-md-8 d-flex">
 					<div class="position-relative w-100 min-height-55vw min-height-md-0">
-						<embed class="rounded-xl position-absolute w-100 h-100" src="<?php echo $gmap; ?>">
+						<embed class="rounded-xl position-absolute w-100 h-100 shadow" src="<?php echo $gmap; ?>">
 
 						</embed>
 					</div>
@@ -94,22 +94,47 @@ wp_reset_query ();
 			</div>
 
 			<div class="row align-items-start mb-5">
-				<div class="d-none d-md-block col-md-20pct">
+
+				<div class="d-none d-lg-block col-lg-2">
 					<img 
 						class="img-fluid" 
 						src="<?php echo ($logo_footer['url']); ?>"
-						style="width:110px;"
+						style="max-width:110px;"
 					>
 				</div>
-				<div class="col-6 col-md-20pct">
+
+				<div class="col-6 col-md-4 col-lg-20pct">
 					<div><span class="text-uppercase text-muted">What's Happening</span></div>
 					<div><span class="text-uppercase text-muted">Events</span></div>
 					<div><span class="text-uppercase text-muted">New Stores</span></div>
 				</div>
-				<div class="col-6 col-md-20pct">
+				<div class="col-6 col-md-4 col-lg-3">
 					<div><span class="text-uppercase text-muted">Store Directory</span></div>
+<?php 
+$query_store = new WP_Query (
+	array (
+		'post_type' => 'store', 
+	)
+); 
+
+if ($query_store->have_posts()) {
+?>
+	<ul class="list-unstyled font-size-sm pl-2">
+<?php
+	$cats = get_field_object ('store_category', $query_store->posts[0]->ID);
+	foreach ($cats['choices'] as $key => $value) {
+?>
+	<li class="my-1"><a href="/store-directory/?category=<?php echo $key; ?>"><?php echo $value; ?></a></li>
+<?php
+	}
+?>
+	</ul>
+<?php
+}
+?>
 				</div>
-				<div class="col-12 col-md-20pct">
+
+				<div class="col-12 col-md-4 col-lg-20pct">
 					<div class="row">
 						<div class="col-6 col-md-12">
 							<div><span class="text-uppercase text-muted">About Us</span></div>
@@ -119,19 +144,19 @@ wp_reset_query ();
 						</div>
 					</div>
 				</div>
-				<div class="d-none d-md-block col-md-20pct">
+
+				<div class="d-none d-lg-block col-lg-2">
 					<div>
 						<span class="text-uppercase text-muted">Connect With</span>
 <?php 
-wp_nav_menu (
-	array (
-		'menu' => 'Social Links Menu',
-		'container_class' => 'menu-social',
-		'menu_class' => 'menu menu-with-icon list-unstyled',
-		'link_before' => '<span>',
-		'link_after' => '</span>',
-	) 
-); 
+$social_menu = array (
+	'menu' => 'Social Links Menu',
+	'container_class' => 'menu-social',
+	'menu_class' => 'menu menu-with-icon list-unstyled',
+	'link_before' => '<span>',
+	'link_after' => '</span>',
+);
+wp_nav_menu ($social_menu); 
 ?>
 					</div>
 				</div>
