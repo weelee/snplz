@@ -10,6 +10,9 @@
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card mt-3r' ); ?>>
+
+	<?php wp_bootstrap_4_post_thumbnail(); ?>
+
 	<div class="card-body">
 
 		<?php if ( is_sticky() ) : ?>
@@ -30,8 +33,6 @@
 			<?php
 			endif; ?>
 		</header><!-- .entry-header -->
-
-		<?php wp_bootstrap_4_post_thumbnail(); ?>
 
 		<?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
 			<div class="entry-content">

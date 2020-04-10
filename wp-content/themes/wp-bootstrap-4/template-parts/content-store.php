@@ -11,7 +11,6 @@
 
 <?php 
 $category = get_field ('store_category');
-$banner = get_field ('store_banner_image');
 $logo = get_field ('store_logo');
 $address = get_field ('store_address');
 $phone = get_field ('store_phone');
@@ -22,11 +21,12 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
+	<?php wp_bootstrap_4_post_thumbnail(); ?>
+
 	<?php if ( is_sticky() ) : ?>
 		<span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
 	<?php endif; ?>
 	<header class="entry-header">
-		<div class="snplz-store-banner bg-img" style="background-image:url('<?php echo ($banner) ? $banner['url'] : ''; ?>');"></div>
 		<?php if ($logo): ?><img class="img-fluid mb-3 wh-logo-store" src="<?php echo $logo['url']; ?>"><?php endif; ?>
 		<?php if (count($voucher) > 0 && $voucher[0]['value'] === "Yes"): ?>(Sun Plaza voucher accepted)<?php endif; ?>
 		<div class="text-muted"><?php echo $category['label']; ?></div>
@@ -47,8 +47,6 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 		<?php
 		endif; ?>
 	</header><!-- .entry-header -->
-
-	<?php wp_bootstrap_4_post_thumbnail(); ?>
 
 	<?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
 		<div class="entry-content text-muted">

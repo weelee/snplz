@@ -16,7 +16,10 @@ Use it to make something cool, have fun, and share what you've learned with othe
 WP Bootstrap 4 is based on Underscores https://underscores.me/, (C) 2012-2017 Automattic, Inc.
 Underscores is distributed under the terms of the GNU GPL v2 or later.
 */
-body { background-color: #f8f9fa; }
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;900&display=swap');
+
+body { background-color: #f8f9fa; font-family: 'Lato', sans-serif; }
 
 hr { background-color: #ccc; border: 0; height: 1px; margin-bottom: 1.5em; }
 
@@ -149,7 +152,7 @@ blockquote p { font-size: 1.15rem; }
 
 blockquote p:last-child { margin-bottom: 0; }
 
-.navbar-dark .navbar-nav .dropdown-menu a { display: block; width: 100%; padding: .25rem 1.5rem; clear: both; font-weight: 400; color: #212529; text-align: inherit; white-space: nowrap; background-color: transparent; border: 0; }
+/* .navbar-dark .navbar-nav .dropdown-menu a { display: block; width: 100%; padding: .25rem 1.5rem; clear: both; font-weight: 400; color: #212529; text-align: inherit; white-space: nowrap; background-color: transparent; border: 0; } */
 
 .site-footer { padding-top: 3rem; padding-bottom: 3rem; }
 
@@ -281,6 +284,7 @@ select { height: calc(2.25rem + 2px); display: block; width: 100%; padding: .375
 
 .navbar-brand { font-size: 1.5rem; }
 
+/*
 .navbar-dark .navbar-nav .nav-link { color: #fff; opacity: 0.5; }
 
 .navbar-dark .navbar-nav .nav-link:hover, .navbar-dark .navbar-nav .nav-link:focus { color: #fff; opacity: 0.75; }
@@ -292,6 +296,7 @@ select { height: calc(2.25rem + 2px); display: block; width: 100%; padding: .375
 .navbar-dark .navbar-nav .dropdown-menu .active > .nav-link { color: #212529; }
 
 .navbar-dark .navbar-nav .dropdown-menu .nav-link:hover, .navbar-dark .navbar-nav .dropdown-menu .nav-link:focus { color: #212529; }
+*/
 
 .page-template-full-width .site-footer.mt-4, .wb-bp-front-page .site-footer.mt-4 { margin-top: 0 !important; }
 
@@ -353,13 +358,13 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   padding: 0;
   display: flex;
   margin-bottom: 0;
-  margin-right: -1rem;
-  margin-left: -1rem;
+  margin-right: -.5rem;
+  margin-left: -.5rem;
 }
 
 .snplz-top-bar .menu-social .menu .menu-item {
-  padding-right: 1rem;
-  padding-left: 1rem;
+  padding-right: .5rem;
+  padding-left: .5rem;
 }
 
 .snplz-top-bar .menu-social .menu a {
@@ -391,6 +396,101 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   padding-bottom: 100%;
 }
 
+.menu-with-icon .menu-item a {
+  display: block;
+  height: 1.5rem;
+  padding-left: 2rem;
+  background-size: 1.25rem 1.25rem;
+  background-repeat: no-repeat;
+  background-position-x: 0;
+  background-position-y: 50%;
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+}
+
+.menu-icon .menu-item a {
+  display: block;
+  background-size: 1rem 1rem;
+  background-repeat: no-repeat;
+  background-position: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.menu-with-icon .menu-item.icon-facebook a,
+.menu-icon .menu-item.icon-facebook a {
+  background-image: url('assets/images/icon_fb.svg');
+}
+
+.menu-with-icon .menu-item.icon-instagram a,
+.menu-icon .menu-item.icon-instagram a {
+  background-image: url('assets/images/icon_ig.svg');
+}
+
+.menu-icon .menu-item span {
+  display: none;
+}
+
+.width-3 {
+  width: 1rem;
+}
+
+.width-4 {
+  width: 1.5rem;
+}
+
+.height-3 {
+  height: 1rem;
+}
+
+.height-4 {
+  height: 1.5rem;
+}
+
+.font-size-lg {
+  font-size: 1.25rem;
+}
+
+.font-size-inc {
+  font-size: 1.125rem;
+}
+
+.font-size-sm {
+  font-size: .75rem;
+}
+
+.font-size-dec {
+  font-size: .875rem;
+}
+
+.link-white a {
+  color: #fff !important;
+}
+
+.link-body a {
+  color: currentColor;
+}
+
+.link-muted a {
+  color: #888888;
+}
+
+.border-muted {
+  border-color: #6c757d!important
+}
+
+.bg-muted {
+  background-color: #6c757d!important;
+}
+
+.rounded-xl {
+  border-radius: 8px;
+}
+
+.min-height-55vw {
+  min-height: 55vw;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
@@ -402,6 +502,19 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   .wb-hide-mobile-sidebar .wp-bp-sidebar-width { 
     display: block; 
   } 
+
+  .col-md-20pct {
+    padding-right: 15px;
+    padding-left: 15px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 20% !important;
+    max-width: 20% !important;
+  }
+
+  .min-height-md-0 {
+    min-height: 0;
+  }
 
 }
 

@@ -11,51 +11,135 @@
 
 ?>
 
+<?php 
+
+$ID_PAGE_ABOUT = 13;
+
+$args = array ( 
+  'page_id' => $ID_PAGE_ABOUT,
+  'post_type' => 'page',
+  'post_status' => 'publish', 
+);
+
+$tb_query = null; 
+$tb_query = new WP_Query ($args);
+if ($tb_query->have_posts ()) { 
+  while ($tb_query->have_posts ()) : 
+    $tb_query->the_post ();
+		$ophours = get_field ('mall_hours');
+		$address = nl2br (esc_html (get_field ('mall_address_contact')));
+		$phone = get_field ('mall_phone');
+		$email = get_field ('mall_email');
+		$gmap = get_field ('mall_embed_google_map');
+		$logo_footer = get_field ('mall_logo_footer');
+  endwhile; 
+} 
+wp_reset_query ();
+?>
+
 	</div><!-- #content -->
 
-	<footer id="colophon" class="site-footer flex-shrink-0 text-center bg-white mt-4 text-muted">
-
-		<section class="footer-widgets text-left">
-			<div class="container">
-				<div class="row">
-					<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
-						<div class="col">
-							<aside class="widget-area footer-1-area mb-2">
-								<?php dynamic_sidebar( 'footer-1' ); ?>
-							</aside>
-						</div>
-					<?php endif; ?>
-
-					<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
-						<div class="col">
-							<aside class="widget-area footer-2-area mb-2">
-								<?php dynamic_sidebar( 'footer-2' ); ?>
-							</aside>
-						</div>
-					<?php endif; ?>
-
-					<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
-						<div class="col">
-							<aside class="widget-area footer-3-area mb-2">
-								<?php dynamic_sidebar( 'footer-3' ); ?>
-							</aside>
-						</div>
-					<?php endif; ?>
-
-					<?php if ( is_active_sidebar( 'footer-4' ) ) : ?>
-						<div class="col">
-							<aside class="widget-area footer-4-area mb-2">
-								<?php dynamic_sidebar( 'footer-4' ); ?>
-							</aside>
-						</div>
-					<?php endif; ?>
-				</div>
-				<!-- /.row -->
-			</div>
-		</section>
+	<footer id="colophon" class="py-4 flex-shrink-0 bg-dark text-white link-white font-size-dec">
 
 		<div class="container">
-			<div class="site-info d-md-flex align-items-center">
+			<div class="row mb-5">
+				<div class="col-12 col-md-4">
+
+					<div class="d-flex align-items-start mx-n1 mb-4">
+						<div class="px-1 flex-shrink-0">
+							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_location.svg" class="mr-1 width-3 h-auto">
+						</div>
+						<div class="px-1 flex-grow-1">
+							<span><?php echo $address; ?></span>
+						</div>
+					</div>
+
+					<div class="d-flex align-items-start mx-n1 mb-4">
+						<div class="px-1 flex-shrink-0">
+							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_phone.svg" class="mr-1 width-3 h-auto">
+						</div>
+						<div class="px-1 flex-grow-1">
+							<span><?php echo $phone; ?></span>
+						</div>
+					</div>
+
+					<div class="d-flex align-items-start mx-n1 mb-4">
+						<div class="px-1 flex-shrink-0">
+							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_email.svg" class="mr-1 width-3 h-auto">
+						</div>
+						<div class="px-1 flex-grow-1">
+							<span><?php echo $email; ?></span>
+						</div>
+					</div>
+
+					<div class="d-flex align-items-start mx-n1 mb-4">
+						<div class="px-1 flex-shrink-0">
+							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_clock_solid.svg" class="mr-1 width-3 h-auto">
+						</div>
+						<div class="px-1 flex-grow-1">
+							<b>Opening Hours</b>
+							<br />
+							<span><?php echo $ophours; ?></span>
+						</div>
+					</div>
+
+				</div>
+				<div class="col-12 col-md-8 d-flex">
+					<div class="position-relative w-100 min-height-55vw min-height-md-0">
+						<embed class="rounded-xl position-absolute w-100 h-100" src="<?php echo $gmap; ?>">
+
+						</embed>
+					</div>
+				</div>
+			</div>
+
+			<div class="row align-items-start mb-5">
+				<div class="d-none d-md-block col-md-20pct">
+					<img 
+						class="img-fluid" 
+						src="<?php echo ($logo_footer['url']); ?>"
+						style="width:110px;"
+					>
+				</div>
+				<div class="col-6 col-md-20pct">
+					<div><span class="text-uppercase text-muted">What's Happening</span></div>
+					<div><span class="text-uppercase text-muted">Events</span></div>
+					<div><span class="text-uppercase text-muted">New Stores</span></div>
+				</div>
+				<div class="col-6 col-md-20pct">
+					<div><span class="text-uppercase text-muted">Store Directory</span></div>
+				</div>
+				<div class="col-12 col-md-20pct">
+					<div class="row">
+						<div class="col-6 col-md-12">
+							<div><span class="text-uppercase text-muted">About Us</span></div>
+						</div>
+						<div class="col-6 col-md-12">
+							<div><span class="text-uppercase text-muted">Contact Us</span></div>
+						</div>
+					</div>
+				</div>
+				<div class="d-none d-md-block col-md-20pct">
+					<div>
+						<span class="text-uppercase text-muted">Connect With</span>
+<?php 
+wp_nav_menu (
+	array (
+		'menu' => 'Social Links Menu',
+		'container_class' => 'menu-social',
+		'menu_class' => 'menu menu-with-icon list-unstyled',
+		'link_before' => '<span>',
+		'link_after' => '</span>',
+	) 
+); 
+?>
+					</div>
+				</div>
+			</div>
+
+			<hr class="bg-muted" />
+
+			<div class="site-info d-md-flex align-items-center text-muted font-size-dec">
 				<div class="flex-shrink-0">&copy; <?php echo date("Y"); ?> Sun Plaza. All Rights Reserved</div>
 				<div class="flex-grow-1">&nbsp;</div>
 				<div class="flex-shrink-0">

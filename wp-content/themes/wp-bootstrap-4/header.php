@@ -10,6 +10,7 @@
  */
 
 ?>
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -26,48 +27,57 @@
 
 	<header id="masthead" class="site-header flex-shrink-0 <?php if ( get_theme_mod( 'sticky_header', 0 ) ) : echo 'sticky-top'; endif; ?>">
 		<?php get_template_part( 'template-parts/top-bar', 'page' ); ?>
-		<nav id="site-navigation" class="main-navigation navbar navbar-expand-lg navbar-dark bg-dark">
+		<nav id="site-navigation" class="main-navigation navbar navbar-expand-lg bg-white">
 			<div class="container">
-				<?php if( get_theme_mod( 'header_within_container', 0 ) ) : ?><div class="container"><?php endif; ?>
-					<?php the_custom_logo(); ?>
+<?php if( get_theme_mod( 'header_within_container', 0 ) ) : ?><div class="container"><?php endif; ?>
+<?php the_custom_logo(); ?>
 
-					<div class="site-branding-text">
-						<?php
-							if ( is_front_page() && is_home() ) : ?>
-													<h1 class="site-title h3 mb-0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="navbar-brand mb-0"><?php bloginfo( 'name' ); ?></a></h1>
-											<?php else : ?>
-													<h2 class="site-title h3 mb-0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="navbar-brand mb-0"><?php bloginfo( 'name' ); ?></a></h2>
-											<?php
-							endif;
+				<div class="site-branding-text">
+<?php
+	if ( is_front_page() && is_home() ) : 
+?>
+					<h1 class="site-title h3 mb-0">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="navbar-brand mb-0"><?php bloginfo( 'name' ); ?></a>
+					</h1>
+<?php else : ?>
+					<h2 class="site-title h3 mb-0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" class="navbar-brand mb-0"><?php bloginfo( 'name' ); ?></a></h2>
+<?php
+	endif;
 
-							if ( get_theme_mod( 'show_site_description', 1 ) ) {
-													$description = get_bloginfo( 'description', 'display' );
-													if ( $description || is_customize_preview() ) : ?>
-															<p class="site-description"><?php echo esc_html( $description ); ?></p>
-													<?php
-													endif;
-											}
-						?>
+	if ( get_theme_mod( 'show_site_description', 1 ) ) {
+		$description = get_bloginfo( 'description', 'display' );
+		if ( $description || is_customize_preview() ) : 
+?>
+					<p class="site-description"><?php echo esc_html( $description ); ?></p>
+<?php
+	endif;
+}
+?>
 					</div>
 
 					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#primary-menu-wrap" aria-controls="primary-menu-wrap" aria-expanded="false" aria-label="Toggle navigation">
 						<span class="navbar-toggler-icon"></span>
 					</button>
-					<?php
-						wp_nav_menu( array(
-							'theme_location'  => 'menu-1',
-							'menu_id'         => 'primary-menu',
-							'container'       => 'div',
-							'container_class' => 'collapse navbar-collapse',
-							'container_id'    => 'primary-menu-wrap',
-							'menu_class'      => 'navbar-nav ml-auto',
-										'fallback_cb'     => '__return_false',
-										'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-										'depth'           => 2,
-										'walker'          => new WP_bootstrap_4_walker_nav_menu()
-						) );
-					?>
-				<?php if( get_theme_mod( 'header_within_container', 0 ) ) : ?></div><!-- /.container --><?php endif; ?>
+<?php
+	wp_nav_menu ( 
+		array (
+			'theme_location'  => 'menu-1',
+			'menu_id'         => 'primary-menu',
+			'container'       => 'div',
+			'container_class' => 'collapse navbar-collapse',
+			'container_id'    => 'primary-menu-wrap',
+			'menu_class'      => 'navbar-nav ml-auto link-muted',
+				'fallback_cb'     => '__return_false',
+				'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+				'depth'           => 2,
+				'walker'          => new WP_bootstrap_4_walker_nav_menu ()
+		) 
+	);
+
+	if( get_theme_mod( 'header_within_container', 0 ) ) : 
+	?>
+				</div><!-- /.container -->
+	<?php endif; ?>
 			</div>
 		</nav><!-- #site-navigation -->
 	</header><!-- #masthead -->

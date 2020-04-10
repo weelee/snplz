@@ -17,6 +17,8 @@ $date_end = get_field ('campaign_date_end');
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
+  <?php wp_bootstrap_4_post_thumbnail(); ?>
+
   <?php if ( is_sticky() ) : ?>
     <span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
   <?php endif; ?>
@@ -55,8 +57,6 @@ $date_end = get_field ('campaign_date_end');
         <?php
         endif; ?>
       </header><!-- .entry-header -->
-
-      <?php wp_bootstrap_4_post_thumbnail(); ?>
 
       <?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
         <div class="entry-content text-muted">
