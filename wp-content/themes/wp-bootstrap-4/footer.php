@@ -43,7 +43,7 @@ wp_reset_query ();
 
 		<div class="container">
 			<div class="row mb-5">
-				<div class="col-12 col-md-4">
+				<div class="col-12 col-sm-5 col-md-4">
 
 					<div class="d-flex align-items-start mx-n1 mb-4">
 						<div class="px-1 flex-shrink-0">
@@ -84,7 +84,7 @@ wp_reset_query ();
 					</div>
 
 				</div>
-				<div class="col-12 col-md-8 d-flex">
+				<div class="col-12 col-sm-7 col-md-8 d-flex">
 					<div class="position-relative w-100 min-height-55vw min-height-md-0">
 						<embed class="rounded-xl position-absolute w-100 h-100 shadow" src="<?php echo $gmap; ?>">
 
@@ -93,9 +93,10 @@ wp_reset_query ();
 				</div>
 			</div>
 
+			<!-- "sitemap": -->
 			<div class="row align-items-start mb-5">
 
-				<div class="d-none d-lg-block col-lg-2">
+				<div class="d-none d-lg-block col-lg-2 mb-4">
 					<img 
 						class="img-fluid" 
 						src="<?php echo ($logo_footer['url']); ?>"
@@ -103,12 +104,21 @@ wp_reset_query ();
 					>
 				</div>
 
-				<div class="col-6 col-md-4 col-lg-20pct">
-					<div><span class="text-uppercase text-muted">What's Happening</span></div>
-					<div><span class="text-uppercase text-muted">Events</span></div>
-					<div><span class="text-uppercase text-muted">New Stores</span></div>
+				<div class="col-6 col-md-4 col-lg-20pct mb-4">
+					<div class="mb-4">
+						<div><span class="text-uppercase text-muted">What's Happening</span></div>
+					</div>
+
+					<div class="mb-4">
+						<div><span class="text-uppercase text-muted">Events</span></div>
+					</div>
+
+					<div class="mb-4">
+						<div><span class="text-uppercase text-muted">New Stores</span></div>
+					</div>
 				</div>
-				<div class="col-6 col-md-4 col-lg-3">
+
+				<div class="col-6 col-md-4 col-lg-3 mb-4">
 					<div><span class="text-uppercase text-muted">Store Directory</span></div>
 <?php 
 $query_store = new WP_Query (
@@ -119,7 +129,7 @@ $query_store = new WP_Query (
 
 if ($query_store->have_posts()) {
 ?>
-	<ul class="list-unstyled font-size-sm pl-2">
+	<ul class="list-unstyled font-size-sm pl-2 mb-4">
 <?php
 	$cats = get_field_object ('store_category', $query_store->posts[0]->ID);
 	foreach ($cats['choices'] as $key => $value) {
@@ -134,19 +144,24 @@ if ($query_store->have_posts()) {
 ?>
 				</div>
 
-				<div class="col-12 col-md-4 col-lg-20pct">
+				<div class="col-12 col-md-4 col-lg-20pct mb-4">
 					<div class="row">
 						<div class="col-6 col-md-12">
-							<div><span class="text-uppercase text-muted">About Us</span></div>
+							<div class="mb-4">
+								<div><span class="text-uppercase text-muted">About Us</span></div>
+							</div>
 						</div>
+
 						<div class="col-6 col-md-12">
-							<div><span class="text-uppercase text-muted">Contact Us</span></div>
+							<div class="mb-4">
+								<div><span class="text-uppercase text-muted">Contact Us</span></div>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="d-none d-lg-block col-lg-2">
-					<div>
+				<div class="d-none d-lg-block col-lg-2 mb-4">
+					<div class="mb-4">
 						<span class="text-uppercase text-muted">Connect With</span>
 <?php 
 $social_menu = array (
@@ -161,6 +176,7 @@ wp_nav_menu ($social_menu);
 					</div>
 				</div>
 			</div>
+			<!-- /"sitemap" -->
 
 			<hr class="bg-muted" />
 
