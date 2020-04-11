@@ -13,28 +13,16 @@
 
 <?php 
 
-$ID_PAGE_ABOUT = 13;
+$PAGE_ABOUT = (get_page_by_path ('about'));
+$ID_PAGE_ABOUT = $PAGE_ABOUT->ID;
 
-$args = array ( 
-  'page_id' => $ID_PAGE_ABOUT,
-  'post_type' => 'page',
-  'post_status' => 'publish', 
-);
+$ophours = get_field ('mall_hours', $ID_PAGE_ABOUT);
+$address = get_field ('mall_address_contact', $ID_PAGE_ABOUT);
+$phone = get_field ('mall_phone', $ID_PAGE_ABOUT);
+$email = get_field ('mall_email', $ID_PAGE_ABOUT);
+$gmap = get_field ('mall_embed_google_map', $ID_PAGE_ABOUT);
+$logo_footer = get_field ('mall_logo_footer', $ID_PAGE_ABOUT);
 
-$tb_query = null; 
-$tb_query = new WP_Query ($args);
-if ($tb_query->have_posts ()) { 
-  while ($tb_query->have_posts ()) : 
-    $tb_query->the_post ();
-		$ophours = get_field ('mall_hours');
-		$address = nl2br (esc_html (get_field ('mall_address_contact')));
-		$phone = get_field ('mall_phone');
-		$email = get_field ('mall_email');
-		$gmap = get_field ('mall_embed_google_map');
-		$logo_footer = get_field ('mall_logo_footer');
-  endwhile; 
-} 
-wp_reset_query ();
 ?>
 
 	</div><!-- #content -->
@@ -50,7 +38,7 @@ wp_reset_query ();
 							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_location.svg" class="mr-1 width-3 h-auto">
 						</div>
 						<div class="px-1 flex-grow-1">
-							<span><?php echo $address; ?></span>
+							<span class="mb-p-last-0"><?php echo $address; ?></span>
 						</div>
 					</div>
 
@@ -107,31 +95,116 @@ wp_reset_query ();
 				<div class="col-6 col-md-4 col-lg-20pct mb-4">
 					<div class="mb-4">
 						<div><span class="text-uppercase text-muted">What's Happening</span></div>
+<?php
+$args = Array (
+  'post_type' => 'promotion',
+  'post_status' => 'publish', 
+);
+$tb_query = null; 
+$tb_query = new WP_Query ($args);
+if ($tb_query->have_posts ()) { 
+	$posts = $tb_query->posts;
+	if (count ($posts) > 0):
+?>
+						<ul class="list-unstyled pl-2 mb-4">
+							<li class="my-1">
+								<a href="<?php echo get_permalink (get_page_by_title ('Promotions')); ?>">Promotions</a>
+							</li>
+<?php 
+	foreach ($posts as $promo) {
+		$dotm = get_field ('promo_dealmonth', $promo->ID);
+		if ($dotm) {
+?>
+							<li class="my-1">
+								<a href="<?php echo get_permalink ($promo->ID); ?>">Deal of the Month</a>
+							</li>
+<?php
+			break;
+		}
+	}
+?>
+						</ul>
+<?php
+	endif;
+} 
+wp_reset_query ();
+?>
 					</div>
 
 					<div class="mb-4">
-						<div><span class="text-uppercase text-muted">Events</span></div>
+					<div><span class="text-uppercase text-muted">Events</span></div>
+<?php
+$args = Array (
+  'post_type' => 'event',
+  'post_status' => 'publish', 
+);
+$tb_query = null; 
+$tb_query = new WP_Query ($args);
+if ($tb_query->have_posts ()) { 
+	$posts = $tb_query->posts;
+	if (count ($posts) > 0):
+?>
+						<ul class="list-unstyled pl-2 mb-4">
+<?php 
+	foreach ($posts as $event) {
+?>
+							<li class="my-1">
+								<a href="<?php echo get_permalink ($event->ID); ?>"><?php echo $event->post_title; ?></a>
+							</li>
+<?php
+	}
+?>
+						</ul>
+<?php
+	endif;
+} 
+wp_reset_query ();
+?>
+
 					</div>
 
 					<div class="mb-4">
+<?php 
+$starray = array (
+	'post_type' => 'store', 
+	'post_status' => 'publish', 
+);
+$query_store = new WP_Query ($starray); 
+$stores = $query_store->posts;
+$new_stores = [];
+foreach ($stores as $store) {
+	$new_store = get_field ('store_isnew', $store->ID);
+	if ($new_store) {
+		$new_stores[] = $store;
+	}
+}
+
+if (count ($new_stores) > 0):
+?>
 						<div><span class="text-uppercase text-muted">New Stores</span></div>
+						<ul class="list-unstyled pl-2 mb-4">
+<?php 
+	foreach ($new_stores as $store) {
+?>
+							<li class="my-1">
+								<a href="<?php echo get_permalink ($store->ID); ?>"><?php echo $store->post_title; ?></a>
+							</li>
+<?php
+	}
+?>
+						</ul>
+<?php endif; ?>
 					</div>
 				</div>
 
 				<div class="col-6 col-md-4 col-lg-3 mb-4">
 					<div><span class="text-uppercase text-muted">Store Directory</span></div>
 <?php 
-$query_store = new WP_Query (
-	array (
-		'post_type' => 'store', 
-	)
-); 
-
-if ($query_store->have_posts()) {
+if (count ($stores) > 0) {
 ?>
-	<ul class="list-unstyled font-size-sm pl-2 mb-4">
+	<ul class="list-unstyled pl-2 mb-4">
 <?php
-	$cats = get_field_object ('store_category', $query_store->posts[0]->ID);
+	$cats = get_field_object ('store_category', $stores[0]->ID);
 	foreach ($cats['choices'] as $key => $value) {
 ?>
 	<li class="my-1"><a href="/store-directory/?category=<?php echo $key; ?>"><?php echo $value; ?></a></li>
@@ -149,12 +222,40 @@ if ($query_store->have_posts()) {
 						<div class="col-6 col-md-12">
 							<div class="mb-4">
 								<div><span class="text-uppercase text-muted">About Us</span></div>
-							</div>
+									<ul class="list-unstyled pl-2 mb-4">
+										<li class="my-1">
+											<a href="<?php echo get_permalink ($ID_PAGE_ABOUT); ?>">Our Story</a>
+										</li>
+<?php
+$abarg = Array (
+	'post_parent' => $ID_PAGE_ABOUT,
+	'post_type' => 'page'
+);
+$abquery = new WP_Query ($abarg);
+$children = $abquery->posts;
+foreach ($children as $child) {
+?>									<li class="my-1">
+											<a href="<?php echo get_permalink ($child->ID); ?>"><?php echo get_the_title ($child->ID); ?></a>
+										</li>
+<?php
+}
+?>
+									</ul>
+								</div>
 						</div>
 
 						<div class="col-6 col-md-12">
 							<div class="mb-4">
 								<div><span class="text-uppercase text-muted">Contact Us</span></div>
+								<ul class="list-unstyled pl-2 mb-4">
+									<li class="my-1">
+<?php 
+$PAGE_CONTACT = get_page_by_path ('contact');
+$ID_PAGE_CONTACT = $PAGE_CONTACT->ID;
+?>
+										<a href="<?php echo get_permalink ($ID_PAGE_CONTACT); ?>"><?php echo get_the_title ($ID_PAGE_CONTACT); ?></a>
+									</li>
+								</ul>
 							</div>
 						</div>
 					</div>
@@ -180,17 +281,24 @@ wp_nav_menu ($social_menu);
 
 			<hr class="bg-muted" />
 
-			<div class="site-info d-md-flex align-items-center text-muted font-size-dec">
+			<div class="site-info d-md-flex align-items-center text-center text-md-left text-muted font-size-dec">
 				<div class="flex-shrink-0">&copy; <?php echo date("Y"); ?> Sun Plaza. All Rights Reserved</div>
 				<div class="flex-grow-1">&nbsp;</div>
 				<div class="flex-shrink-0">
-					<div>
-						<div class="d-inline-block align-middle px-1 has-separator">Terms of Use</div>
-						<div class="d-inline-block align-middle px-1 has-separator">FAQs</div>
-						<div class="d-inline-block align-middle px-1 has-separator">Privacy Policy</div>
+					<div class="link-muted">
+						<div class="d-inline-block align-middle px-2 has-separator">
+							<a class="link-muted" href="">Terms of Use</a>
+						</div>
+						<div class="d-inline-block align-middle px-2 has-separator">
+							<a class="link-muted" href="">FAQs</a>
+						</div>
+						<div class="d-inline-block align-middle px-2 has-separator">
+							<a class="link-muted" href="">Privacy Policy</a>
+						</div>
 					</div>
 				</div>
 			</div><!-- .site-info -->
+
 		</div>
 		<!-- /.container -->
 	</footer><!-- #colophon -->

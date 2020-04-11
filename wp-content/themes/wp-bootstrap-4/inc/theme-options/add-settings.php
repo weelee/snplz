@@ -12,6 +12,7 @@ WP_Bootstrap_4_Kirki::add_panel( 'theme_options', array(
     'title'       => esc_html__( 'Theme Options', 'wp-bootstrap-4' ),
 ) );
 
+/*
 WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 	'settings' => 'logo_height',
 	'label'    => esc_html__( 'Logo Height (in px)', 'wp-bootstrap-4' ),
@@ -38,6 +39,7 @@ WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 		)
     )
 ) );
+*/
 
 // Add settings
 include( get_template_directory() . '/inc/theme-options/theme-colors.php' );

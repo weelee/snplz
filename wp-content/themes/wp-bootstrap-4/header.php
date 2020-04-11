@@ -27,10 +27,12 @@
 
 	<header id="masthead" class="site-header flex-shrink-0 <?php if ( get_theme_mod( 'sticky_header', 0 ) ) : echo 'sticky-top'; endif; ?>">
 		<?php get_template_part( 'template-parts/top-bar', 'page' ); ?>
-		<nav id="site-navigation" class="main-navigation navbar navbar-expand-lg bg-white">
+		<nav id="site-navigation" class="main-navigation navbar navbar-expand-lg bg-white py-3">
 			<div class="container">
 <?php if( get_theme_mod( 'header_within_container', 0 ) ) : ?><div class="container"><?php endif; ?>
-<?php the_custom_logo(); ?>
+				<div class="w-logo-header">
+					<?php the_custom_logo(); ?>
+				</div>
 
 				<div class="site-branding-text">
 <?php

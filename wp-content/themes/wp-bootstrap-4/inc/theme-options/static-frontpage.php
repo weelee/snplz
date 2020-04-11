@@ -76,3 +76,11 @@ WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 	'type'     => 'checkbox',
     'default'  => 1
 ) );
+
+WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
+	'settings' => 'show_main_content_title',
+	'label'    => esc_html__( 'Show Main Content Title', 'wp-bootstrap-4' ),
+	'section'  => 'wp_bp_frontpage',
+	'type'     => 'checkbox',
+    'default'  => 1
+) );
