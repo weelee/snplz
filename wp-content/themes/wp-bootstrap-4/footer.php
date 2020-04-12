@@ -22,6 +22,7 @@ $phone = get_field ('mall_phone', $ID_PAGE_ABOUT);
 $email = get_field ('mall_email', $ID_PAGE_ABOUT);
 $gmap = get_field ('mall_embed_google_map', $ID_PAGE_ABOUT);
 $logo_footer = get_field ('mall_logo_footer', $ID_PAGE_ABOUT);
+$copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $ID_PAGE_ABOUT));
 
 ?>
 
@@ -282,18 +283,18 @@ wp_nav_menu ($social_menu);
 			<hr class="bg-muted" />
 
 			<div class="site-info d-md-flex align-items-center text-center text-md-left text-muted font-size-dec">
-				<div class="flex-shrink-0">&copy; <?php echo date("Y"); ?> Sun Plaza. All Rights Reserved</div>
+				<div class="flex-shrink-0"><?php echo $copyright; ?></div>
 				<div class="flex-grow-1">&nbsp;</div>
 				<div class="flex-shrink-0">
 					<div class="link-muted">
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="">Terms of Use</a>
+							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('terms-of-use')); ?>">Terms of Use</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="">FAQs</a>
+							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('faq')); ?>">FAQs</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="">Privacy Policy</a>
+							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('privacy-policy')); ?>">Privacy Policy</a>
 						</div>
 					</div>
 				</div>

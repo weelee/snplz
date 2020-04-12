@@ -38,7 +38,7 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   font-weight: bold;
 }
 
-body { background-color: #f8f9fa; font-family: 'Gill Sans', sans-serif; }
+body { background-color: #fff; }
 
 hr { background-color: #ccc; border: 0; height: 1px; margin-bottom: 1.5em; }
 
@@ -481,11 +481,11 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 }
 
 .font-size-sm {
-  font-size: .75rem;
+  font-size: .875rem;
 }
 
 .font-size-dec {
-  font-size: .875rem;
+  font-size: .9375rem;
 }
 
 .link-white a,
@@ -519,26 +519,78 @@ a.link-muted {
   min-height: 55vw;
 }
 
-.wh-heading-welcome {
-  width: 90vw;
-  max-width: 500px;
+.top-heading-welcome {
+  top: 1rem;
 }
 
 .mb-p-last-0 p:last-of-type {
   margin-bottom: 0 !important;
 }
 
+.slick-dots {
+  position: absolute;
+  bottom: 2rem;
+}
+
 .slick-dots li button {
   outline: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: #fff;
+  border-radius: 99999px;
+  box-shadow: 0 0 .5rem 0 rgba(0,0,0,0.125);
+}
+
+.slick-dots li.slick-active button {
+  background-color: #F88216;
+  box-shadow: 0 0 .5rem .25rem rgba(255,255,255,0.333);
+}
+
+.slick-dots li button::before {
+  content: "";
+}
+
+.slick-dotted.slick-slider {
+  margin-bottom: 0;
 }
 
 .wh-slick-item {
-  height: 120vw;
+  height: 110vw;
+}
+
+.wh-heading-welcome {
+  width: 90vw;
+  max-width: 360px;
+}
+
+.z-0 {
+  z-index: 0;
+}
+
+.z-1 {
+  z-index: 1;
 }
 
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
+@media (min-width:576px) {
+
+  .wh-slick-item {
+    height: 36vw;
+  }
+
+  .top-heading-welcome {
+    top: 8vw;
+  }
+
+  .wh-heading-welcome {
+    width: 50vw;
+    max-width: none;
+  }
+
+}
+
 @media (min-width: 768px) { 
   .hentry.card .card-body { 
     padding: 2.5rem 4rem; 
@@ -569,8 +621,12 @@ a.link-muted {
     text-align: left;
   }
 
-  .wh-slick-item {
-    height: 36vw;
+  .top-heading-welcome {
+    top: 9vw;
+  }
+
+  .wh-heading-welcome {
+    width: 40vw;
   }
 
 }
@@ -586,9 +642,25 @@ a.link-muted {
     max-width: 20% !important;
   }
 
+  .top-heading-welcome {
+    top: 10vw;
+  }
+
+  .wh-heading-welcome {
+    width: 35vw;
+  }
 
 }
 
 @media (min-width:1200px) {
 
+  .top-heading-welcome {
+    top: 11vw;
+  }
+
+  .wh-heading-welcome {
+    width: 27vw;
+  }
+
+    
 }

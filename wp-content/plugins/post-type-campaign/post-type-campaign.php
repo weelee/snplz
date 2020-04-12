@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Post Type: Campaign
+Plugin Name: Sun Plaza: Post Type: Campaign
 Description: Custom Post Type for Sun Plaza
 Version: 0.0.1
 Author: wLee

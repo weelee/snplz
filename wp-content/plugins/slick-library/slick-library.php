@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Slick library
+Plugin Name: Sun Plaza: Slick Carousel library
 Description: Add Slick Carousel library
 Version: 0.0.1
 Author: wLee

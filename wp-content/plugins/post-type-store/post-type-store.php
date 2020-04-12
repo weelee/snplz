@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Post Type: Store
+Plugin Name: Sun Plaza: Post Type: Store
 Description: Custom Post Type for Sun Plaza
 Version: 0.0.1
 Author: wLee

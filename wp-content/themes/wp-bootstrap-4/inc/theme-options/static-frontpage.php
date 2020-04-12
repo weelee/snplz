@@ -7,6 +7,7 @@ WP_Bootstrap_4_Kirki::add_section( 'wp_bp_frontpage', array(
     'theme_supports' => '',
 ) );
 
+/*
 if( class_exists( 'Kirki' ) ) {
     function wp_bootstrap_4_move_header_bg_image( $wp_customize ) {
         $wp_customize->get_control( 'header_image' )->section = 'wp_bp_frontpage';
@@ -14,7 +15,6 @@ if( class_exists( 'Kirki' ) ) {
     add_action( 'customize_register', 'wp_bootstrap_4_move_header_bg_image' );
 }
 
-/*
 WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 	'settings' => 'front_cover_title',
 	'label'    => esc_html__( 'Cover Title', 'wp-bootstrap-4' ),
@@ -68,6 +68,14 @@ WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 	'type'     => 'dropdown-pages',
 ) );
 */
+
+WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
+	'settings' => 'show_carousel',
+	'label'    => esc_html__( 'Show Slide Carousel', 'wp-bootstrap-4' ),
+	'section'  => 'wp_bp_frontpage',
+	'type'     => 'checkbox',
+    'default'  => 1
+) );
 
 WP_Bootstrap_4_Kirki::add_field( 'wp_bootstrap_4_theme', array(
 	'settings' => 'show_main_content',

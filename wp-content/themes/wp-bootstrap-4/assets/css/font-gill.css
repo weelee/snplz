@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'Gill Sans';
+  src: url('../fonts/GillSans/GillSans-Light.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100;
+}
+
+@font-face {
+  font-family: 'Gill Sans';
+  src: url('../fonts/GillSans/GillSans.ttf') format('truetype');
+  font-style: normal;
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: 'Gill Sans';
+  src: url('../fonts/GillSans/GillSans-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: bold;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Gill Sans', Verdana, Geneva, Tahoma, sans-serif;
+}

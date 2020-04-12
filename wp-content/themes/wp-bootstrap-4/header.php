@@ -84,4 +84,4 @@
 		</nav><!-- #site-navigation -->
 	</header><!-- #masthead -->
 
-	<div id="content" class="site-content flex-grow-1">
+	<div id="content" class="site-content flex-grow-1 position-relative">
