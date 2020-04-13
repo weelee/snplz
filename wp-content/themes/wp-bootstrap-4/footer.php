@@ -32,7 +32,7 @@ $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $I
 
 		<div class="container">
 			<div class="row mb-5">
-				<div class="col-12 col-sm-5 col-md-4">
+				<div class="col-12 col-sm-5 col-lg-4">
 
 					<div class="d-flex align-items-start mx-n1 mb-4">
 						<div class="px-1 flex-shrink-0">
@@ -73,7 +73,7 @@ $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $I
 					</div>
 
 				</div>
-				<div class="col-12 col-sm-7 col-md-8 d-flex">
+				<div class="col-12 col-sm-7 col-lg-8 d-flex">
 					<div class="position-relative w-100 min-height-55vw min-height-md-0">
 						<embed class="rounded-xl position-absolute w-100 h-100 shadow" src="<?php echo $gmap; ?>">
 
@@ -82,6 +82,63 @@ $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $I
 				</div>
 			</div>
 
+<?php
+
+$args = Array (
+  'post_type' => 'promotion',
+	'post_status' => 'publish', 
+	'posts_per_page' => -1,
+);
+$query = new WP_Query ($args);
+$promos = $query->posts;
+
+$args = Array (
+  'post_type' => 'event',
+	'post_status' => 'publish', 
+	'posts_per_page' => -1,
+);
+$query = new WP_Query ($args);
+$events = $query->posts;
+
+$args = Array (
+  'post_type' => 'campaign',
+	'post_status' => 'publish', 
+	'posts_per_page' => -1,
+);
+$query = new WP_Query ($args);
+$campaigns = $query->posts;
+
+$args = Array (
+  'post_type' => 'store',
+	'post_status' => 'publish', 
+	'posts_per_page' => -1,
+);
+$query = new WP_Query ($args);
+$stores = $query->posts;
+
+wp_reset_query ();
+
+$catstore = [];
+$new_stores = [];
+foreach ($stores as $store) {
+	$cat = get_field ('store_category', $store->ID);
+	if (!in_array ($cat, $catstore)) {
+		$catstore[] = $cat;
+	}
+	$isnew = get_field ('store_isnew', $store->ID);
+	if ($isnew) {
+		$new_stores[] = $store;
+	}
+}
+
+if (count ($promos) > 0 || count ($campaigns) > 0 || count($events) > 0 || count ($new_stores) > 0) {
+	$has_col1 = true;
+}
+else {
+	$has_col1 = false;
+}
+
+?>
 			<!-- "sitemap": -->
 			<div class="row align-items-start mb-5">
 
@@ -93,134 +150,91 @@ $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $I
 					>
 				</div>
 
-				<div class="col-6 col-md-4 col-lg-20pct mb-4">
+				<!-- col 1: -->
+<?php if ($has_col1): ?>
+				<div class="col-6 col-sm-5 col-md-3 col-lg-20pct mb-4">
+<?php if (count ($promos) > 0 || count ($campaigns) > 0 || count($events) > 0): ?>
+<?php if (count ($promos) > 0 || count ($campaigns) > 0): ?>
 					<div class="mb-4">
 						<div><span class="text-uppercase text-muted">What's Happening</span></div>
-<?php
-$args = Array (
-  'post_type' => 'promotion',
-  'post_status' => 'publish', 
-);
-$tb_query = null; 
-$tb_query = new WP_Query ($args);
-if ($tb_query->have_posts ()) { 
-	$posts = $tb_query->posts;
-	if (count ($posts) > 0):
-?>
 						<ul class="list-unstyled pl-2 mb-4">
+<?php if (count ($promos) > 0): ?>
 							<li class="my-1">
-								<a href="<?php echo get_permalink (get_page_by_title ('Promotions')); ?>">Promotions</a>
+								<a href="<?php echo get_permalink (get_page_by_path ('promotions')); ?>">Promotions</a>
 							</li>
+<?php endif; /* (count ($promos) > 0) */ ?>
 <?php 
-	foreach ($posts as $promo) {
+	foreach ($promos as $promo):
 		$dotm = get_field ('promo_dealmonth', $promo->ID);
-		if ($dotm) {
+		if ($dotm != NULL):
 ?>
 							<li class="my-1">
 								<a href="<?php echo get_permalink ($promo->ID); ?>">Deal of the Month</a>
 							</li>
 <?php
 			break;
-		}
-	}
+		endif; /* ($dotm != NULL) */
+	endforeach; /* ($promos as $promo) */
 ?>
+<?php if (count ($campaigns) > 0): ?>
+							<li class="my-1">
+								<a href="<?php echo get_permalink (get_page_by_path ('campaigns')); ?>">Campaigns</a>
+							</li>
+<?php endif; /* (count ($campaigns) > 0) */ ?>
 						</ul>
-<?php
-	endif;
-} 
-wp_reset_query ();
-?>
 					</div>
+<?php endif; /* (count ($promos) > 0 || count ($campaigns) > 0) */ ?>
 
 					<div class="mb-4">
+<?php if (count ($events) > 0): ?>
 					<div><span class="text-uppercase text-muted">Events</span></div>
-<?php
-$args = Array (
-  'post_type' => 'event',
-  'post_status' => 'publish', 
-);
-$tb_query = null; 
-$tb_query = new WP_Query ($args);
-if ($tb_query->have_posts ()) { 
-	$posts = $tb_query->posts;
-	if (count ($posts) > 0):
-?>
 						<ul class="list-unstyled pl-2 mb-4">
-<?php 
-	foreach ($posts as $event) {
-?>
+<?php foreach ($events as $event): ?>
 							<li class="my-1">
 								<a href="<?php echo get_permalink ($event->ID); ?>"><?php echo $event->post_title; ?></a>
 							</li>
-<?php
-	}
-?>
+<?php endforeach; /* ($events as $event) */ ?>
 						</ul>
-<?php
-	endif;
-} 
-wp_reset_query ();
-?>
+<?php endif; /* (count ($events) > 0) */ ?>
 
 					</div>
+<?php endif; /* (count ($promos) > 0 || count ($campaigns) > 0 || count($events) > 0) */ ?>
 
+<?php if (count ($new_stores) > 0): ?>
 					<div class="mb-4">
-<?php 
-$starray = array (
-	'post_type' => 'store', 
-	'post_status' => 'publish', 
-);
-$query_store = new WP_Query ($starray); 
-$stores = $query_store->posts;
-$new_stores = [];
-foreach ($stores as $store) {
-	$new_store = get_field ('store_isnew', $store->ID);
-	if ($new_store) {
-		$new_stores[] = $store;
-	}
-}
-
-if (count ($new_stores) > 0):
-?>
 						<div><span class="text-uppercase text-muted">New Stores</span></div>
 						<ul class="list-unstyled pl-2 mb-4">
-<?php 
-	foreach ($new_stores as $store) {
-?>
+<?php foreach ($new_stores as $store): ?>
 							<li class="my-1">
 								<a href="<?php echo get_permalink ($store->ID); ?>"><?php echo $store->post_title; ?></a>
 							</li>
-<?php
-	}
-?>
+<?php endforeach; /* ($new_stores as $store) */ ?>
 						</ul>
-<?php endif; ?>
 					</div>
-				</div>
+<?php endif; /* (count ($new_stores) > 0) */ ?>
 
-				<div class="col-6 col-md-4 col-lg-3 mb-4">
+				</div>
+<?php endif; /* (count ($promos) > 0 || count ($campaigns) > 0 || count($new_stores) > 0 || count ($new_stores) > 0) */ ?>
+				<!-- /col 1 -->
+
+				<!-- col 2: -->
+				<div class="<?php if ($has_col1) echo "col-6 col-sm-7 col-md-5 col-lg-3"; else echo "col-12 col-sm-7 col-md-5 col-lg-5"; ?> mb-4">
 					<div><span class="text-uppercase text-muted">Store Directory</span></div>
-<?php 
-if (count ($stores) > 0) {
-?>
-	<ul class="list-unstyled pl-2 mb-4">
+					<ul class="list-unstyled pl-2 mb-4">
 <?php
-	$cats = get_field_object ('store_category', $stores[0]->ID);
-	foreach ($cats['choices'] as $key => $value) {
+	foreach ($catstore as $cat):
 ?>
-	<li class="my-1"><a href="/store-directory/?category=<?php echo $key; ?>"><?php echo $value; ?></a></li>
-<?php
-	}
-?>
-	</ul>
-<?php
-}
-?>
+						<li class="my-1"><a href="/store-directory/?category=<?php echo $cat['value']; ?>"><?php echo $cat['label']; ?></a></li>
+<?php endforeach; ?>
+					</ul>
 				</div>
+				<!-- /col 2 -->
 
-				<div class="col-12 col-md-4 col-lg-20pct mb-4">
+				<!-- col: 3 -->
+				<div class="<?php if ($has_col1) echo "col-12 col-sm-8 col-md-4 col-lg-20pct"; else echo "col-12 col-sm-5 col-md-4 col-lg-3"; ?> mb-4">
 					<div class="row">
-						<div class="col-6 col-md-12">
+
+						<div class="<?php if ($has_col1) echo "col-6 col-md-12"; else echo "col-6 col-sm-12"; ?>">
 							<div class="mb-4">
 								<div><span class="text-uppercase text-muted">About Us</span></div>
 									<ul class="list-unstyled pl-2 mb-4">
@@ -230,22 +244,23 @@ if (count ($stores) > 0) {
 <?php
 $abarg = Array (
 	'post_parent' => $ID_PAGE_ABOUT,
-	'post_type' => 'page'
+	'post_type' => 'page',
+	'posts_per_page' => -1,
 );
 $abquery = new WP_Query ($abarg);
 $children = $abquery->posts;
-foreach ($children as $child) {
+foreach ($children as $child):
 ?>									<li class="my-1">
 											<a href="<?php echo get_permalink ($child->ID); ?>"><?php echo get_the_title ($child->ID); ?></a>
 										</li>
 <?php
-}
+endforeach;
 ?>
 									</ul>
 								</div>
 						</div>
 
-						<div class="col-6 col-md-12">
+						<div class="<?php if ($has_col1) echo "col-6 col-md-12"; else echo "col-6 col-sm-12"; ?>">
 							<div class="mb-4">
 								<div><span class="text-uppercase text-muted">Contact Us</span></div>
 								<ul class="list-unstyled pl-2 mb-4">
@@ -256,15 +271,26 @@ $ID_PAGE_CONTACT = $PAGE_CONTACT->ID;
 ?>
 										<a href="<?php echo get_permalink ($ID_PAGE_CONTACT); ?>"><?php echo get_the_title ($ID_PAGE_CONTACT); ?></a>
 									</li>
+									<?php
+$carg = Array (
+	'post_parent' => $ID_PAGE_CONTACT,
+	'post_type' => 'page',
+	'posts_per_page' => -1,
+);
+$cquery = new WP_Query ($carg);
+$children = $cquery->posts;
+foreach ($children as $child):
+?>									<li class="my-1">
+											<a href="<?php echo get_permalink ($child->ID); ?>"><?php echo get_the_title ($child->ID); ?></a>
+										</li>
+<?php endforeach; ?>
 								</ul>
 							</div>
 						</div>
-					</div>
-				</div>
 
-				<div class="d-none d-lg-block col-lg-2 mb-4">
-					<div class="mb-4">
-						<span class="text-uppercase text-muted">Connect With</span>
+						<div class="<?php if ($has_col1) echo "d-none d-md-block col-md-12 d-lg-none"; else echo "col-6 col-sm-12 d-md-none"; ?>">
+							<div class="mb-4">
+								<div><span class="text-uppercase text-muted">Connect With</span></div>
 <?php 
 $social_menu = array (
 	'menu' => 'Social Links Menu',
@@ -275,8 +301,24 @@ $social_menu = array (
 );
 wp_nav_menu ($social_menu); 
 ?>
+							</div>
+						</div>
+
 					</div>
 				</div>
+				<!-- /col 3 -->
+
+				<!-- col 4: -->
+				<div class="<?php if ($has_col1) echo "col-12 col-sm-4 d-md-none d-lg-block col-lg-2"; else echo "d-none d-md-block col-md-3 col-lg-2"; ?> mb-4">
+					<div class="mb-4">
+						<div><span class="text-uppercase text-muted">Connect With</span></div>
+<?php 
+wp_nav_menu ($social_menu); 
+?>
+					</div>
+				</div>
+				<!-- /col 4 -->
+
 			</div>
 			<!-- /"sitemap" -->
 

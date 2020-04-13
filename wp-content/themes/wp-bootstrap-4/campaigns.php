@@ -59,7 +59,7 @@ $wpb_all_query->the_post();
 wp_reset_postdata ();
 else: 
 ?>
-          <p><?php _e ('No items found.'); ?></p>
+          <p><?php _e ('There are no ongoing campaigns.'); ?></p>
 <?php endif; ?>
 
 <?php

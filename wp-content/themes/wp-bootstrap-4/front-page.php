@@ -12,7 +12,11 @@ else {
 
 ?>
 
-  <?php if (get_theme_mod ('show_carousel', 1)) { get_template_part ('template-parts/landing-slick-carousel', 'front-page'); } ?>
+  <?php 
+    if (get_theme_mod ('show_carousel', 1)) { 
+      get_template_part ('template-parts/landing-slick-carousel', 'front-page'); 
+    } 
+  ?>
 
   <?php if (get_theme_mod ('show_main_content', 1)) : ?>
     <section class="wp-bp-main-content">
