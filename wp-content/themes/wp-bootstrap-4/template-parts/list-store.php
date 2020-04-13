@@ -64,6 +64,7 @@
   }
 
   function do_filter () {
+    survive = 0;
     $('.item-store').each (
       function (index, item) {
         if (!cat && !alpha) {
@@ -97,16 +98,39 @@
     );
   }
 
+  function set_filter_active () {
+    $('.item-sort').each (
+      function (index, item) {
+        if ($(item).data ('sort') === alpha) {
+          $(item).addClass ("active");
+        }
+        else {
+          $(item).removeClass ("active");
+        }
+      }
+    );
+
+    $('.item-cat').each (
+      function (index, item) {
+        if ($(item).data ('cat') === cat) {
+          $(item).addClass ("active");
+        }
+        else {
+          $(item).removeClass ("active");
+        }
+      }
+    );
+  }
+
   function init_btn_alpha () {
-    $('.item-filter').each (
+    $('.item-sort').each (
       function (index, item) {
         $(item).on (
           "click.__filter",
           function (e) {
             e.preventDefault ();
             setUrlParam ('sort', $(item).attr ('data-sort'));
-            readUrlParams ();
-            do_filter ();
+            on_do_filter ();
           }
         )
       }
@@ -121,8 +145,7 @@
           function (e) {
             e.preventDefault ();
             setUrlParam ('category', $(item).attr ('data-cat'));
-            readUrlParams ();
-            do_filter ();
+            on_do_filter ();
           }
         )
       }
@@ -135,20 +158,65 @@
       function (e) {
         e.preventDefault ();
         setUrlParam ('category', "");
-        setUrlParam ('sort', "");
-        readUrlParams ();
-        do_filter ();
+        // setUrlParam ('sort', "");
+        on_do_filter ();
       }
     );
+  }
+
+  function disable_empty () {
+    $('.item-sort').each (
+      function (index, item) {
+        if (!cat) {
+          $(item).prop ('disabled', false);
+        }
+        else {
+          var survive = 0 
+          $('.item-store').each (
+            function (index, store) {
+              if ($(store).data ('sort') === $(item).data ('sort') && !$(store).hasClass ("d-none")) {
+                survive++;
+              }
+            }
+          );
+          $(item).prop ('disabled', survive === 0);
+        }
+      }
+    );
+
+    $('.item-cat').each (
+      function (index, item) {
+        if (!alpha) {
+          $(item).prop ('disabled', false);
+        }
+        else {
+          var survive = 0;
+          $('.item-store').each (
+            function (index, store) {
+              if ($(store).data ('cat') === $(item).data ('cat') && !$(store).hasClass ("d-none")) {
+                survive++;
+              }
+            }
+          );
+          $(item).prop ('disabled', survive === 0);
+        }
+      }
+    );
+
+  }
+
+  function on_do_filter () {
+    readUrlParams ();
+    set_filter_active ();
+    do_filter ();
+    disable_empty ();
   }
 
   function init () {
     init_btn_alpha ();
     init_btn_cat ();
     init_btn_reset ();
-    readUrlParams ();
-    do_filter ();
-
+    on_do_filter ();
   }
 
   $(document).on (
@@ -223,7 +291,7 @@ if (count ($stores) > 0):
         <div class="my-4 mx-n2 d-flex align-items-center justify-content-center flex-wrap">
 <?php foreach ($alphas as $alpha): ?>
           <div class="px-2">
-            <a class="item-filter cursor-pointer" href="" data-sort="<?php echo $alpha; ?>"><?php echo $alpha; ?></a>
+            <button class="item-sort bg-transparent border-0" data-sort="<?php echo $alpha; ?>"><?php echo $alpha; ?></button>
           </div>
 <?php endforeach; ?>
         </div>
@@ -231,13 +299,13 @@ if (count ($stores) > 0):
         <div class="my-4 mx-n2 d-flex align-items-center justify-content-center flex-wrap">
 <?php foreach ($cats as $cat): ?>
           <div class="px-2">
-            <a class="item-cat cursor-pointer" href="" data-cat="<?php echo $cat['value']; ?>"><?php echo $cat['label']; ?></a>
+            <button class="item-cat bg-transparent border-0" data-cat="<?php echo $cat['value']; ?>"><?php echo $cat['label']; ?></button>
           </div>
 <?php endforeach; ?>
         </div>
 
         <div class="my-4 d-flex align-items-center justify-content-center flex-wrap">
-          <a href="" class="filter-reset">Reset</a>
+          <button class="filter-reset bg-transparent border-0">Reset</button>
         </div>
 
         <div class="row my-4">
