@@ -55,7 +55,7 @@ if (count ($slides) > 0):
               dots: true,
               infinite: true,
               arrows: false,
-              autoplay: false,
+              autoplay: true,
             }
           );
         }
