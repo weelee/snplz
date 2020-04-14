@@ -38,7 +38,7 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   font-weight: bold;
 }
 
-body { background-color: #fff; }
+body { background-color: #F4F5F7; }
 
 hr { background-color: #ccc; border: 0; height: 1px; margin-bottom: 1.5em; }
 
@@ -52,6 +52,11 @@ figure { margin: 1em 0; /* Extra wide images within figure tags don't overflow t
 
 table { margin: 0 0 1.5em; width: 100%; }
 
+.focus-none:focus,
+.focus-none:active {
+  outline: none;
+}
+
 /* Text meant only for screen readers. */
 .screen-reader-text { border: 0; clip: rect(1px, 1px, 1px, 1px); -webkit-clip-path: inset(50%); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important; /* Many screen reader and browser combinations announce broken words as they would appear visually. */ }
 
@@ -60,9 +65,9 @@ table { margin: 0 0 1.5em; width: 100%; }
 /* Do not show the outline on the skip link target. */
 #content[tabindex="-1"]:focus { outline: 0; }
 
-.alignleft { display: inline; float: left; margin-right: 1.5em; }
+.alignleft { display: inline; margin-right: 1.5em; }
 
-.alignright { display: inline; float: right; margin-left: 1.5em; }
+.alignright { display: inline; margin-left: 1.5em; }
 
 .aligncenter { clear: both; display: block; margin-left: auto; margin-right: auto; }
 
@@ -135,7 +140,7 @@ embed, iframe, object { max-width: 100%; }
 /*--------------------------------------------------------------
 # Custom
 --------------------------------------------------------------*/
-body { -ms-word-wrap: break-word; word-wrap: break-word; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility !important; -moz-osx-font-smoothing: grayscale; font-smoothing: auto; }
+body { -ms-word-wrap: break-word; word-wrap: break-word; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility !important; -moz-osx-font-smoothing: grayscale; }
 
 a, button, input { -webkit-transition: all 0.5s ease; -o-transition: all 0.5s ease; transition: all 0.5s ease; }
 
@@ -402,20 +407,6 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   border-left-color: inherit;
 }
 
-.w-logo-header .custom-logo-link {
-  width: 3.125rem;
-}
-
-.wh-logo-store {
-  max-width: 9rem;
-  max-height: 9rem;
-}
-
-.wh-logo-store-small {
-  max-width: 5rem;
-  max-height: 5rem;
-}
-
 .ratio-square {
   position: relative;
   padding-bottom: 100%;
@@ -573,6 +564,51 @@ a.link-muted {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+.w-logo-header .custom-logo-link {
+  width: 3.125rem;
+}
+
+.wh-btn-reset {
+  width: 2rem;
+  height: 2rem;
+}
+
+.wh-logo-store {
+  max-width: 9rem;
+  max-height: 9rem;
+}
+
+.wh-logo-store-small {
+  max-width: 5rem;
+  max-height: 5rem;
+}
+
+.btn-theme-2 {
+  background-color: #FFC600;
+  color: #fff;
+}
+
+.btn-theme {
+  background-color: #F88216;
+  color: #fff;
+}
+
+.btn-theme:hover,
+.btn-theme:focus,
+.btn-theme:active {
+  background-color: #FFC600;
+}
+
+.btn-active-theme.active {
+  background-color: #F88216 !important;
+  color: #fff !important;
+}
+
+.btn-active-theme-2.active {
+  background-color: #FFC600 !important;
+  color: #fff !important;
 }
 
 /*--------------------------------------------------------------
