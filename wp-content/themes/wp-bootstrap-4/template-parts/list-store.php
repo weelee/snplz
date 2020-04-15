@@ -98,10 +98,32 @@ if (count ($stores) > 0):
 ?>
         <div class="my-4">
           <h4 class="my-4">Find a store:</h4>
+
           <form class="-js-search-filter">
-            <div class="form-group position-relative">
-              <input class="search-field form-control p-4 rounded-pill focus-none border-0 shadow" placeholder="Store name, unit number, keyword">
-              <button type="submit" class="position-absolute btn px-4 rounded-pill btn-theme" style="top:0; right:0; bottom:0; left:auto;">Search</button>
+            <div class="form-group position-relative rounded-pill bg-white shadow d-flex">
+
+              <div class="wrapper-icon flex-shrink-0 py-3 pl-4 pr-2 d-flex align-items-center justify-content-center">
+                <img class="form-icon wh-icon-search" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_search.svg">
+              </div>
+
+              <div class="wrapper-input flex-grow-1 py-3 pl-2 pr-3 d-flex align-items-center">
+                <input 
+                  autocomplete="off"
+                  type="text"
+                  class="search-field w-100 focus-none border-0 bg-transparent" 
+                  placeholder="Store name, unit number, keyword"
+                >
+              </div>
+
+              <div class="wrapper-submit flex-shirnk-0 p-0 d-flex">
+                <button 
+                  type="submit" 
+                  class="form-submit focus-none btn rounded-pill btn-theme" 
+                >
+                  <span class="px-4">Search</span>
+                </button>
+              </div>
+
             </div>
           </form>
         </div>
@@ -115,9 +137,11 @@ if (count ($stores) > 0):
             <div class="font-size-dec">
               <span>Reset</span>
               <button 
-                class="-js-btn-filter btn btn-sm btn-theme-2 focus-none rounded-circle wh-btn-reset"
+                class="-js-btn-filter-reset btn btn-sm btn-theme-2 focus-none rounded-circle wh-btn-reset"
                 data-filter=""
                 data-voucher=""
+                data-sort=""
+                data-keyword=""
               >
                 <img class="w-100" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_clear.svg">
               </button>
@@ -149,7 +173,7 @@ if (count ($stores) > 0):
         <div class="my-4 mx-n1 d-flex align-items-center justify-content-center flex-wrap">
           <div class="px-1">
             <button 
-              class="-js-btn-filter btn-active-theme wh-btn-reset focus-none rounded-circle bg-transparent border-0 text-secondary" 
+              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary" 
               data-sort=""
             >
               <span>All</span>
@@ -158,7 +182,7 @@ if (count ($stores) > 0):
 <?php foreach ($sorts as $sort): ?>
           <div class="px-1">
             <button 
-              class="-js-btn-filter btn-active-theme wh-btn-reset focus-none rounded-circle bg-transparent border-0 text-secondary" 
+              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary" 
               data-sort="<?php echo $sort; ?>"
             >
               <span><?php echo $sort; ?></span>

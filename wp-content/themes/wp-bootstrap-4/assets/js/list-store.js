@@ -98,6 +98,23 @@
     }
   }
 
+  function init_btn_keyword () {
+    $('.-js-btn-filter[data-keyword]').not (".-item-keyword-done-").each (
+      function (index, item) {
+        $(item).on (
+          "click.__filter",
+          function (e) {
+            e.preventDefault ();
+            keyword = $(item).data ('keyword');
+            $('form.-search-filter-done-').find ("input.search-field").val (keyword);
+            on_do_filter ();
+          }
+        );
+        $(item).addClass ("-item-sort-done-");
+      }
+    );
+  }
+
   function init_btn_sort () {
     $('.-js-btn-filter[data-sort]').not (".-item-sort-done-").each (
       function (index, item) {
@@ -144,6 +161,34 @@
         $(item).addClass ("-item-voucher-done-");
       }
     )
+  }
+
+  function init_btn_reset () {
+    $('.-js-btn-filter-reset').not (".-filter-reset-done-").each (
+      function (index, item) {
+        $(item).on (
+          "click.__reset",
+          function (e) {
+            e.preventDefault ();
+            if ($(item).data ("filter") !== undefined) {
+              setUrlParam ('filter', $(item).data ("filter"))
+            }
+            if ($(item).data ("voucher") !== undefined) {
+              setUrlParam ('voucher', $(item).data ("voucher"));
+            }
+            if ($(item).data ("sort") !== undefined) {
+              setUrlParam ('sort', $(item).data ("sort"));
+            }
+            if ($(item).data ("keyword") !== undefined) {
+              keyword = $(item).data ('keyword');
+              $('form.-search-filter-done-').find ("input.search-field").val (keyword);
+            }
+            on_do_filter ();
+          }
+        );
+        $(item).addClass ("-filter-reset-done-");
+      }
+    );
   }
 
   function _debounce_on_do_filter () {
@@ -254,7 +299,9 @@
     init_btn_sort ();
     init_btn_filter ();
     init_btn_voucher ();
+    init_btn_keyword ();
     init_input_search ();
+    init_btn_reset ();
     on_do_filter ();
   }
 

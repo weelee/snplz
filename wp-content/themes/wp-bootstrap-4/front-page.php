@@ -20,7 +20,10 @@ else {
 
   <?php if (get_theme_mod ('show_main_content', 1)) : ?>
     <section class="wp-bp-main-content">
-      <div class="container">                
+      <div class="container">
+        <div class="search-front-page d-none d-md-block">
+          <?php get_search_form(); ?>
+        </div>
       <?php while ( have_posts() ) : the_post(); ?>
         <?php if ( get_theme_mod( 'show_main_content_title', 1 ) ) : ?>
         <h2 class="text-center mb-4"><?php the_title(); ?></h2>
