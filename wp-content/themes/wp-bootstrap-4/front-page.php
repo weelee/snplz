@@ -21,9 +21,11 @@ else {
   <?php if (get_theme_mod ('show_main_content', 1)) : ?>
     <section class="wp-bp-main-content">
       <div class="container">
-        <div class="search-front-page d-none d-md-block">
+
+        <div class="search-front-page mb-5 d-none d-md-block">
           <?php get_search_form(); ?>
         </div>
+
       <?php while ( have_posts() ) : the_post(); ?>
         <?php if ( get_theme_mod( 'show_main_content_title', 1 ) ) : ?>
         <h2 class="text-center mb-4"><?php the_title(); ?></h2>
@@ -31,6 +33,7 @@ else {
         <?php wp_bootstrap_4_post_thumbnail(); ?>
         <?php the_content(); ?>
       <?php endwhile; ?>
+
       </div>
     </section>
   <?php endif; ?>
