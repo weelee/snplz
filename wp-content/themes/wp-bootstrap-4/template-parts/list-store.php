@@ -115,12 +115,12 @@ if (count ($stores) > 0):
                 >
               </div>
 
-              <div class="wrapper-submit flex-shirnk-0 p-0 d-flex">
+              <div class="wrapper-submit flex-shrink-0 p-0 d-flex">
                 <button 
                   type="submit" 
                   class="form-submit focus-none btn rounded-pill btn-theme" 
                 >
-                  <span class="px-4">Search</span>
+                  <span class="px-3 px-md-4">Search</span>
                 </button>
               </div>
 
@@ -137,7 +137,7 @@ if (count ($stores) > 0):
             <div class="font-size-dec">
               <span>Reset</span>
               <button 
-                class="-js-btn-filter-reset btn btn-sm btn-theme-2 focus-none rounded-circle wh-btn-reset"
+                class="-js-btn-filter-multi btn btn-sm btn-theme-2 focus-none rounded-circle wh-btn-reset"
                 data-filter=""
                 data-voucher=""
                 data-sort=""

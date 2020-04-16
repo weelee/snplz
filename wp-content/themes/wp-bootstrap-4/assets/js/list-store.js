@@ -164,7 +164,7 @@
   }
 
   function init_btn_reset () {
-    $('.-js-btn-filter-reset').not (".-filter-reset-done-").each (
+    $('.-js-btn-filter-multi').not (".-filter-multi-done-").each (
       function (index, item) {
         $(item).on (
           "click.__reset",
