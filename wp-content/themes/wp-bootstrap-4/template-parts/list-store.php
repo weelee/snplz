@@ -173,7 +173,7 @@ if (count ($stores) > 0):
         <div class="my-4 mx-n1 d-flex align-items-center justify-content-center flex-wrap">
           <div class="px-1">
             <button 
-              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary" 
+              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary text-nowrap" 
               data-sort=""
             >
               <span>All</span>
