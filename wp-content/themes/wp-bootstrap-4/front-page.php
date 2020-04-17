@@ -23,7 +23,7 @@ else {
       <div class="container">
 
         <div class="search-front-page mb-5 d-none d-md-block">
-          <?php get_search_form(); ?>
+          <?php echo do_shortcode('[wpdreams_ajaxsearchlite]'); ?>
         </div>
 
       <?php while ( have_posts() ) : the_post(); ?>

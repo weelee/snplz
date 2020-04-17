@@ -204,14 +204,27 @@
   function init_input_search () {
     $('.-js-search-filter').not (".-search-filter-done-").each (
       function (index, item) {
-        $(item).on (
-          "submit.__search",
-          function (e) {
-            e.preventDefault ();
-            keyword = $(item).find ("input.search-field").val ();
-            on_do_filter ();
-          }
-        );
+        if ($(item).is ('form')) {
+          $(item).on (
+            "submit.__search",
+            function (e) {
+              e.preventDefault ();
+              keyword = $(item).find ("input.search-field").val ();
+              on_do_filter ();
+            }
+          );
+        }
+
+        if ($(item).is ('input')) {
+          $(item).on (
+            "keyup.__search",
+            function (e) {
+              keyword = $(item).val ();
+              _debounce_on_do_filter ();
+            }
+          );
+        }
+        
         $(item).addClass ("-search-filter-done-");
       }
     );
