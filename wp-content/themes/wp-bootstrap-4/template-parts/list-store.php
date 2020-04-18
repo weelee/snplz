@@ -1,5 +1,7 @@
 <?php
 
+wp_enqueue_script ('jquery-ui-autocomplete');
+
 wp_enqueue_script (
   'list-store', 
   get_template_directory_uri () . '/assets/js/list-store.js', 
@@ -33,6 +35,7 @@ $sorts = [];
 foreach ($posts as $store) {
 
   $item = Array (
+    'id' => $store->ID,
     'name' => $store->post_title,
     'category' => get_field ('store_category', $store->ID),
     'image' => get_field ('store_logo', $store->ID),
@@ -106,11 +109,11 @@ if (count ($stores) > 0):
                 <img class="form-icon wh-icon-search" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_search.svg">
               </div>
 
-              <div class="wrapper-input flex-grow-1 py-3 pl-2 pr-3 d-flex align-items-center">
+              <div class="wrapper-input flex-grow-1 pl-2 pr-3 d-flex align-items-center">
                 <input 
                   autocomplete="off"
                   type="text"
-                  class="search-field w-100 focus-none border-0 bg-transparent" 
+                  class="search-field -js-store-autocomplete py-3 w-100 focus-none border-0 bg-transparent" 
                   placeholder="Store name, unit number, keyword"
                 >
               </div>
@@ -201,6 +204,7 @@ if (count ($stores) > 0):
 foreach ($stores as $store):
 ?>
           <div 
+            id="store_<?php echo $store['id']; ?>"
             class="-js-item-store col-12 col-sm-6 col-md-4 col-xl-3 mb-4 d-none" 
             data-filter="<?php echo $store['category']['value']; ?>"
             data-sort="<?php echo $store['sort']; ?>"
@@ -216,7 +220,7 @@ foreach ($stores as $store):
                 <?php endif; ?>
               </div>
               <div class="flex-grow-0">
-                <div><a href="<?php echo $store['link']; ?>"><b><?php echo $store['name']; ?></b></a></div>
+                <div><a class="store-link" href="<?php echo $store['link']; ?>"><b class="store-name"><?php echo $store['name']; ?></b></a></div>
                 <div class="text-muted"><small><?php echo $store['address']; ?></small></div>
                 <div class="text-muted"><small><?php if ($store['phone']) { echo $store['phone']; } ?></small></div>
                 <div class="text-muted">
@@ -237,3 +241,85 @@ endforeach;
 <?php 
 endif; 
 ?>
+<script>
+  (function ($) {
+
+    var src = [];
+
+    function get_store_keywords () {
+      $('.-js-item-store').each (
+        function (index, item) {
+          src.push (
+            {
+              name: $(item).find ('.store-name').text (),
+              link: $(item).find ('.store-link').attr ('href'),
+              keywords: $(item).data ('keywords').toLowerCase (),
+            }
+          );
+        }
+      );
+    } 
+
+    function search_keywords (term) {
+      var patt_word = /(\w+)/g;
+      var words = [];
+      var m;
+      do {
+        m = patt_word.exec (term);
+        if (m && m[1]) {
+          words.push (m[1].toLowerCase ());
+        }
+      } while (m);
+
+      var matches = src.filter (
+        function (store) {
+          var result = true;
+          words.some (
+            function (word) {
+              if (!store.keywords.includes (word)) {
+                result = false;
+              }
+              return !result;
+            }
+          );
+          return result;
+        }
+      );
+
+      return matches;
+    }
+
+    function init_autocomplete () {
+      $(".-js-store-autocomplete").not (".-store-autocomplete-done-").each (
+        function (index, item) {
+          $(item).autocomplete (
+            {
+              minLength: 1,
+              source: function (request, response) {
+                response (search_keywords (request.term));
+              },
+              select: function (event, ui) {
+                return false;
+              },
+            }
+          ).autocomplete ("instance")._renderItem = function (ul, item) {
+            return $('<li>')
+              .append ('<a href="' + item.link + '">' + item.name + '</a>')
+              .appendTo (ul);
+          };
+
+          $(item).addClass ("-store-autocomplete-done-");
+        }
+      );
+    }
+
+    $(document).on (
+      "ready",
+      function () {
+        get_store_keywords ();
+        init_autocomplete ();
+      }
+    );
+
+  })(jQuery);
+  </script>

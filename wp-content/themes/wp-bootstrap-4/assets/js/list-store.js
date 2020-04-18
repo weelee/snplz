@@ -237,7 +237,7 @@
     var keywords = keyword.split (" ");
     for (var i = 0; i < keywords.length; i++) {
       for (var j = 0; j < data_keywords.length; j++) {
-        if (data_keywords[j].includes (keywords[i])) {
+        if (data_keywords[j].toLowerCase ().includes (keywords[i].toLowerCase ())) {
           retval = true;
         }
       }
@@ -308,7 +308,7 @@
     showhide_notfound ();
   }
 
-  function init () {
+  function init_list () {
     init_btn_sort ();
     init_btn_filter ();
     init_btn_voucher ();
@@ -321,7 +321,7 @@
   $(document).on (
     "ready",
     function () {
-      init ();
+      init_list ();
     }
   );
 })(jQuery);
