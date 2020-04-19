@@ -360,7 +360,7 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .wb-bp-front-page .wp-bp-main-content { padding: 4rem 0; }
 
-.wb-bp-front-page .wp-bp-main-content p { font-size: 1.25rem; font-weight: 300; }
+/* .wb-bp-front-page .wp-bp-main-content p { font-size: 1.25rem; font-weight: 300; } */
 
 .wb-bp-front-page .wp-bp-main-content blockquote { font-size: 1.35rem; }
 
@@ -652,19 +652,22 @@ a.link-muted {
   height: 2rem;
 }
 
+/* ajax search lite !overrides */
 .search-front-page .wpdreams_asl_container.asl_m.asl_w {
   border-radius: 30px !important;
   box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
 }
 
-.search-front-page .wpdreams_asl_container .probox {
-  padding-top: .75rem !important;
-  padding-right: 1.25rem !important;
-  padding-bottom: .75rem !important;
-  padding-left: 1.25rem !important;
+.wpdreams_asl_results {
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
 }
 
-/* ajax search lite overrides */
+.search-front-page .wpdreams_asl_container .probox {
+  padding: 0 !important;
+  height: auto !important;
+  align-items: center;
+}
+
 div.asl_m .probox .proinput input::-moz-placeholder {
   opacity: .59 !important;
 }
@@ -675,36 +678,55 @@ div.asl_m .probox .proinput input::-webkit-input-placeholder {
   opacity: .59 !important;
 }
 
-.search-front-page div.asl_w .probox {
-  height: auto !important;
-  align-items: center;
+.search-front-page .wpdreams_asl_container .probox .proinput {
+  margin: 0 !important;
+  padding-left: 2rem;
+  padding-right: 1rem;
 }
 
-.search-front-page .wpdreams_asl_container .probox .proinput input, 
-.search-front-page div.asl_w .probox .proinput input {
+.search-front-page .probox .proinput input {
   font-size: 1rem !important;
 }
 
-.search-front-page div.asl_w .probox div.asl_simple-circle {
-  border: 4px solid #e87206;
+.search-front-page .probox .proinput input.orig {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+  height: auto !important;
 }
 
-.search-front-page div.asl_m .probox .proclose svg {
+.search-front-page .wpdreams_asl_container .probox .proloading .asl_loader .asl_simple-circle {
+  border-top: 4px solid #e87206;
+  border-bottom: 4px solid #e87206;
+  border-left: 4px solid #e87206;
+}
+
+.search-front-page .probox .proclose svg {
   background-color: #e87206 !important;
 }
 
-.search-front-page div.asl_m .probox .promagnifier {
+.search-front-page .probox .promagnifier {
+  width: auto !important;
+  height: auto !important;
+  border-radius: 30px !important;
+  background-color: #10AAB1 !important;
+  padding-top: .75rem !important;
+  padding-right: 2rem !important;
+  padding-bottom: .75rem !important;
+  padding-left: 2rem !important;
+}
+
+.search-front-page .probox .promagnifier .innericon {
   width: 2.25rem !important;
   height: 2.25rem !important;
 }
 
-.search-front-page div.asl_m .probox .promagnifier .innericon svg {
-  fill: #10AAB1 !important;
+.search-front-page .probox .promagnifier .innericon svg {
+  fill: #fff !important;
   width: 2.25rem !important;
   height: 2.25rem !important;
 }
 
-.search-front-page div.asl_m .probox .proclose svg polygon#x-mark-icon {
+.search-front-page .probox .proclose svg polygon#x-mark-icon {
   fill: #fff;
 }
 

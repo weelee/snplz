@@ -43,11 +43,26 @@
 <?php 
 while ($wpb_all_query->have_posts()): 
 $wpb_all_query->the_post(); 
+$image = get_field ('promo_image');
+$subtitle = get_field ('promo_subtitle');
+$store = get_field ('promo_store');
+$address = get_field ('store_address', $store->ID);
 ?>
-            <div class="col-12 col-sm-6 col-md-4 col-xl-3 mb-4">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
               <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
-                <h5 class="mb-2"><a href="<?php the_permalink(); ?>"><b><?php the_title(); ?></b></a></h5>
-<?php echo apply_filters( 'the_content', wp_trim_words( get_the_content(), 15, '&hellip;' ) ); ?>
+                <div class="flex-shrink-0">
+                <a href="<?php the_permalink(); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div></a>
+                </div>
+                <div class="flex-shrink-0">
+                  <h5 class="my-0"><a class="text-body" href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h5>
+                  <p class="text-muted"><small><?php echo $address; ?></small></p>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="text-muted mb-3"><?php echo nl2br ($subtitle); ?></div>
+                </div>
+                <div class="flex-shrink-0">
+                  <a href="<?php the_permalink(); ?>"><small>View deal</small> &gt;</a>
+                </div>
               </div>
             </div>
 <?php endwhile; ?>

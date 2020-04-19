@@ -34,6 +34,10 @@ else {
         <?php the_content(); ?>
       <?php endwhile; ?>
 
+        <div class="promo-front-page mb-5">
+          <?php get_template_part ('template-parts/landing-dotm', 'page'); ?>
+        </div>
+
       </div>
     </section>
   <?php endif; ?>

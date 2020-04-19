@@ -44,8 +44,13 @@ foreach ($posts as $store) {
     'website' => get_field ('store_website', $store->ID),
     'voucher' => get_field ('store_accept_sunvoucher', $store->ID),
     'link' => get_permalink ($store->ID),
-    'sort' => substr (strtoupper ($store->post_title), 0, 1),
   );
+
+  $sort = substr (strtoupper ($store->post_title), 0, 1);
+  if (is_numeric ($sort)) {
+    $sort = "#";
+  }
+  $item['sort'] = $sort;
 
   $keywords = get_field ('store_keywords', $store->ID);
   $keywords = explode (",", $keywords);
