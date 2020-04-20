@@ -382,6 +382,16 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   background-position: 50%;
 }
 
+.bg-contain {
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.bg-top-left {
+  background-position-x: 0;
+  background-position-y: 0;
+}
+
 .text-theme {
   color: #F88216 !important
 }
@@ -502,8 +512,16 @@ a.link-muted {
   color: #6c757d !important;
 }
 
+.text-glow-black {
+  text-shadow: 0 0 1rem #000;
+}
+
 .border-muted {
   border-color: #6c757d !important
+}
+
+.bg-grad-y-black {
+  background: linear-gradient(0deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,0) 50%);
 }
 
 .bg-muted {
@@ -562,6 +580,10 @@ a.link-muted {
   max-width: 360px;
 }
 
+.wh-slick-item-event-image {
+  height: 46vw;
+}
+
 .z-0 {
   z-index: 0;
 }
@@ -591,6 +613,10 @@ a.link-muted {
 .wh-logo-store-small {
   max-width: 5rem;
   max-height: 5rem;
+}
+
+.bg-black-08 {
+  background-color: rgba(0,0,0,.8);
 }
 
 .bg-theme {
@@ -787,6 +813,28 @@ div.asl_r .results .item .asl_content .asl_desc {
   text-decoration: underline;
 }
 
+.snplz-slick-event .slick-list {
+  border-radius: inherit;
+}
+
+.snplz-slick-event .slick-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  z-index: 99;
+  text-indent: -99999px;
+  top: 25%;
+}
+
+.snplz-slick-event .slick-arrow.slick-prev {
+  background-image:url('assets/images/icon_prev.svg');
+  left: -.5rem;
+}
+
+.snplz-slick-event .slick-arrow.slick-next {
+  background-image:url('assets/images/icon_next.svg');
+  right: -.5rem;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
@@ -845,6 +893,40 @@ div.asl_r .results .item .asl_content .asl_desc {
     width: 40vw;
   }
 
+  .position-md-absolute {
+    position: absolute !important;
+  }
+
+  .wh-slick-item-event {
+    height: 45vw;
+  }
+
+  .wh-slick-item-event-image {
+    height: 100%;
+  }
+
+  .bg-md-black-075 {
+    background-color: rgba(0,0,0,.75);
+  }
+
+  .pos-item-desc {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 33%;
+  }
+
+  .mb-md-n2rem {
+    margin-bottom: -2rem !important;
+  }
+
+  .snplz-slick-event .slick-arrow {
+    top: 50%;
+    border-radius: 99999px;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  }
 }
 
 @media (min-width:992px) {
@@ -866,6 +948,15 @@ div.asl_r .results .item .asl_content .asl_desc {
     width: 35vw;
   }
 
+  .snplz-slick-event .slick-arrow {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .wh-slick-item-event {
+    height: 450px;
+  }
+
 }
 
 @media (min-width:1200px) {
@@ -878,5 +969,16 @@ div.asl_r .results .item .asl_content .asl_desc {
     width: 27vw;
   }
 
-    
+  .snplz-slick-event .slick-arrow.slick-prev {
+    left: -2rem;
+  }
+  
+  .snplz-slick-event .slick-arrow.slick-next {
+    right: -2rem;
+  }
+ 
+  .snplz-slick-event .slick-arrow {
+    width: 4rem;
+    height: 4rem;
+  }
 }

@@ -30,7 +30,7 @@ foreach ($posts as $post) {
     'content' => $post->post_content,
     'image' => $image['url'],
     'date_end' => $datend,
-    'store_name' => $store->title,
+    'store_name' => $store->post_title,
     'store_address' => get_field ('store_address', $store->ID),
     'link' => get_permalink ($post->ID),
   );
@@ -79,7 +79,7 @@ if (count ($promos) > 0):
     <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
       <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
         <div class="flex-shrink-0">
-          <a href="<?php the_permalink(); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $promo['image']; ?>');"></div></a>
+          <a href="<?php echo $promo['link']; ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $promo['image']; ?>');"></div></a>
         </div>
         <div class="flex-shrink-0">
           <h5 class="my-0"><a class="text-body" href="<?php echo $promo['link']; ?>"><?php echo $promo['name']; ?></a></h5>
@@ -89,7 +89,7 @@ if (count ($promos) > 0):
           <div class="text-muted mb-3"><?php echo nl2br ($promo['subtitle']); ?></div>
         </div>
         <div class="flex-shrink-0">
-          <a href="<?php the_permalink(); ?>"><small>View deal</small> &gt;</a>
+          <a class="text-body" href="<?php echo $promo['link']; ?>"><small>View deal</small> <img style="width:.5rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg"></a>
         </div>
       </div>
     </div>

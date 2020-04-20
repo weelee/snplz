@@ -27,51 +27,52 @@
   the_post();
   get_template_part( 'template-parts/content-page', 'page' );
   
-  $wpb_all_query = new WP_Query (
+  $promoquery = new WP_Query (
     array (
       'post_type' => 'promotion', 
       'post_status' => 'publish', 
       'posts_per_page' => -1,
     )
-  ); 
-  if ($wpb_all_query->have_posts()): 
+  );
+  $posts = $promoquery->posts;
+  wp_reset_query ();
+  if (count ($posts) > 0):
 ?>
 
           <div class="row my-4 mx-n2">
 
             <!-- the loop -->
 <?php 
-while ($wpb_all_query->have_posts()): 
-$wpb_all_query->the_post(); 
-$image = get_field ('promo_image');
-$subtitle = get_field ('promo_subtitle');
-$store = get_field ('promo_store');
+foreach ($posts as $promo):
+$image = get_field ('promo_image', $promo->ID);
+$subtitle = get_field ('promo_subtitle', $promo->ID);
+$store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
 ?>
             <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
               <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
-                <a href="<?php the_permalink(); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div></a>
+                <a href="<?php get_permalink($promo->ID); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div></a>
                 </div>
                 <div class="flex-shrink-0">
-                  <h5 class="my-0"><a class="text-body" href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h5>
+                  <h5 class="my-0"><a class="text-body" href="<?php echo get_permalink($promo->ID); ?>"><?php echo $promo->post_title; ?></a></h5>
                   <p class="text-muted"><small><?php echo $address; ?></small></p>
                 </div>
                 <div class="flex-grow-1">
                   <div class="text-muted mb-3"><?php echo nl2br ($subtitle); ?></div>
                 </div>
                 <div class="flex-shrink-0">
-                  <a href="<?php the_permalink(); ?>"><small>View deal</small> &gt;</a>
+                  <a class="text-body" href="<?php echo get_permalink($promo->ID); ?>"><small>View deal</small> <img style="width:.5rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg"></a>
                 </div>
               </div>
             </div>
-<?php endwhile; ?>
+<?php endforeach; ?>
             <!-- end of the loop -->
 
           </div>
 
 <?php 
-wp_reset_postdata ();
+
 else: 
 ?>
           <p><?php _e ('There are no promotions at this time.'); ?></p>

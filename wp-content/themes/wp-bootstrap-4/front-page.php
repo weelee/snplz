@@ -38,6 +38,14 @@ else {
           <?php get_template_part ('template-parts/landing-dotm', 'page'); ?>
         </div>
 
+        <div class="event-front-page mb-5">
+          <?php get_template_part ('template-parts/landing-events', 'page'); ?>
+        </div>
+
+        <div class="event-front-page mb-5">
+          <?php get_template_part ('template-parts/landing-newstore', 'page'); ?>
+        </div>
+
       </div>
     </section>
   <?php endif; ?>

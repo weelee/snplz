@@ -13,8 +13,7 @@
 
 <?php 
 
-$PAGE_ABOUT = (get_page_by_path ('about'));
-$ID_PAGE_ABOUT = $PAGE_ABOUT->ID;
+$ID_PAGE_ABOUT = 13;
 
 $ophours = get_field ('mall_hours', $ID_PAGE_ABOUT);
 $address = get_field ('mall_address_contact', $ID_PAGE_ABOUT);
