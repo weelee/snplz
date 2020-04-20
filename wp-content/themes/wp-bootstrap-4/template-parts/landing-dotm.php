@@ -70,13 +70,13 @@ if (count ($promos) > 0):
 ?>
 <div class="my-5">
   <h2 class="mb-4">Promotions</h2>
-  <div class="row">
+  <div class="row my-4 mx-n2">
 <?php
   $count = 0;
   foreach ($promos as $promo) {
     $count++;
 ?>
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+    <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
       <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
         <div class="flex-shrink-0">
           <a href="<?php the_permalink(); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $promo['image']; ?>');"></div></a>

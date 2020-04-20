@@ -37,7 +37,7 @@
   if ($wpb_all_query->have_posts()): 
 ?>
 
-          <div class="row my-4">
+          <div class="row my-4 mx-n2">
 
             <!-- the loop -->
 <?php 
@@ -48,7 +48,7 @@ $subtitle = get_field ('promo_subtitle');
 $store = get_field ('promo_store');
 $address = get_field ('store_address', $store->ID);
 ?>
-            <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
               <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
                 <a href="<?php the_permalink(); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div></a>
