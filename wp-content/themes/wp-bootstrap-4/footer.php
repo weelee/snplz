@@ -23,13 +23,35 @@ $gmap = get_field ('mall_embed_google_map', $ID_PAGE_ABOUT);
 $logo_footer = get_field ('mall_logo_footer', $ID_PAGE_ABOUT);
 $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $ID_PAGE_ABOUT));
 
+$social_menu_leaf = array (
+	'menu' => 'Social Links Menu',
+	'container_class' => 'menu-social',
+	'menu_class' => 'menu menu-icon icon-lg menu-inline list-unstyled my-2 d-flex justify-content-center',
+	'link_before' => '<span>',
+	'link_after' => '</span>',
+);
 ?>
 
 	</div><!-- #content -->
 
-	<footer id="colophon" class="py-4 flex-shrink-0 bg-dark text-white link-white font-size-dec">
+	<div>
+		<?php include get_template_directory() . '/assets/images/wave-foot.svg'; ?>
+	</div>
 
-		<div class="container">
+	<footer id="colophon" class="py-4 flex-shrink-0 bg-snplz-footer text-white link-white font-size-dec">
+
+		<div class="container position-relative">
+
+			<div 
+				class="leaf-connect position-absolute bg-contain text-white py-4 px-5 pos-leaf-connect" 
+				style="background-image:url('<?php echo get_template_directory_uri(); ?>/assets/images/leaf_connect.svg');"
+			>
+				<div class="text-center">
+					<div>Connect with us</div>
+					<?php wp_nav_menu ($social_menu_leaf); ?>
+				</div>
+			</div>
+
 			<div class="row mb-5">
 				<div class="col-12 col-sm-5 col-lg-4">
 
@@ -298,8 +320,8 @@ $social_menu = array (
 	'link_before' => '<span>',
 	'link_after' => '</span>',
 );
-wp_nav_menu ($social_menu); 
 ?>
+<?php wp_nav_menu ($social_menu); ?>
 							</div>
 						</div>
 
@@ -311,9 +333,7 @@ wp_nav_menu ($social_menu);
 				<div class="<?php if ($has_col1) echo "col-12 col-sm-4 d-md-none d-lg-block col-lg-2"; else echo "d-none d-md-block col-md-3 col-lg-2"; ?> mb-4">
 					<div class="mb-4">
 						<div><span class="text-uppercase text-muted">Connect With</span></div>
-<?php 
-wp_nav_menu ($social_menu); 
-?>
+<?php wp_nav_menu ($social_menu); ?>
 					</div>
 				</div>
 				<!-- /col 4 -->

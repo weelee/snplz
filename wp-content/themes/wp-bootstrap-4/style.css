@@ -38,7 +38,7 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   font-weight: bold;
 }
 
-body { background-color: #F4F5F7; }
+body { background-color: #F4F5F7; line-height: 1.333; }
 
 hr { background-color: #ccc; border: 0; height: 1px; margin-bottom: 1.5em; }
 
@@ -358,7 +358,7 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .wb-bp-front-page .wp-bp-services-section { padding: 4rem 0; }
 
-.wb-bp-front-page .wp-bp-main-content { padding: 4rem 0; }
+/* .wb-bp-front-page .wp-bp-main-content { padding: 4rem 0; } */
 
 /* .wb-bp-front-page .wp-bp-main-content p { font-size: 1.25rem; font-weight: 300; } */
 
@@ -376,10 +376,13 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   line-height: 1;
 }
 
+.line-height-dec {
+  line-height: 1.25;
+}
+
 .bg-img {
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: 50%;
 }
 
 .bg-contain {
@@ -387,9 +390,26 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   background-repeat: no-repeat;
 }
 
+.bg-pos-middle {
+  background-position-y: 50%;
+}
+
+.bg-pos-bottom {
+  background-position-y: 100%;
+}
+
 .bg-top-left {
   background-position-x: 0;
   background-position-y: 0;
+}
+
+.my-block {
+  margin-top: 3rem;
+  margin-bottom: 6rem;
+}
+
+.text-frontpage {
+  color: #5D5C60;
 }
 
 .text-theme {
@@ -419,6 +439,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   height: 40vw;
 }
 
+.bg-snplz-footer {
+  background-color: #3a3e46;
+}
+
 .has-separator:not(:first-of-type) {
   border-left-style: solid;
   border-left-width: 1px;
@@ -442,6 +466,12 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   margin-bottom: .5rem;
 }
 
+.menu-icon.icon-lg li a {
+  width: 2rem;
+  height: 2rem;
+  background-size: 2rem 2rem;
+}
+
 .menu-icon .menu-item a {
   display: block;
   background-size: 1rem 1rem;
@@ -463,6 +493,17 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .menu-icon .menu-item span {
   display: none;
+}
+
+.pos-leaf-connect {
+  bottom: calc(100% + 1rem); 
+  right: 1rem; 
+  left: auto;
+}
+
+.leaf-connect .menu-icon li a {
+  margin-right: .5rem;
+  margin-left: .5rem;
 }
 
 .width-3 {
@@ -544,11 +585,6 @@ a.link-muted {
   margin-bottom: 0 !important;
 }
 
-.slick-dots {
-  position: absolute;
-  bottom: 2rem;
-}
-
 .slick-dots li button {
   outline: none;
   width: 1.125rem;
@@ -578,6 +614,10 @@ a.link-muted {
 .wh-heading-welcome {
   width: 90vw;
   max-width: 360px;
+}
+
+.h-img-event {
+  height: 230px;
 }
 
 .wh-slick-item-event-image {
@@ -615,8 +655,8 @@ a.link-muted {
   max-height: 5rem;
 }
 
-.bg-black-08 {
-  background-color: rgba(0,0,0,.8);
+.bg-black-07 {
+  background-color: rgba(0,0,0,.7);
 }
 
 .bg-theme {
@@ -734,11 +774,18 @@ div.asl_m .probox .proinput input::-webkit-input-placeholder {
   width: auto !important;
   height: auto !important;
   border-radius: 30px !important;
-  background-color: #10AAB1 !important;
   padding-top: .75rem !important;
   padding-right: 2rem !important;
   padding-bottom: .75rem !important;
   padding-left: 2rem !important;
+  background-color: #10AAB1 !important;
+  transition: background-color .3s;
+}
+
+.search-front-page .probox .promagnifier:hover,
+.search-front-page .probox .promagnifier:focus,
+.search-front-page .probox .promagnifier:active {
+  background-color: #009AA1 !important;
 }
 
 .search-front-page .probox .promagnifier .innericon {
@@ -835,17 +882,47 @@ div.asl_r .results .item .asl_content .asl_desc {
   right: -.5rem;
 }
 
+.snplz-slick-dots .slick-dots {
+  position: absolute;
+  bottom: 3rem;
+}
+
+.min-w-wave {
+  min-width: 992px;
+}
+
+.h-wave-slick {
+  height: 140px;
+}
+
+.mt-wave-top {
+  margin-top: -140px;
+}
+
+.mt-content-main {
+  margin-top: 1.5rem;
+}
+
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
 @media (min-width:576px) {
 
+  .mt-content-main {
+    margin-top: 3rem;
+  }
+  
+  .pos-leaf-connect {
+    right: 3rem; 
+    bottom: calc(100% + 2rem);
+  }
+  
   .wh-slick-item {
     height: 36vw;
   }
 
   .top-heading-welcome {
-    top: 8vw;
+    top: 5vw;
   }
 
   .wh-heading-welcome {
@@ -853,6 +930,9 @@ div.asl_r .results .item .asl_content .asl_desc {
     max-width: none;
   }
 
+  .snplz-slick-dots .slick-dots {
+    bottom: 2rem;
+  }
 }
 
 @media (min-width: 768px) { 
@@ -881,12 +961,16 @@ div.asl_r .results .item .asl_content .asl_desc {
     min-height: 0;
   }
 
+  .min-height-md-dotm {
+    min-height: 280px;
+  }
+
   .text-md-left {
     text-align: left;
   }
 
   .top-heading-welcome {
-    top: 9vw;
+    top: 6vw;
   }
 
   .wh-heading-welcome {
@@ -922,15 +1006,33 @@ div.asl_r .results .item .asl_content .asl_desc {
     margin-bottom: -2rem !important;
   }
 
+  .my-md-even-offset:nth-child(even) {
+    margin-top: 3rem !important;
+    margin-bottom: -2rem !important;
+  }
+
   .snplz-slick-event .slick-arrow {
     top: 50%;
     border-radius: 99999px;
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
   }
+
+  .mt-md-n12vw {
+    margin-top: -12vw;
+  }
+
 }
 
 @media (min-width:992px) {
 
+  .mt-content-main {
+    margin-top: 4rem;
+  }
+  
+  .pos-leaf-connect {
+    right: 7rem; 
+  }
+  
   .col-lg-20pct {
     padding-right: 15px;
     padding-left: 15px;
@@ -941,11 +1043,15 @@ div.asl_r .results .item .asl_content .asl_desc {
   }
 
   .top-heading-welcome {
-    top: 10vw;
+    top: 7vw;
   }
 
   .wh-heading-welcome {
     width: 35vw;
+  }
+
+  .snplz-slick-dots .slick-dots {
+    bottom: 3rem;
   }
 
   .snplz-slick-event .slick-arrow {
@@ -957,16 +1063,36 @@ div.asl_r .results .item .asl_content .asl_desc {
     height: 450px;
   }
 
+  .h-wave-slick {
+    height: 14.113vw;
+  }
+  
+  .mt-wave-top {
+    margin-top: -14.113vw;
+  }
 }
 
 @media (min-width:1200px) {
 
+  .mt-content-main {
+    margin-top: 5rem;
+  }
+  
+  .pos-leaf-connect {
+    right: 3rem; 
+    bottom: calc(100% + 3rem);
+  }
+
   .top-heading-welcome {
-    top: 11vw;
+    top: 8vw;
   }
 
   .wh-heading-welcome {
     width: 27vw;
+  }
+
+  .snplz-slick-dots .slick-dots {
+    bottom: 4rem;
   }
 
   .snplz-slick-event .slick-arrow.slick-prev {
@@ -980,5 +1106,12 @@ div.asl_r .results .item .asl_content .asl_desc {
   .snplz-slick-event .slick-arrow {
     width: 4rem;
     height: 4rem;
+  }
+}
+
+@media (min-width:1600px) {
+
+  .snplz-slick-dots .slick-dots {
+    bottom: 6rem;
   }
 }

@@ -10,41 +10,44 @@ else {
     // get_template_part( 'template-parts/front-page/cover' );
     // get_template_part( 'template-parts/front-page/services' );
 
+if (get_theme_mod ('show_carousel', 1)) { 
+    get_template_part ('template-parts/landing-slick-carousel', 'front-page'); 
+  } 
 ?>
 
-  <?php 
-    if (get_theme_mod ('show_carousel', 1)) { 
-      get_template_part ('template-parts/landing-slick-carousel', 'front-page'); 
-    } 
-  ?>
+<div class="position-relative z-1">
+  <div class="position-absolute w-100 overflow-hidden min-w-wave" style="top:0; right:0;">
+    <div class="mt-wave-top">
+      <?php include get_template_directory () . '/assets/images/wave-top.svg'; ?>
+    </div>
+  </div>
+  <?php get_template_part ('template-parts/flower-white'); ?>
+</div>
+
+<div class="container position-relative z-1">
+  <div class="search-front-page">
+    <?php echo do_shortcode('[wpdreams_ajaxsearchlite]'); ?>
+  </div>
+</div>
 
   <?php if (get_theme_mod ('show_main_content', 1)) : ?>
-    <section class="wp-bp-main-content">
-      <div class="container">
+    <section class="mt-content-main position-relative z-1 text-frontpage">
 
-        <div class="search-front-page mb-5 d-none d-md-block">
-          <?php echo do_shortcode('[wpdreams_ajaxsearchlite]'); ?>
-        </div>
+      <?php get_template_part ('template-parts/flower-grey-topright'); ?>
+
+      <?php get_template_part ('template-parts/wave-mid'); ?>
+
+      <?php get_template_part ('template-parts/flower-grey-bottomleft'); ?>
+
+      <div class="container position-relative z-0">
 
       <?php while ( have_posts() ) : the_post(); ?>
-        <?php if ( get_theme_mod( 'show_main_content_title', 1 ) ) : ?>
-        <h2 class="text-center mb-4"><?php the_title(); ?></h2>
-        <?php endif; ?>
-        <?php wp_bootstrap_4_post_thumbnail(); ?>
+        <?php /*if ( get_theme_mod( 'show_main_content_title', 1 ) ) :*/ ?>
+        <!--h2 class="text-center mb-4"><?php the_title(); ?></h2-->
+        <?php /* endif; */ ?>
+        <?php /* wp_bootstrap_4_post_thumbnail(); */ ?>
         <?php the_content(); ?>
       <?php endwhile; ?>
-
-        <div class="promo-front-page mb-5">
-          <?php get_template_part ('template-parts/landing-dotm', 'page'); ?>
-        </div>
-
-        <div class="event-front-page mb-5">
-          <?php get_template_part ('template-parts/landing-events', 'page'); ?>
-        </div>
-
-        <div class="event-front-page mb-5">
-          <?php get_template_part ('template-parts/landing-newstore', 'page'); ?>
-        </div>
 
       </div>
     </section>

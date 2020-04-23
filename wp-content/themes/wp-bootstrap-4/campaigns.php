@@ -22,53 +22,64 @@
         <main id="main" class="site-main">
 
 <?php
-  while (have_posts()): 
+while (have_posts()): 
     
   the_post();
   get_template_part( 'template-parts/content-page', 'page' );
   
-  $wpb_all_query = new WP_Query (
-    array (
-      'post_type' => 'campaign', 
-      'post_status' => 'publish', 
-      'posts_per_page' => -1,
-    )
-  ); 
-  if ($wpb_all_query->have_posts()): 
-?>
-
-          <div class="row my-4">
-
-            <!-- the loop -->
-<?php 
-while ($wpb_all_query->have_posts()): 
-$wpb_all_query->the_post(); 
-?>
-            <div class="col-12 col-sm-6 col-md-4 col-xl-3 mb-4">
-              <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
-                <h5 class="mb-2"><a href="<?php the_permalink(); ?>"><b><?php the_title(); ?></b></a></h5>
-<?php echo apply_filters( 'the_content', wp_trim_words( get_the_content(), 15, '&hellip;' ) ); ?>
-              </div>
-            </div>
-<?php endwhile; ?>
-            <!-- end of the loop -->
-
-          </div>
-
-<?php 
-wp_reset_postdata ();
-else: 
-?>
-          <p><?php _e ('There are no ongoing campaigns.'); ?></p>
-<?php endif; ?>
-
-<?php
   // If comments are open or we have at least one comment, load up the comment template.
   if ( comments_open() || get_comments_number() ) :
     comments_template();
   endif;
 
-  endwhile; // End of the loop.
+endwhile; // End of the loop.
+
+$qarr = Array (
+  'post_type' => 'campaign', 
+  'post_status' => 'publish',
+  'order' => 'DESC',
+  'orderby' => 'date',
+  'posts_per_page' => -1,
+);
+$query = new WP_Query ($qarr);
+$posts = $query->posts;
+wp_reset_query ();
+
+if (count ($posts) > 0):
+?>
+<div class="row my-4">
+<?php 
+foreach ($posts as $campaign): 
+$image = get_field ('campaign_image', $campaign->ID);
+$subtitle = get_field ('campaign_subtitle', $campaign->ID);
+?>
+  <div class="col-12 col-sm-6 col-lg-4 mb-4">
+    <div class="bg-white rounded-lg overflow-hidden shadow h-100 d-flex flex-column position-relative">
+      <a href="<?php echo get_permalink($campaign->ID); ?>">
+        <div class="flex-shrink-0 bg-img h-img-event" style="background-image:url('<?php echo $image['url']; ?>');"></div>
+      </a>
+      <div class="p-3 flex-grow-1 d-flex flex-column">
+        <div class="flex-grow-1">
+          <h5 class="mb-3"><a class="text-body" href="<?php echo get_permalink($campaign->ID); ?>"><?php echo $campaign->post_title; ?></a></h5>
+          <?php if ($subtitle): ?><div class="mb-4"><?php echo nl2br ($subtitle); ?></div><?php endif; ?>
+        </div>
+        <div>
+          <a class="text-body" href="<?php echo get_permalink($campaign->ID); ?>">
+            <span>Find out more</span>
+            <img class="ml-2 d-inline" style="width:.7rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+<?php endforeach; ?>
+</div>
+<?php
+else: 
+?>
+<p><?php _e ('There are no campaigns at this time.'); ?></p>
+<?php
+endif;
 ?>
 
         </main><!-- #main -->

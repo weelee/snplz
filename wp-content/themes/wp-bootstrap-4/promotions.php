@@ -44,7 +44,7 @@
             <!-- the loop -->
 <?php 
 foreach ($posts as $promo):
-$image = get_field ('promo_image', $promo->ID);
+$image = get_the_post_thumbnail_url ($promo->ID);
 $subtitle = get_field ('promo_subtitle', $promo->ID);
 $store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
@@ -52,7 +52,7 @@ $address = get_field ('store_address', $store->ID);
             <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
               <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
-                <a href="<?php get_permalink($promo->ID); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div></a>
+                <a href="<?php echo get_permalink($promo->ID); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image; ?>');"></div></a>
                 </div>
                 <div class="flex-shrink-0">
                   <h5 class="my-0"><a class="text-body" href="<?php echo get_permalink($promo->ID); ?>"><?php echo $promo->post_title; ?></a></h5>

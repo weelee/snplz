@@ -197,6 +197,41 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
+function register_shortcode_wave_mid ($attr) {
+	ob_start ();
+	get_template_part ('template-parts/wave-mid');
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_wavemid', 'register_shortcode_wave_mid');
+
+function register_shortcode_landing_newstores ($attr) {
+	ob_start ();
+	get_template_part ('template-parts/landing-newstore');
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_newstore', 'register_shortcode_landing_newstores');
+
+function register_shortcode_landing_events ($attr) {
+	ob_start ();
+	get_template_part ('template-parts/landing-events');
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_event', 'register_shortcode_landing_events');
+
+function register_shortcode_landing_promo ($attr) {
+	ob_start();
+	get_template_part ('template-parts/landing-promo');
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_promo', 'register_shortcode_landing_promo');
+
+function register_shortcode_landing_dotm ($attr) {
+	ob_start();
+	get_template_part ('template-parts/landing-dotm');
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_dotm', 'register_shortcode_landing_dotm');
+
 // Load WooCommerce compatibility file.
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_template_directory() . '/inc/woocommerce.php';

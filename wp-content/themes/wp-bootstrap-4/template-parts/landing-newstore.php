@@ -37,20 +37,20 @@ foreach ($posts as $post) {
 
 if (count ($newstores) > 0):
 ?>
-<div class="my-5">
+<div class="my-block">
   <div class="row">
-    <div class="col-12 col-sm-6 col-md-5">
-      <h2 class="mb-4">New Stores</h2>
-      <div><?php echo $newstore_content; ?></div>
+    <div class="col-12 col-md-5">
+      <h2 class="mb-4 text-body">New Stores</h2>
+      <?php if ($newstore_content): ?><div><?php echo $newstore_content; ?></div><?php endif; ?>
     </div>
 
-    <div class="col-12 col-sm-6 col-md-7 col-lg-6 offset-lg-1">
+    <div class="col-12 col-md-7 col-lg-6 offset-lg-1">
       <div class="row flex-md-row-reverse my-4 mx-n2">
 <?php
   for ($i = 0; $i < count ($newstores); $i++):
     $store = $newstores[$i];
 ?>
-        <div class="px-2 col-12 col-md-6 mb-3 <?php if ($i % 2) echo "mt-md-5 mb-md-n2rem"; ?>">
+        <div class="px-2 col-12 col-sm-6 mb-3 my-md-even-offset">
           <div class="w-100 ratio-square rounded-lg overflow-hidden shadow">
             <div class="position-absolute z-0 bg-img w-100 h-100" style="top:0; left:0; background-image:url('<?php echo $store['image']; ?>');"></div>
             <div class="position-absolute z-0 bg-contain bg-top-left text-white p-3 font-size-inc text-uppercase" style="width:auto; height:5rem; background-image:url('<?php echo get_template_directory_uri(); ?>/assets/images/emblem_new.svg');">
@@ -58,7 +58,7 @@ if (count ($newstores) > 0):
             </div>
             <a class="text-white text-glow-black" href="<?php echo $store['link']; ?>">
               <div class="z-1 position-absolute w-100 h-100 bg-grad-y-black d-flex align-items-end">
-                <div class="p-3">              
+                <div class="p-3 line-height-dec">              
                   <div><b><?php echo $store['name']; ?></b></div>
                   <div><small><?php echo $store['address']; ?></small></div>
                 </div>
@@ -71,10 +71,6 @@ if (count ($newstores) > 0):
 ?>
       </div>
     </div>
-  </div>
-  
-  <div class="row my-4 mx-n2">
-
   </div>
 </div>
 <?php

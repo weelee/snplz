@@ -14,7 +14,7 @@ $deal = get_field ('promo_dealmonth');
 $subtitle = get_field ('promo_subtitle');
 $image = get_field ('promo_image');
 $date_end = get_field ('promo_date_end');
-$stores = get_field ('promo_store');
+$store = get_field ('promo_store');
 $voucher = get_field ('promo_accepts_sunvoucher');
 ?>
 
@@ -95,18 +95,11 @@ $voucher = get_field ('promo_accepts_sunvoucher');
       <?php endif; ?>
 
       <?php 
-        if ($stores):
-          foreach ($stores as $store): 
-            $store_fields = get_fields ($store->ID);
-      ?>
-      <?php if ($store_fields['store_logo']): ?><img class="img-fluid wh-logo-store-small" src="<?php echo $store_fields['store_logo']['url']; ?>"><?php endif; ?>
+        $store_fields = get_fields ($store->ID);
+        if ($store_fields['store_logo']): ?><img class="img-fluid wh-logo-store-small" src="<?php echo $store_fields['store_logo']['url']; ?>"><?php endif; ?>
       <div class="text-muted"><?php echo $store_fields['store_category']['label']; ?></div>
       <div><b><?php echo $store->post_title; ?></b></div>
       <div class="text-muted"><?php echo $store->store_address; ?></div>
-      <?php 
-          endforeach; 
-        endif; 
-      ?>
 
       <?php if (count($voucher) > 0 && $voucher[0]['value'] === "yes"): ?>(Sun Plaza voucher accepted)<?php endif; ?>
 
