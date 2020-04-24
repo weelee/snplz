@@ -6,9 +6,20 @@
  */
 
 ?>
+<div class="position-relative position-md-absolute w-100 z-1" style="top:0; left:0;">
+	<div class="container">
+		<div class="snplz-breadcrumb my-4 text-muted">
 
-<div class="snplz-breadcrumb my-4">
-  <a href="/">Home</a> &gt;
-  <a href="/store-directory">Store Directory</a> &gt;
-<?php the_title( '<h1 class="entry-title h2">', '</h1>' ); ?>
+      <div class="snplz-breadcrumb my-4">
+        <a class="text-inherit d-inline-block align-bottom" href="/">Home</a>
+        &nbsp;
+        <span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
+        &nbsp;
+        <a class="text-inherit d-inline-block align-bottom" href="/store-directory">Store Directory</a>
+        &nbsp;
+        <span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
+      </div>
+
+    </div>
+  </div>
 </div>

@@ -21,8 +21,6 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-	<?php wp_bootstrap_4_post_thumbnail(); ?>
-
 	<?php if ( is_sticky() ) : ?>
 		<span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
 	<?php endif; ?>
