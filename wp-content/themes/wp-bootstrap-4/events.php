@@ -2,13 +2,13 @@
 
 <?php get_header (); ?>
 
-<?php
-	$default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' );
-?>
+<?php $default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' ); ?>
 
-<div class="container">
+<?php get_template_part ('template-parts/page-banner-hero'); ?>
 
 <?php get_template_part( 'template-parts/breadcrumb-with-title', 'page' ); ?>
+
+<div class="container position-relative z-1 mb-5 mb-md-0">
 
   <div class="row">
 
@@ -24,7 +24,7 @@
 <?php
 while (have_posts()): 
     
-  the_post();
+  the_post ();
   get_template_part( 'template-parts/content-page', 'page' );
   
   // If comments are open or we have at least one comment, load up the comment template.

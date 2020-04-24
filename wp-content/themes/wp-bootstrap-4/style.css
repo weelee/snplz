@@ -408,6 +408,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   margin-bottom: 6rem;
 }
 
+.text-inherit {
+  color: inherit;
+}
+
 .text-frontpage {
   color: #5D5C60;
 }
@@ -607,6 +611,39 @@ a.link-muted {
   margin-bottom: 0;
 }
 
+.wh-cat {
+  width: 48px;
+  height: 48px;
+}
+
+.active-fill #line {
+  fill: #B7B7B7;
+}
+
+.label-cat {
+  color: #B7B7B7;
+}
+
+.active-fill #active {
+  opacity: 0;
+}
+
+.active .active-fill #line {
+  fill: #212529;
+}
+
+.active .label-cat {
+  color: #212529;
+}
+
+.active .active-fill #active {
+  opacity: 1;
+}
+
+.wh-banner-hero {
+  height: 50vw;
+}
+
 .wh-slick-item {
   height: 110vw;
 }
@@ -653,6 +690,10 @@ a.link-muted {
 .wh-logo-store-small {
   max-width: 5rem;
   max-height: 5rem;
+}
+
+.bg-black-03 {
+  background-color: rgba(0,0,0,.333);
 }
 
 .bg-black-07 {
@@ -936,6 +977,16 @@ div.asl_r .results .item .asl_content .asl_desc {
 }
 
 @media (min-width: 768px) { 
+
+  .wh-cat {
+    width: 72px;
+    height: 72px;
+  }
+  
+  .wh-banner-hero {
+    height: 33vw;
+  }
+    
   .hentry.card .card-body { 
     padding: 2.5rem 4rem; 
   }
@@ -1019,6 +1070,10 @@ div.asl_r .results .item .asl_content .asl_desc {
 
   .mt-md-n12vw {
     margin-top: -12vw;
+  }
+
+  .mt-md-n7vw {
+    margin-top: -7vw;
   }
 
 }

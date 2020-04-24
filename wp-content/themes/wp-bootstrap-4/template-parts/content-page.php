@@ -11,8 +11,6 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class (''); ?>>
 
-<?php wp_bootstrap_4_post_thumbnail(); ?>
-
 	<div class="entry-content">
 <?php
 	the_content();

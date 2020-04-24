@@ -6,13 +6,16 @@
  */
 
 ?>
-
-<div class="snplz-breadcrumb my-4">
+<div class="position-absolute w-100 z-1" style="top:0; left:0;">
+	<div class="container">
+		<div class="snplz-breadcrumb my-4 text-white text-glow-black">
 <?php 
 /* breadcrumb */
 if (!is_front_page ()): {
 ?>
-	<a href="/">Home</a> &gt;
+	<a class="text-inherit d-inline-block align-bottom" href="/">Home</a>
+	&nbsp;
+	<span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
 <?php
 
 	if (is_page ()) { 
@@ -27,8 +30,10 @@ if (!is_front_page ()): {
 	<?php
 		}
 	}
-	the_title( '<h1 class="entry-title h2">', '</h1>' );
+	the_title( '<h1 class="entry-title text-uppercase">', '</h1>' );
 }
 endif; 
 ?>
+		</div>
+	</div>
 </div>

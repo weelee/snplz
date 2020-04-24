@@ -6,9 +6,11 @@
 	$default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' );
 ?>
 
-<div class="container">
+<?php get_template_part ('template-parts/page-banner-hero'); ?>
 
 <?php get_template_part( 'template-parts/breadcrumb-with-title', 'page' ); ?>
+
+<div class="container position-relative z-1 mb-5 mb-md-0">
 
   <div class="row">
 
@@ -50,7 +52,7 @@ $store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
 ?>
             <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
-              <div class="p-3 rounded-lg shadow h-100 d-flex flex-column">
+              <div class="p-3 bg-white rounded-lg shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
                 <a href="<?php echo get_permalink($promo->ID); ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image; ?>');"></div></a>
                 </div>

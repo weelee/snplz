@@ -1,6 +1,6 @@
 <?php
 /**
- * Template part for displaying Store post type
+ * Template part for displaying Campaign post type
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *

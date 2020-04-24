@@ -38,7 +38,7 @@ $social_menu_leaf = array (
 		<?php include get_template_directory() . '/assets/images/wave-foot.svg'; ?>
 	</div>
 
-	<footer id="colophon" class="py-4 flex-shrink-0 bg-snplz-footer text-white link-white font-size-dec">
+	<footer id="colophon" class="position-relative z-1 py-4 flex-shrink-0 bg-snplz-footer text-white link-white font-size-dec">
 
 		<div class="container position-relative">
 

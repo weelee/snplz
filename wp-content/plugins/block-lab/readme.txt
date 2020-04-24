@@ -5,7 +5,7 @@ Tags: gutenberg, blocks, block editor, fields, template
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 5.6
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl
 
@@ -32,15 +32,11 @@ Simple to use functions, ready to render and work with the values stored through
 = Connect with Community =
 Join The Lab, our free Block Lab Community on Slack. The Lab is our real-time home for sharing resources, learning, and making connections. [Learn more.](https://getblocklab.com/welcome-to-the-lab/)
 
-= Go Pro =
-Block Lab Pro is here, with powerful features to take your block building to the next level. [Learn more.](https://getblocklab.com/block-lab-pro)
-
 == Links ==
 * [WordPress.org](https://wordpress.org/plugins/block-lab)
 * [Github](https://github.com/getblocklab/block-lab)
 * [Documentation](https://getblocklab.com/docs)
 * [Support](https://wordpress.org/support/plugin/block-lab)
-* [Block Lab Pro](https://getblocklab.com/block-lab-pro)
 
 == Installation ==
 = From Within WordPress =
@@ -71,6 +67,13 @@ A: [Here](https://getblocklab.com/docs/)
 See [Contributing to Block Lab](https://github.com/getblocklab/block-lab/blob/develop/CONTRIBUTING.md).
 
 == Changelog ===
+
+= 1.5.5 – 2020-04-23 =
+
+Removed upgrade screen, dependency updates
+
+* Tweak: By default, the upgrade screen is hidden
+* Tweak: Minor package.json dependency updates for security and reliability
 
 = 1.5.4 – 2020-03-26 =
 
