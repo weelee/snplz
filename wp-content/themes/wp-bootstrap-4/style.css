@@ -964,6 +964,15 @@ div.asl_r .results .item .asl_content .asl_desc {
 --------------------------------------------------------------*/
 @media (min-width:576px) {
 
+  .position-sm-absolute {
+    position: absolute !important;
+  }
+
+  .ratio-sm-square {
+    position: relative;
+    padding-bottom: 100%;
+  }
+
   .mt-content-main {
     margin-top: 3rem;
   }
@@ -993,6 +1002,11 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width: 768px) { 
 
+  .ratio-md-square {
+    position: relative;
+    padding-bottom: 100%;
+  }
+  
   .wh-hero-store {
     width: 70%;
     height: 33vw;

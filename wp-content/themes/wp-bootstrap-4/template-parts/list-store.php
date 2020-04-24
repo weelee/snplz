@@ -218,22 +218,24 @@ foreach ($stores as $store):
 ?>
           <div 
             id="store_<?php echo $store['id']; ?>"
-            class="-js-item-store col-12 col-sm-6 col-md-4 col-xl-3 mb-4 d-none" 
+            class="-js-item-store col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-none" 
             data-filter="<?php echo $store['category']['value']; ?>"
             data-sort="<?php echo $store['sort']; ?>"
             data-voucher="<?php echo ($store['voucher'] ? "accept" : "0"); ?>"
             data-keywords="<?php echo $store['keywords']; ?>"
           >
-            <div class="p-3 bg-white rounded-lg shadow h-100 d-flex flex-column">
-              <div class="flex-grow-1 d-flex align-items-center">
-                <?php if ($store['image']): ?>
-                <a href="<?php echo $store['link']; ?>">
-                  <img class="img-fluid mb-2" src="<?php echo $store['image']['url']; ?>">
-                </a>
-                <?php endif; ?>
+            <div class="p-3 p-lg-4 bg-white rounded-lg shadow h-100 d-flex flex-column">
+              <div class="flex-grow-1 ratio-sm-square position-relative">
+                <div class="position-sm-absolute w-100 h-100 d-flex align-items-center">
+                  <?php if ($store['image']): ?>
+                  <a class="store-link" href="<?php echo $store['link']; ?>">
+                    <img class="img-fluid mb-2" src="<?php echo $store['image']['url']; ?>">
+                  </a>
+                  <?php endif; ?>
+                </div>
               </div>
               <div class="flex-grow-0">
-                <h5 class="mt-3 mb-0"><a class="store-link text-secondary" href="<?php echo $store['link']; ?>"><?php echo $store['name']; ?></a></h5>
+                <h5 class="mt-3 mb-0 store-name"><a class="store-link text-secondary" href="<?php echo $store['link']; ?>"><?php echo $store['name']; ?></a></h5>
                 <div class="text-muted font-size-dec"><?php echo $store['address']; ?></div>
                 <?php if ($store['phone']): ?>
                   <div class="my-2 text-muted font-size-dec">
