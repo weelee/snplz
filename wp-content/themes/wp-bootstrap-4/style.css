@@ -372,12 +372,20 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .wp-caption .wp-caption-text { font-size: 0.95rem; }
 
+.border-lightgrey {
+  border-color: #b7b7b7 !important;
+}
+
 .line-height-1 { 
   line-height: 1;
 }
 
 .line-height-dec {
   line-height: 1.25;
+}
+
+.line-height-1 {
+  line-height: 1;
 }
 
 .bg-img {
@@ -611,6 +619,29 @@ a.link-muted {
   margin-bottom: 0;
 }
 
+.w-store-voucher {
+  width: 29vw;
+  min-width: 120px;
+  max-width: 180px;
+}
+
+.xy-store-voucher {
+  right: 0;
+  top: -10vw;
+}
+
+.wh-store-logo {
+  width: 18vw;
+  min-width: 84px;
+  height: 18vw;
+  min-height: 84px;
+}
+
+.xy-store-logo {
+  top: 19vw;
+  left: 7.5vw;
+}
+
 .wh-cat {
   width: 48px;
   height: 48px;
@@ -646,7 +677,7 @@ a.link-muted {
 
 .wh-hero-store {
   width: 80%;
-  height: 40vw;
+  height: 39.9vw;
 }
 
 .wh-wave-store {
@@ -1002,18 +1033,42 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width: 768px) { 
 
+  .w-store-voucher {
+    width: 10vw;
+    min-width: 180px;
+    max-width: 0;
+  }
+
+  .xy-store-voucher {
+    right: 0;
+    top: -7vw;
+  }
+
+  .wh-store-logo {
+    width: 12vw;
+    min-width: 128px;
+    height: 12vw;
+    min-height: 128px;
+  }
+
+  .xy-store-logo {
+    top: 9vw;
+    left: 21vw;
+  }
+  
+
   .ratio-md-square {
     position: relative;
     padding-bottom: 100%;
   }
   
   .wh-hero-store {
-    width: 70%;
+    width: 71%;
     height: 33vw;
   }
 
   .wh-wave-store {
-    height: 33vw;
+    height: 33.1vw;
   }
 
   .wh-wave-store svg {
@@ -1124,6 +1179,10 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width:992px) {
 
+  .p-lg-2rem {
+    padding: 2rem !important;
+  }
+  
   .mt-content-main {
     margin-top: 4rem;
   }
@@ -1173,6 +1232,10 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width:1200px) {
 
+  .p-xl-2rem {
+    padding: 2rem !important;
+  }
+  
   .mt-content-main {
     margin-top: 5rem;
   }

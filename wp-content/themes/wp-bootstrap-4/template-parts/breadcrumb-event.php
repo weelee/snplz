@@ -7,8 +7,15 @@
 
 ?>
 
-<div class="snplz-breadcrumb my-4">
-  <a href="/">Home</a> &gt;
-  <a href="/events">Events</a> &gt;
-<?php the_title( '<h1 class="entry-title h2">', '</h1>' ); ?>
+<div class="position-absolute w-100 z-1" style="top:0; left:0;">
+	<div class="container">
+		<div class="snplz-breadcrumb my-4 text-white text-glow-black">
+
+      <a class="text-inherit d-inline-block align-bottom" href="/">Home</a> &gt;
+      <a class="text-inherit d-inline-block align-bottom" href="/events">Events</a> &gt;
+      <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+
+    </div>
+	</div>
 </div>
+

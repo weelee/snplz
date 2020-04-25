@@ -7,15 +7,15 @@
  * @package WP_Bootstrap_4
  */
 
-get_header(); ?>
-
-<?php
-	$default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' );
+get_header(); 
+$default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' );
 ?>
 
-	<div class="container">
+<?php get_template_part ('template-parts/page-banner-hero-campaign'); ?>
 
-<?php get_template_part ('template-parts/breadcrumb-campaign', get_post_type ()); ?>
+<?php get_template_part( 'template-parts/breadcrumb-campaign', get_post_type () ); ?>
+
+	<div class="container position-relative z-1 mt-4 mb-5 mb-md-0">
 
 		<div class="row">
 
@@ -34,8 +34,8 @@ get_header(); ?>
 						get_template_part( 'template-parts/content-campaign', get_post_type() );
 
             the_post_navigation(array(
-				            'prev_text' => esc_html__( '&laquo; Previous Event', 'wp-bootstrap-4' ),
-				            'next_text' => esc_html__( 'Next Event &raquo;', 'wp-bootstrap-4' ),
+				            'prev_text' => esc_html__( '&laquo; Previous Campaign', 'wp-bootstrap-4' ),
+				            'next_text' => esc_html__( 'Next Campaign &raquo;', 'wp-bootstrap-4' ),
 				        ) );
 
 						// If comments are open or we have at least one comment, load up the comment template.

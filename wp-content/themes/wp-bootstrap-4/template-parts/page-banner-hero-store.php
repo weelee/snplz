@@ -1,7 +1,12 @@
 <?php 
-$image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full'); 
+$ID_PARENT = 92;
+$image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full');
+if (!$image) {
+  $image = wp_get_attachment_image_src (get_post_thumbnail_id ($ID_PARENT), 'full');
+}
+if ($image):
 ?>
-<div class="position-relative z-0 mb-md-n5">
+<div class="position-relative z-0">
   <div 
     class="bg-img bg-pos-middle position-relative z-0 ml-auto wh-hero-store"
     style="background-image:url('<?php echo $image[0]; ?>');"
@@ -13,3 +18,4 @@ $image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full')
     <?php include get_template_directory () . '/assets/images/wave-store.svg'; ?>
   </div>
 </div>
+<?php endif; ?>

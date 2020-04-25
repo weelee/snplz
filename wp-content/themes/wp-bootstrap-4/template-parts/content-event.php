@@ -17,24 +17,25 @@ $date_end = get_field ('event_date_end');
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-  <?php wp_bootstrap_4_post_thumbnail(); ?>
-
   <?php if ( is_sticky() ) : ?>
     <span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
   <?php endif; ?>
 
-  <div class="row">
+  <div class="row align-items-center">
     <?php if ($image): ?>
-    <div class="col-12 col-md-5">
+    <div class="col-12 col-md-7 col-lg-6">
       <div class="p-2 mb-3 shadow">
         <img class="img-fluid" src="<?php echo $image['url']; ?>">
       </div>
     </div>
-    <div class="col-12 col-md-7">
-    <?php else: ?>
-    <div class="col-12">
     <?php endif; ?>
 
+    <div class="col-12 <?php if ($image): ?>col-md-5 col-lg-6<?php endif; ?>">
+      <?php if ($subtitle): ?><h4><?php echo $subtitle; ?></h3><?php endif; ?>
+    </div>
+
+    <div class="col-12">
+    
       <header class="entry-header">
 
         <?php
@@ -47,8 +48,6 @@ $date_end = get_field ('event_date_end');
         */
         ?>
 
-        <?php if ($subtitle): ?><h4 class="my-0"><?php echo $subtitle; ?></h3><?php endif; ?>
-
         <?php
         if ( 'post' === get_post_type() ) : ?>
         <div class="entry-meta text-muted">
@@ -59,7 +58,7 @@ $date_end = get_field ('event_date_end');
       </header><!-- .entry-header -->
 
       <?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
-        <div class="entry-content text-muted">
+        <div class="entry-content my-4 text-muted">
           <?php
             the_content( sprintf(
               wp_kses(
@@ -81,7 +80,7 @@ $date_end = get_field ('event_date_end');
           ?>
         </div><!-- .entry-content -->
       <?php else : ?>
-        <div class="entry-summary text-muted">
+        <div class="entry-summary my-5 text-muted">
           <?php the_excerpt(); ?>
           <div class="">
             <a href="<?php echo esc_url( get_permalink() ); ?>" class="btn btn-primary btn-sm"><?php esc_html_e( 'Continue Reading', 'wp-bootstrap-4' ); ?> <small class="oi oi-chevron-right ml-1"></small></a>
@@ -89,7 +88,7 @@ $date_end = get_field ('event_date_end');
         </div><!-- .entry-summary -->
       <?php endif; ?>
 
-      <?php if ($date_end): $endate = DateTime::createFromFormat ('Y-m-d', $date_end); ?><div>Until: <b><?php echo ($endate->format ('d F Y')); ?></b></div><?php endif; ?>
+      <?php if ($date_end): $endate = DateTime::createFromFormat ('Y-m-d', $date_end); ?><div>Event ends on <b><?php echo ($endate->format ('d F Y')); ?></b></div><?php endif; ?>
     </div>
   </div>
 	<!-- /.card-body -->
