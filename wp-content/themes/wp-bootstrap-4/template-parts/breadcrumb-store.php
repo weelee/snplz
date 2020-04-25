@@ -8,7 +8,7 @@
 ?>
 <div class="position-relative position-md-absolute w-100 z-1" style="top:0; left:0;">
 	<div class="container">
-		<div class="snplz-breadcrumb my-4 text-muted">
+		<div class="snplz-breadcrumb my-4 ">
 
       <div class="snplz-breadcrumb my-4">
         <a class="text-inherit d-inline-block align-bottom" href="/">Home</a>

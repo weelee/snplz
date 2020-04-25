@@ -18,7 +18,7 @@ $date_end = get_field ('campaign_date_end');
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
   <?php if ( is_sticky() ) : ?>
-    <span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
+    <span class="oi oi-bookmark wp-bp-sticky " title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
   <?php endif; ?>
 
   <div class="row align-items-center">
@@ -50,7 +50,7 @@ $date_end = get_field ('campaign_date_end');
 
         <?php
         if ( 'post' === get_post_type() ) : ?>
-        <div class="entry-meta text-muted">
+        <div class="entry-meta ">
           <?php wp_bootstrap_4_posted_on(); ?>
         </div><!-- .entry-meta -->
         <?php
@@ -58,7 +58,7 @@ $date_end = get_field ('campaign_date_end');
       </header><!-- .entry-header -->
 
       <?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
-        <div class="entry-content my-4 text-muted">
+        <div class="entry-content my-4 ">
           <?php
             the_content( sprintf(
               wp_kses(
@@ -80,7 +80,7 @@ $date_end = get_field ('campaign_date_end');
           ?>
         </div><!-- .entry-content -->
       <?php else : ?>
-        <div class="entry-summary my-5 text-muted">
+        <div class="entry-summary my-5 ">
           <?php the_excerpt(); ?>
           <div class="">
             <a href="<?php echo esc_url( get_permalink() ); ?>" class="btn btn-primary btn-sm"><?php esc_html_e( 'Continue Reading', 'wp-bootstrap-4' ); ?> <small class="oi oi-chevron-right ml-1"></small></a>
@@ -94,7 +94,7 @@ $date_end = get_field ('campaign_date_end');
 	<!-- /.card-body -->
 
 	<?php if ( 'post' === get_post_type() ) : ?>
-		<footer class="entry-footer card-footer text-muted">
+		<footer class="entry-footer card-footer ">
 			<?php wp_bootstrap_4_entry_footer(); ?>
 		</footer><!-- .entry-footer -->
 	<?php endif; ?>

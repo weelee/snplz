@@ -58,10 +58,10 @@ if (count ($promos) > 0):
         </div>
         <div class="flex-shrink-0">
           <h5 class="my-0"><a class="text-body" href="<?php echo $promo['link']; ?>"><?php echo $promo['name']; ?></a></h5>
-          <p class="text-muted"><small><?php echo $promo['store_address']; ?></small></p>
+          <p class=""><small><?php echo $promo['store_address']; ?></small></p>
         </div>
         <div class="flex-grow-1">
-          <div class="text-muted mb-3"><?php echo nl2br ($promo['subtitle']); ?></div>
+          <div class=" mb-3"><?php echo nl2br ($promo['subtitle']); ?></div>
         </div>
         <div class="flex-shrink-0">
           <a class="text-body" href="<?php echo $promo['link']; ?>"><small>View deal</small> <img style="width:.5rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg"></a>

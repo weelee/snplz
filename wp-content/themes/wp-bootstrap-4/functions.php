@@ -232,6 +232,17 @@ function register_shortcode_landing_dotm ($attr) {
 }
 add_shortcode ('snplz_dotm', 'register_shortcode_landing_dotm');
 
+function register_shortcode_svg ($attr) {
+	return '<img class="img-fluid mb-2" style="max-width:72px;" src="' . get_template_directory_uri () . '/assets/images/' . $attr['icon'] . '.svg">';
+}
+add_shortcode ('snplz_svg', 'register_shortcode_svg');
+
+function register_shortcode_gmap ($attr) {
+	$gmap = get_field ('mall_embed_google_map', $attr['id']);
+	return '<embed class="position-absolute w-100 h-100 shadow" src="' . $gmap . '"></embed>';
+}
+add_shortcode ('snplz_gmap', 'register_shortcode_gmap');
+
 // Load WooCommerce compatibility file.
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_template_directory() . '/inc/woocommerce.php';

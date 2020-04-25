@@ -1,5 +1,11 @@
 <?php 
 $image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full'); 
+if (!$image) {
+  $parent_id = wp_get_post_parent_id ($post->ID);
+  $image = wp_get_attachment_image_src (get_post_thumbnail_id ($parent_id), 'full'); 
+}
+
+if ($image):
 ?>
 <div class="position-relative z-0">
   <div class="position-absolute z-1 w-100 h-100 bg-black-03"></div>
@@ -14,3 +20,4 @@ $image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full')
     <?php include get_template_directory () . '/assets/images/wave-content.svg'; ?>
   </div>
 </div>
+<?php endif; ?>

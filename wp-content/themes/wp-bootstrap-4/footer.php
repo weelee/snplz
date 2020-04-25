@@ -19,7 +19,6 @@ $ophours = get_field ('mall_hours', $ID_PAGE_ABOUT);
 $address = get_field ('mall_address_contact', $ID_PAGE_ABOUT);
 $phone = get_field ('mall_phone', $ID_PAGE_ABOUT);
 $email = get_field ('mall_email', $ID_PAGE_ABOUT);
-$gmap = get_field ('mall_embed_google_map', $ID_PAGE_ABOUT);
 $logo_footer = get_field ('mall_logo_footer', $ID_PAGE_ABOUT);
 $copyright = str_replace ("{{year}}", date("Y"), get_field ('mall_copyright', $ID_PAGE_ABOUT));
 
@@ -95,10 +94,8 @@ $social_menu_leaf = array (
 
 				</div>
 				<div class="col-12 col-sm-7 col-lg-8 d-flex">
-					<div class="position-relative w-100 min-height-55vw min-height-md-0">
-						<embed class="rounded-xl position-absolute w-100 h-100 shadow" src="<?php echo $gmap; ?>">
-
-						</embed>
+					<div class="position-relative w-100 min-height-55vw min-height-md-0 rounded-xl overflow-hidden shadow">
+						<?php echo do_shortcode ('[snplz_gmap id="' . $ID_PAGE_ABOUT . '"]'); ?>
 					</div>
 				</div>
 			</div>

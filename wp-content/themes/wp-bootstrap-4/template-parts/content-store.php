@@ -20,10 +20,10 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
 	<?php if ( is_sticky() ) : ?>
-	<span class="oi oi-bookmark wp-bp-sticky text-muted" title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
+	<span class="oi oi-bookmark wp-bp-sticky " title="<?php echo esc_attr__( 'Sticky Post', 'wp-bootstrap-4' ); ?>"></span>
 	<?php endif; ?>
 
-	<div class="text-muted my-2"><span><?php echo $category['label']; ?></span></div>
+	<div class=" my-2"><span><?php echo $category['label']; ?></span></div>
 
 	<div class="row align-items-start">
 		<div class="col-6 col-md-3 col-xl-2">
@@ -34,7 +34,7 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 				the_title( '<h2 class="entry-title card-title h3 my-0"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark" class="text-dark">', '</a></h2>' );
 			endif;
 			?>
-			<div class="text-muted font-size-inc text-nowrap"><?php echo $address; ?></div>
+			<div class=" font-size-inc text-nowrap"><?php echo $address; ?></div>
 		</div>
 		
 		<div class="d-none d-md-flex col flex-grow-0 px-0 px-md-3 align-self-stretch">
@@ -43,7 +43,7 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 		
 		<div class="col w-100 flex-shrink-0 order-1 order-md-0 mt-3 mt-md-0">
 			<?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
-			<div class="entry-content text-muted">
+			<div class="entry-content ">
 				<?php
 					the_content( sprintf(
 						wp_kses(
@@ -65,7 +65,7 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 				?>
 			</div><!-- .entry-content -->
 			<?php else : ?>
-			<div class="entry-summary text-muted">
+			<div class="entry-summary ">
 				<?php the_excerpt(); ?>
 				<div class="">
 					<a href="<?php echo esc_url( get_permalink() ); ?>" class="btn btn-primary btn-sm"><?php esc_html_e( 'Continue Reading', 'wp-bootstrap-4' ); ?> <small class="oi oi-chevron-right ml-1"></small></a>
@@ -79,18 +79,22 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 		</div>
 		
 		<div class="col-6 col-md flex-grow-1 flex-md-grow-0 text-nowrap text-right">
-		<?php if ($phone): ?>
-			<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_phone_grey.svg'; ?></div>
-			&nbsp;
-			<div class="d-inline-block align-middle text-muted"><?php echo $phone; ?></div>
-		<?php endif; ?>
-		<?php if ($website): ?><div class="text-muted">
-			<a class="text-muted text-decoration-none" target="_blank" href="<?php echo $website; ?>">
-				<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_mouse.svg'; ?></div>
+			<div class="d-inline-block text-left">
+			<?php if ($phone): ?>
+				<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_phone_grey.svg'; ?></div>
 				&nbsp;
-				<span class="d-inline-block align-middle">Visit website</span>
-			</a>
-		</div><?php endif; ?>
+				<div class="d-inline-block align-middle "><?php echo $phone; ?></div>
+			<?php endif; ?>
+			<?php if ($website): ?>
+				<div class="">
+					<a class=" text-decoration-none" target="_blank" href="<?php echo $website; ?>">
+						<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_mouse.svg'; ?></div>
+						&nbsp;
+						<span class="d-inline-block align-middle">Visit website</span>
+					</a>
+				</div>
+			<?php endif; ?>
+			</div>
 		</div>
 	</div>
 
@@ -119,7 +123,7 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 	<!-- /.card-body -->
 
 	<?php if ( 'post' === get_post_type() ) : ?>
-		<footer class="entry-footer card-footer text-muted">
+		<footer class="entry-footer card-footer ">
 			<?php wp_bootstrap_4_entry_footer(); ?>
 		</footer><!-- .entry-footer -->
 	<?php endif; ?>

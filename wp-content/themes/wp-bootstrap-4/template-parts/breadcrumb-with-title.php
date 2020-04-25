@@ -26,7 +26,9 @@ if (!is_front_page ()): {
 			$parent = get_post ($id);
 			$slug = '/' . $parent->post_name;
 	?>
-	<a href="<?php echo $slug;?>"><?php echo $parent->post_title; ?></a> &gt;
+	<a class="text-inherit d-inline-block align-bottom" href="<?php echo $slug;?>"><?php echo $parent->post_title; ?></a>
+	&nbsp;
+	<span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
 	<?php
 		}
 	}

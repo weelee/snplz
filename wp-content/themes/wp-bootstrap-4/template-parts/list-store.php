@@ -156,13 +156,13 @@ if (count ($stores) > 0):
             </div>
           </div>
         </div>
-        <div class="my-4 mx-n2 d-flex flex-wrap align-items-center justify-content-center font-size-sm">
+        <div class="my-4 mx-n2 d-flex flex-wrap align-items-center justify-content-center font-size-xs">
 <?php foreach ($cats as $cat): ?>
           <div class="px-2 mb-3">
             <button 
               class="-js-btn-filter rounded-pill focus-none bg-transparent border-0 text-secondary" 
               data-filter="<?php echo $cat['value']; ?>"
-              style="max-width:128px;"
+              style="max-width:110px;"
             >
               <div class="wh-cat mx-auto active-fill">
                 <?php include get_template_directory () . '/assets/images/cat-' . $cat['value'] . '.svg'; ?>
@@ -175,7 +175,7 @@ if (count ($stores) > 0):
             <button 
               class="-js-btn-filter rounded-pill focus-none bg-transparent border-0 text-secondary" 
               data-voucher="accept"
-              style="max-width:128px;"
+              style="max-width:110px;"
             >
               <div class="wh-cat mx-auto active-fill">
                 <?php include get_template_directory () . '/assets/images/cat-voucher.svg'; ?>
@@ -236,17 +236,17 @@ foreach ($stores as $store):
               </div>
               <div class="flex-grow-0">
                 <h5 class="mt-3 mb-0 store-name"><a class="store-link text-secondary" href="<?php echo $store['link']; ?>"><?php echo $store['name']; ?></a></h5>
-                <div class="text-muted font-size-dec"><?php echo $store['address']; ?></div>
+                <div class=" font-size-dec"><?php echo $store['address']; ?></div>
                 <?php if ($store['phone']): ?>
-                  <div class="my-2 text-muted font-size-dec">
+                  <div class="my-2  font-size-dec">
                     <div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_phone_grey.svg'; ?></div>
                     &nbsp;
                     <div class="d-inline-block align-middle"><?php echo $store['phone']; ?></div>
                   </div>
                 <?php endif; ?>
                 <?php if ($store['website']): ?>
-                <div class="my-2 text-muted font-size-dec">
-                  <a target="_blank" class="text-muted text-decoration-none" href="<?php echo $store['website']; ?>">
+                <div class="my-2  font-size-dec">
+                  <a target="_blank" class=" text-decoration-none" href="<?php echo $store['website']; ?>">
                     <div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_mouse.svg'; ?></div>
                     &nbsp;
                     <span class="d-inline-block align-middle">Visit website</span>
