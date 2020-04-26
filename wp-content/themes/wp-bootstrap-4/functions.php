@@ -197,6 +197,13 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
+function register_shortcode_tab_parentchildren ($attr) {
+	ob_start ();
+	include 'template-parts/tab_parent_children.php';
+	return ob_get_clean ();
+}
+add_shortcode ('snplz_tab_parentchildren', 'register_shortcode_tab_parentchildren');
+
 function register_shortcode_wave_mid ($attr) {
 	ob_start ();
 	get_template_part ('template-parts/wave-mid');

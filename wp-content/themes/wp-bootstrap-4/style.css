@@ -52,6 +52,8 @@ figure { margin: 1em 0; /* Extra wide images within figure tags don't overflow t
 
 table { margin: 0 0 1.5em; width: 100%; }
 
+ul { padding-left: 1rem; }
+
 .focus-none:focus,
 .focus-none:active {
   outline: none !important;
@@ -436,6 +438,12 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   color: #F88216 !important
 }
 
+.text-active-theme.active,
+.active .text-active-theme,
+.text-active-theme:active {
+  color: #F88216 !important
+}
+
 .snplz-top-bar .menu-social .menu {
   list-style: none;
   list-style-image: none;
@@ -667,11 +675,13 @@ a.link-muted {
   color: #B7B7B7;
 }
 
-.active-fill #active {
+.active-fill #active,
+.active-fill [id*="active-"] {
   opacity: 0;
 }
 
-.active .active-fill #line {
+.active .active-fill #line,
+.active.active-fill #line {
   fill: #212529;
 }
 
@@ -680,7 +690,9 @@ a.link-muted {
 }
 
 .active .active-fill #active,
-.active .active-fill [id*="active-"] {
+.active.active-fill #active,
+.active .active-fill [id*="active-"],
+.active.active-fill [id*="active-"] {
   opacity: 1;
 }
 
@@ -1035,6 +1047,10 @@ div.asl_r .results .item .asl_content .asl_desc {
 # Media Queries
 --------------------------------------------------------------*/
 @media (min-width:576px) {
+
+  .font-size-sm-base {
+    font-size: 1rem;
+  }  
 
   .position-sm-absolute {
     position: absolute !important;
