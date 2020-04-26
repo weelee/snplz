@@ -9,9 +9,9 @@
 
 ?>
 
-<article id="post-<?php the_ID(); ?>" class="mt-3">
+<article id="post-<?php the_ID(); ?>">
 
-<div class="py-3 border-bottom">
+<div class="py-3 py-md-4 border-bottom">
 
 	<a class="text-muted font-size-inc" href="<?php echo get_the_permalink (); ?>"><?php echo get_the_title(); ?></a>
 

@@ -35,7 +35,7 @@ get_header(); ?>
 							?></h3>
 						</header><!-- .page-header -->
 
-						<div class="border-bottom border-theme border-width-md"></div>
+						<div class="border-bottom border-theme border-width-md mb-3"></div>
 
 						<?php
 						/* Start the Loop */
