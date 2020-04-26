@@ -382,6 +382,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   border-width: 2px !important;
 }
 
+.border-theme {
+  border-color: #F88216 !important;
+}
+
 .border-lightgrey {
   border-color: #b7b7b7 !important;
 }

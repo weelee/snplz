@@ -13,7 +13,7 @@ get_header(); ?>
 	$default_sidebar_position = get_theme_mod( 'default_sidebar_position', 'right' );
 ?>
 
-	<div class="container">
+	<div class="container mb-5">
 		<div class="row">
 
 			<?php if ( $default_sidebar_position === 'no' ) : ?>
@@ -28,12 +28,14 @@ get_header(); ?>
 					<?php
 					if ( have_posts() ) : ?>
 
-						<header class="page-header mt-3r">
-							<h1 class="page-title"><?php
+						<header class="page-header mt-5 mb-3">
+							<h3><?php
 								/* translators: %s: search query. */
-								printf( esc_html__( 'Search Results for: %s', 'wp-bootstrap-4' ), '<span>' . get_search_query() . '</span>' );
-							?></h1>
+								printf( esc_html__( 'Your Search Results for &ldquo;%s&rdquo;', 'wp-bootstrap-4' ), '<span>' . get_search_query() . '</span>' );
+							?></h3>
 						</header><!-- .page-header -->
+
+						<div class="border-bottom border-theme border-width-md"></div>
 
 						<?php
 						/* Start the Loop */
@@ -44,18 +46,13 @@ get_header(); ?>
 							 * If you want to overload this in a child theme then include a file
 							 * called content-search.php and that will be used instead.
 							 */
-							get_template_part( 'template-parts/content', 'search' );
+							get_template_part ('template-parts/content', 'search');
 
 						endwhile;
 
-						the_posts_navigation( array(
-							'next_text'         => esc_html__( 'Newer Posts', 'wp-bootstrap-4' ),
-							'prev_text'         => esc_html__( 'Older Posts', 'wp-bootstrap-4' ),
-						) );
-
 					else :
 
-						get_template_part( 'template-parts/content', 'none' );
+						get_template_part ('template-parts/content', 'none');
 
 					endif; ?>
 
