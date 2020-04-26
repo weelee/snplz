@@ -10,7 +10,7 @@
  */
 
 wp_enqueue_script (
-  'list-store', 
+  'snplz-search', 
   get_template_directory_uri () . '/assets/js/snplz_search.js', 
   array ( 'jquery' ), 
   0.1, 
