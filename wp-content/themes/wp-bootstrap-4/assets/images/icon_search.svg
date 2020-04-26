@@ -1,1 +1,11 @@
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><style>.cls-1{fill:#b7b7b7;}</style></defs><path id="Search" class="cls-1" d="M46.26,43.14l-9.84-9.83a19.88,19.88,0,1,0-3.12,3.12l9.84,9.83a2.21,2.21,0,0,0,3.3-2.94ZM20.89,36.35A15.46,15.46,0,1,1,36.35,20.89,15.46,15.46,0,0,1,20.89,36.35Z"/></svg>
+<svg id="search" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .fill-search {
+        fill: #b7b7b7;
+      }
+    </style>
+  </defs>
+  <path id="Search" class="fill-search"
+    d="M46.26,43.14l-9.84-9.83a19.88,19.88,0,1,0-3.12,3.12l9.84,9.83a2.21,2.21,0,0,0,3.3-2.94ZM20.89,36.35A15.46,15.46,0,1,1,36.35,20.89,15.46,15.46,0,0,1,20.89,36.35Z" />
+</svg>

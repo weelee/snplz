@@ -4,9 +4,9 @@
   class="form-search" 
   action="<?php echo esc_url( home_url( '/' ) ); ?>"
 >
-  <div class="form-group position-relative rounded-pill bg-white shadow d-flex">
+  <div class="position-relative rounded-pill d-flex">
 
-    <div class="wrapper-icon flex-shrink-0 py-3 pl-4 pr-2 d-flex align-items-center justify-content-center">
+    <div class="wrapper-icon flex-shrink-0 py-3 pr-2 d-flex align-items-center justify-content-center">
       <img class="form-icon wh-icon-search" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_search.svg">
     </div>
 
@@ -24,10 +24,10 @@
     <div class="wrapper-submit flex-shrink-0 p-0 d-flex">
       <button 
         type="submit" 
-        class="form-submit focus-none btn rounded-pill btn-theme-3" 
+        class="form-submit focus-none btn rounded-pill" 
         style="top:0; right:0; bottom:0; left:auto;"
       >
-        <span class="px-4">Search</span>
+        <span class="">Search</span>
       </button>
     </div>
 

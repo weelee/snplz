@@ -9,6 +9,14 @@
  * @package WP_Bootstrap_4
  */
 
+wp_enqueue_script (
+  'list-store', 
+  get_template_directory_uri () . '/assets/js/snplz_search.js', 
+  array ( 'jquery' ), 
+  0.1, 
+  true
+);
+
 ?>
 
 <!DOCTYPE html>
@@ -57,9 +65,24 @@
 ?>
 					</div>
 
-					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#primary-menu-wrap" aria-controls="primary-menu-wrap" aria-expanded="false" aria-label="Toggle navigation">
-						<span class="navbar-toggler-icon"></span>
-					</button>
+					<div class="d-flex align-items-center d-lg-none">
+						<div class="px-3">
+							<div 
+								style="width:1.5rem;" 
+								class="-js-btn-search cursor-pointer has-state-active" 
+								aria-controls="form-search" 
+								data-body-active=".search,.search-results,.error404"
+							>
+								<span class="icon-inactive"><?php include get_template_directory () . '/assets/images/icon_search.svg'; ?></span>
+								<span class="icon-active"><?php include get_template_directory () . '/assets/images/icon_clear_grey.svg'; ?></span>
+							</div>
+						</div>
+
+						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#primary-menu-wrap" aria-controls="primary-menu-wrap" aria-expanded="false" aria-label="Toggle navigation">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+					</div>
+
 <?php
 	wp_nav_menu ( 
 		array (
@@ -80,8 +103,27 @@
 	?>
 				</div><!-- /.container -->
 	<?php endif; ?>
+
+				<div class="px-3 d-none d-lg-block">
+					<div 
+						style="width:1.5rem;" 
+						class="-js-btn-search cursor-pointer has-state-active" 
+						aria-controls="form-search" 
+						data-body-active=".search,.search-results,.error404"
+					>
+						<span class="icon-inactive"><?php include get_template_directory () . '/assets/images/icon_search.svg'; ?></span>
+						<span class="icon-active"><?php include get_template_directory () . '/assets/images/icon_clear_grey.svg'; ?></span>
+					</div>
+				</div>
+
 			</div>
 		</nav><!-- #site-navigation -->
+
+		<div id="form-search" class="bg-snplz-footer py-3 text-muted d-none">
+			<div class="container search-header">
+				<?php get_search_form (); ?>
+			</div>
+		</div>
 	</header><!-- #masthead -->
 
 	<div id="content" class="site-content flex-grow-1 position-relative">

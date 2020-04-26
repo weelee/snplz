@@ -841,6 +841,25 @@ a.link-muted {
   height: 2rem;
 }
 
+.search-header .form-input {
+  color: #fff;
+  border-bottom-style: solid !important;
+  border-bottom-color: #6c757d !important;
+  border-bottom-width: 1px !important;
+}
+
+.search-header .form-submit {
+  color: #fff;
+}
+
+.has-state-active:not(.active) .icon-active {
+  display: none;
+}
+
+.has-state-active.active .icon-inactive {
+  display: none;
+}
+
 /* ajax search lite !overrides */
 .search-front-page .wpdreams_asl_container.asl_m.asl_w {
   border-radius: 30px !important;

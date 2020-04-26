@@ -25,18 +25,18 @@ get_header(); ?>
 				<div id="primary" class="content-area wp-bp-404">
 					<main id="main" class="site-main">
 
-						<div class="card mt-3r">
-							<div class="card-body">
+						<div class="my-5">
+							<div style="min-height:240px;">
 								<section class="error-404 not-found">
 									<header class="page-header">
 										<h1 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'wp-bootstrap-4' ); ?></h1>
 									</header><!-- .page-header -->
 
 									<div class="page-content">
-										<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'wp-bootstrap-4' ); ?></p>
+										<p><?php esc_html_e( 'It looks like nothing was found at this location. Try performing a search?', 'wp-bootstrap-4' ); ?></p>
 
 										<?php
-											get_search_form();
+											// get_search_form();
 
 											the_widget( 'WP_Widget_Recent_Posts', array(), array(
 												'before_title' => '<h5 class="widget-title mt-4">',
@@ -44,7 +44,7 @@ get_header(); ?>
 											) );
 										?>
 
-										<div class="widget widget_categories">
+										<!--div class="widget widget_categories">
 											<h5 class="widget-title"><?php esc_html_e( 'Most Used Categories', 'wp-bootstrap-4' ); ?></h5>
 											<ul>
 											<?php
@@ -57,10 +57,11 @@ get_header(); ?>
 												) );
 											?>
 											</ul>
-										</div><!-- .widget -->
+										</div--><!-- .widget -->
 
 										<?php
 
+											/*
 											the_widget( 'WP_Widget_Archives', 'dropdown=1', array(
 												'before_title' => '<h5 class="widget-title">',
 												'after_title'  => '</h5>',
@@ -70,6 +71,7 @@ get_header(); ?>
 												'before_title' => '<h5 class="widget-title">',
 												'after_title'  => '</h5>',
 											) );
+											*/
 										?>
 
 									</div><!-- .page-content -->

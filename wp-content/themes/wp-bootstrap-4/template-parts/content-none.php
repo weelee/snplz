@@ -9,8 +9,8 @@
 
 ?>
 
-<section class="no-results not-found card mt-3r">
-	<div class="card-body">
+<section class="no-results not-found mt-3r" style="min-height:240px;">
+	<div class="">
 		<header class="page-header">
 			<h1 class="page-title"><?php esc_html_e( 'Nothing Found', 'wp-bootstrap-4' ); ?></h1>
 		</header><!-- .page-header -->
@@ -38,13 +38,13 @@
 
 				<p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'wp-bootstrap-4' ); ?></p>
 				<?php
-					get_search_form();
+					// get_search_form();
 
 			else : ?>
 
 				<p><?php esc_html_e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'wp-bootstrap-4' ); ?></p>
 				<?php
-					get_search_form();
+					// get_search_form();
 
 			endif; ?>
 		</div><!-- .page-content -->
