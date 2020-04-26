@@ -679,7 +679,8 @@ a.link-muted {
   color: #212529;
 }
 
-.active .active-fill #active {
+.active .active-fill #active,
+.active .active-fill [id*="active-"] {
   opacity: 1;
 }
 
