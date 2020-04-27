@@ -78,7 +78,7 @@ wp_enqueue_script (
 							</div>
 						</div>
 
-						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#primary-menu-wrap" aria-controls="primary-menu-wrap" aria-expanded="false" aria-label="Toggle navigation">
+						<button class="navbar-toggler focus-none" type="button" data-toggle="collapse" data-target="#primary-menu-wrap" aria-controls="primary-menu-wrap" aria-expanded="false" aria-label="Toggle navigation">
 							<span class="navbar-toggler-icon"></span>
 						</button>
 					</div>
@@ -91,7 +91,7 @@ wp_enqueue_script (
 			'container'       => 'div',
 			'container_class' => 'collapse navbar-collapse',
 			'container_id'    => 'primary-menu-wrap',
-			'menu_class'      => 'navbar-nav ml-auto link-muted',
+			'menu_class'      => 'snplz-menu navbar-nav ml-auto pt-3 pt-lg-0',
 				'fallback_cb'     => '__return_false',
 				'items_wrap'      => '<ul id="%1$s" class="%2$s">%3$s</ul>',
 				'depth'           => 2,

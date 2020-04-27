@@ -28,8 +28,8 @@ if (isset ($attr) && isset ($attr['parent'])):
     $basename = basename (get_the_permalink ($id));
     $title = get_the_title ($id);
 ?>
-<div class="d-flex align-items-start mx-n3 mt-4 mb-5">
-  <div class="px-3 px-md-4 flex-shrink-0">
+<div class="d-flex flex-wrap align-items-start mx-n3 my-4">
+  <div class="px-3 px-md-4 mb-3 flex-shrink-0">
     <a 
       class="<?php if ($current_link == $link): echo "active "; endif; ?>text-inherit text-active-theme active-fill d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start" 
       href="<?php echo $link; ?>"
@@ -44,8 +44,8 @@ if (isset ($attr) && isset ($attr['parent'])):
       $basename = basename ($link);
       $title = get_the_title ($page->ID);
 ?>
-  <div class="px-0 align-self-stretch border-left border-lightgrey"></div>
-  <div class="px-3 px-md-4 flex-shrink-0">
+  <div class="px-0 mb-3 align-self-stretch border-left border-lightgrey"></div>
+  <div class="px-3 px-md-4 mb-3 flex-shrink-0">
     <a 
       class="<?php if ($current_link == $link): echo "active "; endif; ?>text-inherit text-active-theme active-fill d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start" 
       href="<?php echo $link; ?>"

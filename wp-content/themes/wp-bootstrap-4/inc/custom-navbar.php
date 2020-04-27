@@ -24,10 +24,10 @@ class WP_bootstrap_4_walker_nav_menu extends Walker_Nav_menu {
         $output .= "<li class='nav-item $active_class $dropdown_class " .  implode(" ", $item->classes) . "'>";
 
         if( $args->walker->has_children && $depth == 0 ) {
-            $output .= '<a href="' . esc_url($permalink) . '" class="nav-link px-3 ' . $dropdown_link_class . '" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">';
+            $output .= '<a href="' . esc_url($permalink) . '" class="nav-link pl-nav-link pr-lg-4 ' . $dropdown_link_class . '" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">';
         }
         else {
-            $output .= '<a href="' . esc_url($permalink) . '" class="nav-link px-3">';
+            $output .= '<a href="' . esc_url($permalink) . '" class="nav-link pl-nav-link pr-lg-4">';
         }
 
         $output .= $title;
