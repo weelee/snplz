@@ -34,8 +34,8 @@ if (isset ($attr) && isset ($attr['parent'])):
       class="<?php if ($current_link == $link): echo "active "; endif; ?>text-inherit text-active-theme active-fill d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start" 
       href="<?php echo $link; ?>"
     >
-      <div class="d-inline mr-2 mr-sm-3" style="width:3.75rem;"><?php include get_template_directory () . '/assets/images/icon_' . $basename . '.svg'; ?></div>
-      <div class="d-inline text-center text-uppercase font-size-dec font-size-sm-base"><?php echo $title; ?></div>
+      <div class="d-inline mr-sm-3" style="width:3.75rem;"><?php include get_template_directory () . '/assets/images/icon_' . $basename . '.svg'; ?></div>
+      <div class="d-inline text-center text-uppercase font-size-xs font-size-md-base"><?php echo $title; ?></div>
     </a>
   </div>
 <?php
@@ -50,8 +50,8 @@ if (isset ($attr) && isset ($attr['parent'])):
       class="<?php if ($current_link == $link): echo "active "; endif; ?>text-inherit text-active-theme active-fill d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start" 
       href="<?php echo $link; ?>"
     >
-      <div class="d-inline mr-2 mr-sm-3" style="width:3.75rem;"><?php include get_template_directory () . '/assets/images/icon_' . $basename . '.svg'; ?></div>
-      <div class="d-inline text-center text-uppercase font-size-dec font-size-sm-base"><?php echo $title; ?></div>
+      <div class="d-inline mr-sm-3" style="width:3.75rem;"><?php include get_template_directory () . '/assets/images/icon_' . $basename . '.svg'; ?></div>
+      <div class="d-inline text-center text-uppercase font-size-xs font-size-md-base"><?php echo $title; ?></div>
     </a>
   </div>  
 <?php
