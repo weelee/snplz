@@ -1323,6 +1323,10 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width:992px) {
 
+  .navbar-expand-lg .snplz-menu .nav-item .nav-link {
+    margin-left: 1rem;
+  }
+
   .snplz-menu > .nav-item > .dropdown-menu {
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
     border-style: none;
