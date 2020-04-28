@@ -1097,7 +1097,14 @@ div.asl_r .results .item .asl_content .asl_desc {
   margin-bottom: .5rem;
 }
 
-.snplz-menu .nav-item.active .nav-link {
+.snplz-menu .nav-item.current_page_ancestor .dropdown-menu .nav-item.active > .nav-link {
+  color: #F88216;
+  font-weight: 600;
+}
+
+.snplz-menu > .nav-item.active > .nav-link,
+.snplz-menu .nav-item.current_page_ancestor > .nav-link,
+.snplz-menu .nav-item.current-page-ancestor > .nav-link {
   color: #F88216;
   font-weight: 600;
   background-size: contain;
@@ -1323,9 +1330,9 @@ div.asl_r .results .item .asl_content .asl_desc {
 
 @media (min-width:992px) {
 
-  .navbar-expand-lg .snplz-menu .nav-item .nav-link {
+  /* .navbar-expand-lg .snplz-menu .nav-item .nav-link {
     margin-left: 1rem;
-  }
+  } */
 
   .snplz-menu > .nav-item > .dropdown-menu {
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
