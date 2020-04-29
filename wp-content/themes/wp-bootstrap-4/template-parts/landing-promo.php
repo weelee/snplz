@@ -49,9 +49,9 @@ if (count ($promos) > 0):
   
   <div class="row my-4 mx-n2">
 <?php
-  foreach ($promos as $promo):
+  foreach ($promos as $key => $promo):
 ?>
-    <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
+    <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow slideInUp" data-wow-delay="<?php echo (($key / 5) + 0.5); ?>s">
       <div class="p-3 rounded-xl bg-white shadow h-100 d-flex flex-column">
         <div class="flex-shrink-0">
           <a href="<?php echo $promo['link']; ?>"><div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $promo['image']['url']; ?>');"></div></a>

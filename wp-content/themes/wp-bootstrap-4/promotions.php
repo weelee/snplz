@@ -45,13 +45,13 @@
 
             <!-- the loop -->
 <?php 
-foreach ($posts as $promo):
+foreach ($posts as $key => $promo):
 $image = get_field ('promo_image', $promo->ID);
 $subtitle = get_field ('promo_subtitle', $promo->ID);
 $store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
 ?>
-            <div class="px-2 col-6 col-md-4 col-lg-3 my-2">
+            <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow slideInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
               <div class="p-3 bg-white rounded-lg shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
                   <a href="<?php echo get_permalink($promo->ID); ?>">

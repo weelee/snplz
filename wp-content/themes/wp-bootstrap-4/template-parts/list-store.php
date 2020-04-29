@@ -214,7 +214,7 @@ if (count ($stores) > 0):
         <div class="row my-4">
           <!-- the loop -->
 <?php
-foreach ($stores as $store):
+foreach ($stores as $key => $store):
 ?>
           <div 
             id="store_<?php echo $store['id']; ?>"

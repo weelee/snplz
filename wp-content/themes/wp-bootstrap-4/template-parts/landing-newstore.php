@@ -50,7 +50,7 @@ if (count ($newstores) > 0):
   for ($i = 0; $i < count ($newstores); $i++):
     $store = $newstores[$i];
 ?>
-        <div class="px-2 col-12 col-sm-6 mb-3 my-md-even-offset">
+        <div class="px-2 col-12 col-sm-6 mb-3 my-md-even-offset -js-wow slideInUp" data-wow-delay="<?php echo ($i / 5); ?>s">
           <div class="w-100 ratio-square rounded-lg overflow-hidden shadow">
             <div class="position-absolute z-0 bg-img w-100 h-100" style="top:0; left:0; background-image:url('<?php echo $store['image']; ?>');"></div>
             <div class="position-absolute z-0 bg-contain bg-top-left text-white p-3 font-size-inc text-uppercase" style="width:auto; height:5rem; background-image:url('<?php echo get_template_directory_uri(); ?>/assets/images/emblem_new.svg');">

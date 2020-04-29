@@ -49,11 +49,11 @@ if (count ($posts) > 0):
 ?>
 <div class="row my-4">
 <?php 
-foreach ($posts as $event): 
+foreach ($posts as $key => $event): 
 $image = get_field ('event_image', $event->ID);
 $subtitle = get_field ('event_subtitle', $event->ID);
 ?>
-  <div class="col-12 col-sm-6 col-lg-4 mb-4">
+  <div class="col-12 col-sm-6 col-lg-4 mb-4 -js-wow slideInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
     <div class="bg-black-07 text-white rounded-lg overflow-hidden shadow h-100 d-flex flex-column position-relative">
       <a href="<?php echo get_permalink($event->ID); ?>">
         <div class="flex-shrink-0 bg-img h-img-event" style="background-image:url('<?php echo $image['url']; ?>');"></div>

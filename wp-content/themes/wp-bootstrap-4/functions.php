@@ -147,10 +147,12 @@ function wp_bootstrap_4_scripts() {
 	wp_enqueue_style( 'open-iconic-bootstrap', get_template_directory_uri() . '/assets/css/open-iconic-bootstrap.css', array(), 'v4.0.0', 'all' );
 	wp_enqueue_style( 'bootstrap-4', get_template_directory_uri() . '/assets/css/bootstrap.css', array(), 'v4.0.0', 'all' );
 	wp_enqueue_style( 'jquery-ui', get_template_directory_uri() . '/assets/css/jqueryui.css', array(), 'v1.12.1', 'all' );
+	wp_enqueue_style( 'animate-css', get_template_directory_uri() . '/assets/css/animate.css', array(), 'v3.7.2', 'all' );
 	wp_enqueue_style( 'snplz-font-gill', get_template_directory_uri() . '/assets/css/font-gill.css', array(), 'v0.0.1', 'all' );
 	wp_enqueue_style( 'wp-bootstrap-4-style', get_stylesheet_uri(), array(), '1.0.2', 'all' );
 
 	wp_enqueue_script( 'bootstrap-4-js', get_template_directory_uri() . '/assets/js/bootstrap.js', array('jquery'), 'v4.0.0', true );
+	wp_enqueue_script( 'wow-js', get_template_directory_uri() . '/assets/js/wow.js', array('jquery'), 'v1.3.0', true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

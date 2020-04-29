@@ -20,7 +20,7 @@ if (count ($posts) > 0):
 <div class="my-block">
   <h2 class="mb-4 text-body">Events</h2>
   
-  <div class="snplz-slick-event z-0 bg-black-07 text-white position-relative rounded-xl shadow">
+  <div class="snplz-slick-event z-0 bg-black-07 text-white position-relative rounded-xl shadow -js-wow slideInRight">
 <?php
 $events = [];
 
