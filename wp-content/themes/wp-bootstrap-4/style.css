@@ -380,6 +380,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .wp-caption .wp-caption-text { font-size: 0.95rem; }
 
+.h-0 {
+  height: 0 !important;
+}
+
 .flex-basis-auto {
   flex-basis: auto !important;
 }

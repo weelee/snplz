@@ -119,9 +119,11 @@ wp_enqueue_script (
 			</div>
 		</nav><!-- #site-navigation -->
 
-		<div id="form-search" class="bg-snplz-footer py-3 text-muted d-none">
-			<div class="container search-header">
-				<?php get_search_form (); ?>
+		<div id="form-search" class="bg-snplz-footer text-muted h-0 overflow-hidden">
+			<div class="py-3 bg-snplz-footer">
+				<div class="container search-header">
+					<?php echo do_shortcode('[wpdreams_ajaxsearchlite]'); ?>
+				</div>
 			</div>
 		</div>
 	</header><!-- #masthead -->

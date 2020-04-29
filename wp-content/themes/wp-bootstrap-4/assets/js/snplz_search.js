@@ -1,20 +1,25 @@
 (function ($) {
 
+  var classClosed = "h-0 overflow-hidden";
+
   function target_toggle (target) {
     var sel = '#' + target;
-    $(sel).toggleClass ("d-none");
+    $(sel).toggleClass (classClosed);
   }
 
   function target_show (target) {
     var sel = '#' + target;
-    if ($(sel).hasClass ("d-none")) {
-      $(sel).removeClass ("d-none");
-    }
+    $(sel).removeClass (classClosed);
+  }
+
+  function target_hide (target) {
+    var sel = '#' + target;
+    $(sel).addClass (classClosed);
   }
 
   function check_target (target) {
     var sel = '#' + target;
-    if ($(sel).hasClass ("d-none")) {
+    if ($(sel).hasClass (classClosed)) {
       $('[aria-controls="' + target + '"]').removeClass ("active");
     }
     else {
