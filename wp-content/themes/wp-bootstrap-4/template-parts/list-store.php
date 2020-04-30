@@ -212,7 +212,7 @@ if (count ($stores) > 0):
         </div>
 
         <div class="position-relative z-0">
-          <div class="position-absolute vw-100 overflow-hidden" style="bottom:0; left:50%; transform:translateX(-50%); height:20vw;">
+          <div class="position-absolute overflow-hidden" style="bottom:0; width:calc(100vw - 20px); left:50%; transform:translateX(-50%); height:20vw;">
             <div 
               class="position-absolute w-100 h-100" 
               style="left:50%; transform:translateX(-50%); min-width:1400px; max-width:1700px; background-repeat:no-repeat; background-position:50%; background-size:100% auto; background-image:url('<?php echo get_template_directory_uri () . '/assets/images/petals-teallow.svg'; ?>');"
