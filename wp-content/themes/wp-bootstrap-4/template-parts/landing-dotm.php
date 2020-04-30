@@ -41,12 +41,12 @@ foreach ($posts as $post) {
 if ($dotm):
 ?>
 <div class="my-block row">
-  <div class="col-12 order-1 col-md-7 order-md-2 d-flex -js-wow slideInRight" data-wow-delay="0.5s">
+  <div class="col-12 order-1 col-md-7 order-md-2 d-flex -js-wow fadeInUp" data-wow-delay="0.5s">
     <a class="d-flex w-100" href="<?php echo $dotm['link']; ?>">
       <div class="bg-img w-100 rounded-xl shadow min-height-55vw min-height-md-dotm mb-4 mb-md-0" style="background-image:url('<?php echo $dotm['image']['url']; ?>');"></div>
     </a>
   </div>
-  <div class="col-12 order-2 col-md-5 order-md-1 d-flex flex-column text-body -js-wow slideInLeft" data-wow-delay="0.5s">
+  <div class="col-12 order-2 col-md-5 order-md-1 d-flex flex-column text-body -js-wow fadeInUp" data-wow-delay="0.5s">
     <div class="row mb-3">
       <div class="col-7 col-md-12">
         <img class="img-fluid" src="<?php echo get_template_directory_uri(); ?>/assets/images/title_dotm.svg">

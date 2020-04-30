@@ -20,7 +20,7 @@ if (count ($posts) > 0):
 <div class="my-block">
   <h2 class="mb-4 text-body">Events</h2>
   
-  <div class="snplz-slick-event z-0 bg-black-07 text-white position-relative rounded-xl shadow -js-wow slideInRight">
+  <div class="snplz-slick-event z-0 bg-black-07 text-white position-relative rounded-xl shadow -js-wow fadeInUp">
 <?php
 $events = [];
 
@@ -44,7 +44,7 @@ foreach ($events as $slide):
       ></div>
       <div class="px-3 px-md-4 bg-md-black-075 d-flex flex-column position-relative py-4 py-md-5 pos-item-desc z-1">
         <div class="flex-grow-1">
-          <h4 class="mb-4"><b><?php echo $slide['title']; ?></b></h4>
+          <h4 class="mb-4 text-white"><b><?php echo $slide['title']; ?></b></h4>
           <div class="mb-4"><?php echo nl2br ($slide['subtitle']); ?></div>
         </div>
         <div class="flex-shrink-0">

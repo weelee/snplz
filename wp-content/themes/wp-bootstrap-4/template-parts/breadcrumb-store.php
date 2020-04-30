@@ -11,13 +11,15 @@
 		<div class="snplz-breadcrumb my-4 ">
 
       <div class="snplz-breadcrumb my-4">
-        <a class="text-inherit d-inline-block align-bottom" href="/">Home</a>
+        <a class="text-inherit d-inline-block align-middle" href="/">Home</a>
         &nbsp;
-        <span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
+        <span class="d-inline-block align-top" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
         &nbsp;
-        <a class="text-inherit d-inline-block align-bottom" href="/store-directory">Store Directory</a>
+        <a class="text-inherit d-inline-block align-middle" href="/store-directory">Find a Store</a>
         &nbsp;
-        <span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
+        <span class="d-inline-block align-top" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb_muted.svg'; ?></span>
+        &nbsp;
+        <span class="text-inherit d-inline-block align-middle">Store</span>
       </div>
 
     </div>

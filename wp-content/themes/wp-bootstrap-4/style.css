@@ -38,7 +38,9 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   font-weight: bold;
 }
 
-body { background-color: #F4F5F7; color: #5D5C60; line-height: 1.333; min-width:320px; }
+body { background-color: #F4F5F7; color: #888888; line-height: 1.333; min-width:320px; }
+
+h1, h2, h3, h4, h5, h6 { color: #3A3E46; }
 
 hr { background-color: #ccc; border: 0; height: 1px; margin-bottom: 1.5em; }
 
@@ -396,6 +398,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   border-color: #F88216 !important;
 }
 
+.border-midgrey {
+  border-color: #707070 !important;
+}
+
 .border-lightgrey {
   border-color: #b7b7b7 !important;
 }
@@ -435,6 +441,12 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
   background-position-y: 0;
 }
 
+.bg-leaf-footer {
+  background-repeat: no-repeat; 
+  background-position: 90vw 12rem; 
+  background-size:0 0;
+}
+
 .my-block {
   margin-top: 3rem;
   margin-bottom: 6rem;
@@ -450,6 +462,10 @@ body.custom-background .wp-bp-main-content .col-md-8 { background: #f8f9fa; padd
 
 .text-theme {
   color: #F88216 !important
+}
+
+.text-muted {
+  color: #888888 !important;
 }
 
 .text-active-theme.active,
@@ -596,7 +612,12 @@ a.link-body {
 
 .link-muted a,
 a.link-muted {
-  color: #6c757d !important;
+  color: #888888 !important;
+}
+
+.link-hover-white:hover,
+.link-hover-white a:hover {
+  color: #fff !important;
 }
 
 .text-glow-black {
@@ -767,6 +788,18 @@ a.link-muted {
   height: 2rem;
 }
 
+.btn-filter-reset {
+  background-color: #888888;
+}
+
+.btn-filter-reset:hover {
+  background-color: #FFC600;
+}
+
+.btn-filter-reset:active {
+  background-color: #3A3E46;
+}
+
 .wh-logo-store {
   max-width: 9rem;
   max-height: 9rem;
@@ -871,6 +904,41 @@ a.link-muted {
 }
 
 /* ajax search lite !overrides */
+.search-header .wpdreams_asl_container .probox {
+  background-color: transparent !important;
+}
+
+.search-header .wpdreams_asl_container .probox .promagnifier {
+  border-style: none !important;
+  box-shadow: none !important;
+}
+
+.search-header .wpdreams_asl_container .probox .proclose svg {
+  box-shadow: none;
+}
+
+.search-header .wpdreams_asl_container .probox .proclose svg,
+.search-header .wpdreams_asl_container .probox .proclose svg polygon,
+.search-header .wpdreams_asl_container .probox .promagnifier .innericon svg path {
+  fill: #7F8793;
+}
+
+.search-header .wpdreams_asl_container .probox .proloading .asl_loader .asl_simple-circle {
+  border-top: 4px solid #7F8793;
+  border-bottom: 4px solid #7F8793;
+  border-left: 4px solid #7F8793;
+}
+
+
+.search-header #ajaxsearchlite1.wpdreams_asl_container .probox .proinput form input[type="search"]::-moz-placeholder { color:#7F8793 !important; opacity:.87 !important; }
+.search-header #ajaxsearchlite1.wpdreams_asl_container .probox .proinput form input[type="search"]::-ms-input-placeholder { color:#7F8793 !important; opacity:.87 !important; }
+.search-header #ajaxsearchlite1.wpdreams_asl_container .probox .proinput form input[type="search"]::-webkit-input-placeholder { color:#7F8793 !important; opacity:.87 !important; }
+
+.search-header #ajaxsearchlite1.wpdreams_asl_container .probox .proinput form input[type="search"] {
+  color: #ffffff !important;
+  font-size: 1rem !important;
+}
+
 .search-front-page .wpdreams_asl_container.asl_m.asl_w {
   border-radius: 30px !important;
   box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
@@ -1094,7 +1162,7 @@ div.asl_r .results .item .asl_content .asl_desc {
 }
 
 .snplz-menu .nav-item .nav-link {
-  color: #888888;
+  color: #5D5C60;
   padding-top: 0;
   padding-bottom: 0;
   margin-top: .5rem;
@@ -1321,6 +1389,11 @@ div.asl_r .results .item .asl_content .asl_desc {
     margin-top: -7vw;
   }
 
+  .border-md-right {
+    border-right-style: solid;
+    border-right-width: 1px;
+  }
+
 }
 
 @media (max-width:991px) {
@@ -1337,6 +1410,10 @@ div.asl_r .results .item .asl_content .asl_desc {
   /* .navbar-expand-lg .snplz-menu .nav-item .nav-link {
     margin-left: 1rem;
   } */
+
+  .bg-leaf-footer {
+    background-size:104px auto;
+  }
 
   .snplz-menu > .nav-item > .dropdown-menu {
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);

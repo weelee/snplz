@@ -1,0 +1,11 @@
+<svg id="leaf-yellow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 108">
+  <defs>
+    <style>
+      .leaf-yellow {
+        fill: #ffc600;
+      }
+    </style>
+  </defs>
+  <path id="Path_1926" data-name="Path 1926" class="leaf-yellow"
+    d="M81.16,32.24C54.67,4.24,21.55-7.44,7.21,6.15S2.67,53.41,29.15,81.41s73.95,26.08,73.95,26.08S107.65,60.23,81.16,32.24Z" />
+</svg>

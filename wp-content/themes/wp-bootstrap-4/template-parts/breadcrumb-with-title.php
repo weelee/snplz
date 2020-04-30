@@ -13,9 +13,10 @@
 /* breadcrumb */
 if (!is_front_page ()): {
 ?>
-	<a class="text-inherit d-inline-block align-bottom" href="/">Home</a>
+	<a class="text-inherit d-inline-block align-middle" href="/">Home</a>
 	&nbsp;
-	<span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
+	<span class="d-inline-block align-top" style="width:.4rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
+	&nbsp;
 <?php
 
 	if (is_page ()) { 
@@ -25,14 +26,17 @@ if (!is_front_page ()): {
 			$id = $parents[$i];
 			$parent = get_post ($id);
 			$slug = '/' . $parent->post_name;
-	?>
-	<a class="text-inherit d-inline-block align-bottom" href="<?php echo $slug;?>"><?php echo $parent->post_title; ?></a>
+?>
+	<a class="text-inherit d-inline-block align-middle" href="<?php echo $slug;?>"><?php echo $parent->post_title; ?></a>
 	&nbsp;
-	<span class="d-inline-block align-bottom" style="width:.5rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
-	<?php
+	<span class="d-inline-block align-top" style="width:.4rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
+<?php
 		}
+?>
+<?php the_title ('<span class="text-inherit d-inline-block align-middle">', '</span>'); ?>
+<?php
 	}
-	the_title( '<h1 class="entry-title text-uppercase">', '</h1>' );
+	the_title( '<h1 class="entry-title text-white mt-3 text-uppercase">', '</h1>' );
 }
 endif; 
 ?>

@@ -8,7 +8,7 @@
 
 <?php get_template_part ('template-parts/page-banner-hero'); ?>
 
-<?php get_template_part( 'template-parts/breadcrumb-with-title', 'page' ); ?>
+<?php get_template_part( 'template-parts/breadcrumb-promotions', 'page' ); ?>
 
 <div class="container position-relative z-1 mb-5 mb-md-0">
 
@@ -51,22 +51,22 @@ $subtitle = get_field ('promo_subtitle', $promo->ID);
 $store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
 ?>
-            <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow slideInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
-              <div class="p-3 bg-white rounded-lg shadow h-100 d-flex flex-column">
+            <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow fadeInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
+              <div class="p-3 bg-white rounded-xl shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
                   <a href="<?php echo get_permalink($promo->ID); ?>">
-                    <div class="ratio-square rounded-lg bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div>
+                    <div class="ratio-square rounded-xl bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div>
                   </a>
                 </div>
                 <div class="flex-shrink-0">
-                  <h5 class="my-0"><a class="text-body" href="<?php echo get_permalink($promo->ID); ?>"><?php echo $promo->post_title; ?></a></h5>
+                  <h5 class="my-0"><a class="text-frontpage" href="<?php echo get_permalink($promo->ID); ?>"><?php echo $promo->post_title; ?></a></h5>
                   <p class=""><small><?php echo $address; ?></small></p>
                 </div>
                 <div class="flex-grow-1">
                   <div class=" mb-3"><?php echo nl2br ($subtitle); ?></div>
                 </div>
                 <div class="flex-shrink-0">
-                  <a class="text-body" href="<?php echo get_permalink($promo->ID); ?>"><small>View deal</small> <img style="width:.5rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg"></a>
+                  <a href="<?php echo get_permalink($promo->ID); ?>"><small>View Details</small> <img style="width:.5rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_link.svg"></a>
                 </div>
               </div>
             </div>

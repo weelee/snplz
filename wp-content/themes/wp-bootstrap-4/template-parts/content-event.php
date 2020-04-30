@@ -32,32 +32,8 @@ $date_end = get_field ('event_date_end');
 
     <div class="col-12 <?php if ($image): ?>col-md-5 col-lg-6<?php endif; ?>">
       <?php if ($subtitle): ?><h4><?php echo $subtitle; ?></h3><?php endif; ?>
-    </div>
 
-    <div class="col-12">
-    
-      <header class="entry-header">
-
-        <?php
-        /*
-        if ( is_singular() ) :
-          the_title( '<h1 class="entry-title card-title h2">', '</h1>' );
-        else :
-          the_title( '<h2 class="entry-title card-title h3"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark" class="text-dark">', '</a></h2>' );
-        endif;
-        */
-        ?>
-
-        <?php
-        if ( 'post' === get_post_type() ) : ?>
-        <div class="entry-meta ">
-          <?php wp_bootstrap_4_posted_on(); ?>
-        </div><!-- .entry-meta -->
-        <?php
-        endif; ?>
-      </header><!-- .entry-header -->
-
-      <?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
+        <?php if( is_singular() || get_theme_mod( 'default_blog_display', 'excerpt' ) === 'full' ) : ?>
         <div class="entry-content my-4 ">
           <?php
             the_content( sprintf(
@@ -79,17 +55,18 @@ $date_end = get_field ('event_date_end');
             ) );
           ?>
         </div><!-- .entry-content -->
-      <?php else : ?>
+        <?php else : ?>
         <div class="entry-summary my-5 ">
           <?php the_excerpt(); ?>
           <div class="">
             <a href="<?php echo esc_url( get_permalink() ); ?>" class="btn btn-primary btn-sm"><?php esc_html_e( 'Continue Reading', 'wp-bootstrap-4' ); ?> <small class="oi oi-chevron-right ml-1"></small></a>
           </div>
         </div><!-- .entry-summary -->
-      <?php endif; ?>
+        <?php endif; ?>
 
       <?php if ($date_end): $endate = DateTime::createFromFormat ('Y-m-d', $date_end); ?><div>Event ends on <b><?php echo ($endate->format ('d F Y')); ?></b></div><?php endif; ?>
     </div>
+
   </div>
 	<!-- /.card-body -->
 

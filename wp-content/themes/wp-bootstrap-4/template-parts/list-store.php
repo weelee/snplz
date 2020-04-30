@@ -104,7 +104,7 @@ foreach ($posts as $store) {
 
 if (count ($stores) > 0):
 ?>
-        <div class="my-4">
+        <div class="position-relative z-1 my-4">
           <h4 class="my-4">Find a store:</h4>
 
           <form class="-js-search-filter">
@@ -136,82 +136,95 @@ if (count ($stores) > 0):
           </form>
         </div>
 
-        <div class="my-4 d-flex mx-n2 align-items-center justify-content-center">
+        <div class="position-relative z-1 my-4 d-flex mx-n2 align-items-center justify-content-center">
           <div class="px-2 flex-shrink-0">
             <h4>Filter by:</h4>
           </div>
           <div class="px-2 flex-grow-1"></div>
           <div class="px-2 flex-shrink-0">
             <div class="font-size-dec">
-              <span>Reset</span>
+              <span class="text-body">Reset</span>
+              &nbsp;
               <button 
-                class="-js-btn-filter-multi btn btn-sm btn-theme-2 focus-none rounded-circle wh-btn-reset"
+                class="-js-btn-filter-multi btn btn-sm p-0 btn-filter-reset focus-none rounded-circle wh-btn-reset d-inline-flex align-items-center justify-content-center"
                 data-filter=""
                 data-voucher=""
                 data-sort=""
                 data-keyword=""
               >
-                <img class="w-100" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_clear.svg">
+                <img class="img-fluid" style="width:1rem;" src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_clear.svg">
               </button>
             </div>
           </div>
         </div>
-        <div class="my-4 mx-n2 d-flex flex-wrap align-items-center justify-content-center font-size-xs">
-<?php foreach ($cats as $cat): ?>
-          <div class="px-2 mb-3">
-            <button 
-              class="-js-btn-filter rounded-pill focus-none bg-transparent border-0 text-secondary" 
-              data-filter="<?php echo $cat['value']; ?>"
-              style="max-width:110px;"
-            >
-              <div class="wh-cat mx-auto active-fill">
-                <?php include get_template_directory () . '/assets/images/cat-' . $cat['value'] . '.svg'; ?>
-              </div>
-              <span class="label-cat d-none d-md-block"><?php echo $cat['label']; ?></span>
-            </button>
+
+        <div class="position-relative z-1 my-4 mx-n3 d-flex flex-wrap justify-content-center font-size-xs">
+<?php foreach ($cats as $key => $cat): ?>
+          <div 
+            class="cursor-pointer mb-3 mx-1 d-flex flex-column text-center focus-none text-secondary -js-btn-filter -js-wow fadeInUp" 
+            data-wow-delay="<?php echo (($key / 5) + 0.5); ?>s"
+            data-filter="<?php echo $cat['value']; ?>"
+          >
+            <div class="wh-cat flex-shrink-0 mx-auto active-fill">
+              <?php include get_template_directory () . '/assets/images/cat-' . $cat['value'] . '.svg'; ?>
+            </div>
+            <div class="flex-grow-1">
+              <span style="max-width:100px;" class="label-cat d-none d-md-block"><?php echo $cat['label']; ?></span>
+            </div>
           </div>
 <?php endforeach; ?>
-          <div class="px-2 mb-3">
-            <button 
-              class="-js-btn-filter rounded-pill focus-none bg-transparent border-0 text-secondary" 
-              data-voucher="accept"
-              style="max-width:110px;"
-            >
-              <div class="wh-cat mx-auto active-fill">
-                <?php include get_template_directory () . '/assets/images/cat-voucher.svg'; ?>
-              </div>
-              <span class="label-cat d-none d-md-block">Voucher Acceptance</span>
-            </button>
+          <div 
+            class="cursor-pointer mb-3 mx-1 d-flex flex-column text-center focus-none text-secondary -js-btn-filter -js-wow fadeInUp" 
+            data-wow-delay="<?php echo ((count ($cats) / 5) + 0.5); ?>s"
+            data-voucher="accept"
+          >
+            <div class="wh-cat flex-shrink-0 mx-auto active-fill">
+              <?php include get_template_directory () . '/assets/images/cat-voucher.svg'; ?>
+            </div>
+            <div class="flex-grow-1">
+              <span style="max-width:100px;" class="label-cat d-none d-md-block">Voucher Acceptance</span>
+            </div>
           </div>
         </div>
 
-        <h4>Sort by:</h4>
-        <div class="my-4 mx-n1 d-flex flex-wrap align-items-center justify-content-center">
-          <div class="px-1">
-            <button 
-              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary text-nowrap" 
-              data-sort=""
-            >
-              <span>All</span>
-            </button>
-          </div>
+        <div class="position-relative z-1">
+          <h4>Sort by:</h4>
+          <div class="my-4 mx-n1 d-flex flex-wrap align-items-center justify-content-center">
+            <div class="px-1">
+              <button 
+                class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary text-nowrap" 
+                data-sort=""
+              >
+                <span>All</span>
+              </button>
+            </div>
 <?php foreach ($sorts as $sort): ?>
-          <div class="px-1">
-            <button 
-              class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary" 
-              data-sort="<?php echo $sort; ?>"
-            >
-              <span><?php echo $sort; ?></span>
-            </button>
-          </div>
+            <div class="px-1">
+              <button 
+                class="-js-btn-filter btn-active-theme wh-btn-reset line-height-1 focus-none rounded-circle bg-transparent border-0 text-secondary" 
+                data-sort="<?php echo $sort; ?>"
+              >
+                <span><?php echo $sort; ?></span>
+              </button>
+            </div>
 <?php endforeach; ?>
+          </div>
         </div>
 
-        <div class="my-4 -js-store-not-found d-none">
+        <div class="position-relative z-0">
+          <div class="position-absolute vw-100 overflow-hidden" style="bottom:0; left:50%; transform:translateX(-50%); height:20vw;">
+            <div 
+              class="position-absolute w-100 h-100" 
+              style="left:50%; transform:translateX(-50%); min-width:1400px; max-width:1700px; background-repeat:no-repeat; background-position:50%; background-size:100% auto; background-image:url('<?php echo get_template_directory_uri () . '/assets/images/petals-teallow.svg'; ?>');"
+            ></div>
+          </div>
+        </div>
+
+        <div class="position-relative z-1 my-4 -js-store-not-found d-none">
           <h5 class="font-weight-light">No stores match your search criteria.</h5>
         </div>
         
-        <div class="row my-4">
+        <div class="position-relative z-1 row my-4">
           <!-- the loop -->
 <?php
 foreach ($stores as $key => $store):

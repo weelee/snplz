@@ -10,11 +10,11 @@
 
 <?php get_template_part ('template-parts/flower-grey'); ?>
 
-<?php get_template_part( 'template-parts/breadcrumb-with-title', 'page' ); ?>
+<?php get_template_part( 'template-parts/breadcrumb-store-directory', 'page' ); ?>
 
 <div class="container position-relative z-1 mb-5 mb-md-0">
 
-  <div class="row">
+  <div class="row position-relative z-1">
 
 <?php if ( $default_sidebar_position === 'no' ) : ?>
     <div class="col-md-12 wp-bp-content-width">

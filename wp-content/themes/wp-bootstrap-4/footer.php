@@ -37,7 +37,11 @@ $social_menu_leaf = array (
 		<?php include get_template_directory() . '/assets/images/wave-foot.svg'; ?>
 	</div>
 
-	<footer id="colophon" class="position-relative z-1 py-4 flex-shrink-0 bg-snplz-footer text-white link-white font-size-dec">
+	<footer 
+		id="colophon" 
+		class="position-relative z-1 py-4 flex-shrink-0 bg-snplz-footer text-white font-size-dec bg-leaf-footer"
+		style="background-image:url('<?php echo get_template_directory_uri (); ?>/assets/images/leaf_yellow.svg');"
+	>
 
 		<div class="container position-relative">
 
@@ -59,7 +63,8 @@ $social_menu_leaf = array (
 							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_location.svg" class="mr-1 width-3 h-auto">
 						</div>
 						<div class="px-1 flex-grow-1">
-							<span class="mb-p-last-0"><?php echo $address; ?></span>
+							<div class="mb-2"><b>Locate Us</b></div>
+							<div class="mb-p-last-0"><?php echo $address; ?></div>
 						</div>
 					</div>
 
@@ -77,7 +82,7 @@ $social_menu_leaf = array (
 							<img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_email.svg" class="mr-1 width-3 h-auto">
 						</div>
 						<div class="px-1 flex-grow-1">
-							<span><?php echo $email; ?></span>
+							<span><a class="link-white" href="mailto:<?php echo $email; ?>"><?php echo $email; ?></a></span>
 						</div>
 					</div>
 
@@ -158,7 +163,7 @@ else {
 
 ?>
 			<!-- "sitemap": -->
-			<div class="row align-items-start mb-5">
+			<div class="row align-items-start mb-5 link-white">
 
 				<div class="d-none d-lg-block col-lg-2 mb-4">
 					<img 
@@ -205,14 +210,14 @@ else {
 
 					<div class="mb-4">
 <?php if (count ($events) > 0): ?>
-					<div><span class="text-uppercase text-muted">Events</span></div>
-						<ul class="list-unstyled pl-2 mb-4">
+					<div><a class="link-muted link-hover-white" href="/events"><span class="text-uppercase">Events</span></a></div>
+						<!--ul class="list-unstyled pl-2 mb-4">
 <?php foreach ($events as $event): ?>
 							<li class="my-1">
 								<a href="<?php echo get_permalink ($event->ID); ?>"><?php echo $event->post_title; ?></a>
 							</li>
 <?php endforeach; /* ($events as $event) */ ?>
-						</ul>
+						</ul-->
 <?php endif; /* (count ($events) > 0) */ ?>
 
 					</div>
@@ -220,14 +225,14 @@ else {
 
 <?php if (count ($new_stores) > 0): ?>
 					<div class="mb-4">
-						<div><span class="text-uppercase text-muted">New Stores</span></div>
-						<ul class="list-unstyled pl-2 mb-4">
+						<div><a class="link-muted link-hover-white" href="/store-directory"><span class="text-uppercase">New Stores</span></a></div>
+						<!--ul class="list-unstyled pl-2 mb-4">
 <?php foreach ($new_stores as $store): ?>
 							<li class="my-1">
 								<a href="<?php echo get_permalink ($store->ID); ?>"><?php echo $store->post_title; ?></a>
 							</li>
 <?php endforeach; /* ($new_stores as $store) */ ?>
-						</ul>
+						</ul-->
 					</div>
 <?php endif; /* (count ($new_stores) > 0) */ ?>
 
@@ -242,7 +247,7 @@ else {
 <?php
 	foreach ($catstore as $cat):
 ?>
-						<li class="my-1"><a href="/store-directory/?category=<?php echo $cat['value']; ?>"><?php echo $cat['label']; ?></a></li>
+						<li class="my-1"><a href="/store-directory/?filter=<?php echo $cat['value']; ?>"><?php echo $cat['label']; ?></a></li>
 <?php endforeach; ?>
 					</ul>
 				</div>
@@ -268,12 +273,18 @@ $abarg = Array (
 $abquery = new WP_Query ($abarg);
 $children = $abquery->posts;
 foreach ($children as $child):
-?>									<li class="my-1">
+?>									<!--li class="my-1">
 											<a href="<?php echo get_permalink ($child->ID); ?>"><?php echo get_the_title ($child->ID); ?></a>
-										</li>
+										</li-->
 <?php
 endforeach;
 ?>
+										<li class="my-1">
+											<a href="/gift-vouchers">Gift Vouchers</a>
+										</li>
+										<li class="my-1">
+											<a href="/about/amenities-services/">Car Park</a>
+										</li>
 									</ul>
 								</div>
 						</div>
@@ -283,11 +294,14 @@ endforeach;
 								<div><span class="text-uppercase text-muted">Contact Us</span></div>
 								<ul class="list-unstyled pl-2 mb-4">
 									<li class="my-1">
+										<a href="/about/getting-here/">Getting There</a>
+									</li>
+									<li class="my-1">
 <?php 
 $PAGE_CONTACT = get_page_by_path ('contact');
 $ID_PAGE_CONTACT = $PAGE_CONTACT->ID;
 ?>
-										<a href="<?php echo get_permalink ($ID_PAGE_CONTACT); ?>"><?php echo get_the_title ($ID_PAGE_CONTACT); ?></a>
+										<a href="<?php echo get_permalink ($ID_PAGE_CONTACT); ?>">General Enquiry</a>
 									</li>
 									<?php
 $carg = Array (
@@ -298,17 +312,20 @@ $carg = Array (
 $cquery = new WP_Query ($carg);
 $children = $cquery->posts;
 foreach ($children as $child):
-?>									<li class="my-1">
+?>									<!--li class="my-1">
 											<a href="<?php echo get_permalink ($child->ID); ?>"><?php echo get_the_title ($child->ID); ?></a>
-										</li>
+										</li-->
 <?php endforeach; ?>
+									<li class="my-1">
+										<a href="/contact/enquiry-for-business/">Enquiry for Business</a>
+									</li>
 								</ul>
 							</div>
 						</div>
 
 						<div class="<?php if ($has_col1) echo "d-none d-md-block col-md-12 d-lg-none"; else echo "col-6 col-sm-12 d-md-none"; ?>">
 							<div class="mb-4">
-								<div><span class="text-uppercase text-muted">Connect With</span></div>
+								<div><span class="text-uppercase text-muted">Connect With Us</span></div>
 <?php 
 $social_menu = array (
 	'menu' => 'Social Links Menu',
@@ -329,7 +346,7 @@ $social_menu = array (
 				<!-- col 4: -->
 				<div class="<?php if ($has_col1) echo "col-12 col-sm-4 d-md-none d-lg-block col-lg-2"; else echo "d-none d-md-block col-md-3 col-lg-2"; ?> mb-4">
 					<div class="mb-4">
-						<div><span class="text-uppercase text-muted">Connect With</span></div>
+						<div><span class="text-uppercase text-muted">Connect With Us</span></div>
 <?php wp_nav_menu ($social_menu); ?>
 					</div>
 				</div>
@@ -344,15 +361,15 @@ $social_menu = array (
 				<div class="flex-shrink-0"><?php echo $copyright; ?></div>
 				<div class="flex-grow-1">&nbsp;</div>
 				<div class="flex-shrink-0">
-					<div class="link-muted">
+					<div class="text-muted">
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('terms-of-use')); ?>">Terms of Use</a>
+							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('terms-of-use')); ?>">Terms of Use</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('faq')); ?>">FAQs</a>
+							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('faq')); ?>">FAQs</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="link-muted" href="<?php echo get_permalink (get_page_by_path ('privacy-policy')); ?>">Privacy Policy</a>
+							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('privacy-policy')); ?>">Privacy Policy</a>
 						</div>
 					</div>
 				</div>

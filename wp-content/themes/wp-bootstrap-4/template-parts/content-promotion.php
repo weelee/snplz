@@ -99,7 +99,7 @@ $store_fields = get_fields ($store->ID);
             <?php endif; ?>
             <div class="px-1 flex-grow-1">
               <div class=""><?php echo $store_fields['store_category']['label']; ?></div>
-                <div><b><?php echo $store->post_title; ?></b></div>
+              <div><a class="text-frontpage text-hover-theme" href="<?php echo get_permalink ($store->ID); ?>"><b><?php echo $store->post_title; ?></b></a></div>
               <div class=""><?php echo $store->store_address; ?></div>
             </div>
           </div>
@@ -114,7 +114,7 @@ $store_fields = get_fields ($store->ID);
             <?php endif; ?>
             <?php if ($store_fields['store_website']): ?>
             <div class="">
-              <a class=" text-decoration-none" target="_blank" href="<?php echo $store_fields['store_website']; ?>">
+              <a class="text-inherit text-hover-theme text-decoration-none" target="_blank" href="<?php echo $store_fields['store_website']; ?>">
                 <div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_mouse.svg'; ?></div>
                 &nbsp;
                 <span class="d-inline-block align-middle">Visit website</span>

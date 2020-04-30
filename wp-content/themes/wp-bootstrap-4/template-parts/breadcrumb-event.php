@@ -11,9 +11,16 @@
 	<div class="container">
 		<div class="snplz-breadcrumb my-4 text-white text-glow-black">
 
-      <a class="text-inherit d-inline-block align-bottom" href="/">Home</a> &gt;
-      <a class="text-inherit d-inline-block align-bottom" href="/events">Events</a> &gt;
-      <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+      <a class="text-inherit d-inline-block align-middle" href="/">Home</a>
+      &nbsp;
+      <span class="d-inline-block align-top" style="width:.4rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
+      <a class="text-inherit d-inline-block align-middle" href="/events">Events</a>
+      &nbsp;
+      <span class="d-inline-block align-top" style="width:.4rem;"><?php include get_template_directory () . '/assets/images/icon_breadcrumb.svg'; ?></span>
+      <h1 class="entry-title text-white mt-3 text-uppercase">Event</h1>
+      <?php 
+        /* the_title( '<h1 class="entry-title text-white mt-3 text-uppercase">', '</h1>' ); */ 
+      ?>
 
     </div>
 	</div>
