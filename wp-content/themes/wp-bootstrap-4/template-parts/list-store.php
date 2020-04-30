@@ -231,7 +231,8 @@ foreach ($stores as $key => $store):
 ?>
           <div 
             id="store_<?php echo $store['id']; ?>"
-            class="-js-item-store col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-none" 
+            class="-js-item-store col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-none -js-wow fadeInUp"
+            data-wow-delay="0.25s" 
             data-filter="<?php echo $store['category']['value']; ?>"
             data-sort="<?php echo $store['sort']; ?>"
             data-voucher="<?php echo ($store['voucher'] ? "accept" : "0"); ?>"
