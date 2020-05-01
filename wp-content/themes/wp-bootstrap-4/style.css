@@ -1186,6 +1186,10 @@ div.asl_r .results .item .asl_content .asl_desc {
   background-image: url('./assets/images/icon_petals_active.svg');
 }
 
+/* prevent "flash" */
+.-js-wow:not(.animated) {
+  visibility: hidden;
+}
 
 /*--------------------------------------------------------------
 # Media Queries
