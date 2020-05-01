@@ -301,11 +301,51 @@
     }
   }
 
+  function is_item_visible (item) {
+    var scrollNow = $(window).scrollTop () + $(window).innerHeight ();
+    var top = $(item).offset ().top;
+    if (top > 0) {
+      var offset = scrollNow - top;
+      if (offset > 0) {
+        return true;
+      }
+      else {
+        return false;
+      }
+    }
+
+    return false;
+  }
+
+  function show_visible_wowjs_element () {
+    setTimeout (function () {
+      $('.-js-item-store').not (".d-none").each (
+        function (index, item) {
+          if (is_item_visible (item)) {
+            $(item).css (
+              {
+                'animationName':"",
+                'visibility':"",
+              }
+            );
+            $(item).addClass ("animated");
+          }
+        }
+      );
+    }, 1);
+  }
+
+  function on_filter_done () {
+    $(window).trigger ("filter.done");
+  }
+
   function on_do_filter () {
     readUrlParams ();
     set_filter_active ();
     do_filter ();
     showhide_notfound ();
+    show_visible_wowjs_element ();
+    on_filter_done ();
   }
 
   function init_list () {

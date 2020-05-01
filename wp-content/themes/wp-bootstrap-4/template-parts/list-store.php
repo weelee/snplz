@@ -162,7 +162,7 @@ if (count ($stores) > 0):
 <?php foreach ($cats as $key => $cat): ?>
           <div 
             class="cursor-pointer mb-3 mx-1 d-flex flex-column text-center focus-none text-secondary -js-btn-filter -js-wow fadeInUp" 
-            data-wow-delay="<?php echo (($key / 5) + 0.5); ?>s"
+            data-wow-delay="<?php echo ($key / 15); ?>s"
             data-filter="<?php echo $cat['value']; ?>"
           >
             <div class="wh-cat flex-shrink-0 mx-auto active-fill">
@@ -175,7 +175,7 @@ if (count ($stores) > 0):
 <?php endforeach; ?>
           <div 
             class="cursor-pointer mb-3 mx-1 d-flex flex-column text-center focus-none text-secondary -js-btn-filter -js-wow fadeInUp" 
-            data-wow-delay="<?php echo ((count ($cats) / 5) + 0.5); ?>s"
+            data-wow-delay="<?php echo (count ($cats) / 15); ?>s"
             data-voucher="accept"
           >
             <div class="wh-cat flex-shrink-0 mx-auto active-fill">
@@ -232,7 +232,6 @@ foreach ($stores as $key => $store):
           <div 
             id="store_<?php echo $store['id']; ?>"
             class="-js-item-store col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-none -js-wow fadeInUp"
-            data-wow-delay="0.25s" 
             data-filter="<?php echo $store['category']['value']; ?>"
             data-sort="<?php echo $store['sort']; ?>"
             data-voucher="<?php echo ($store['voucher'] ? "accept" : "0"); ?>"
@@ -242,9 +241,11 @@ foreach ($stores as $key => $store):
               <div class="flex-grow-1 ratio-sm-square position-relative">
                 <div class="position-sm-absolute w-100 h-100 d-flex align-items-center">
                   <?php if ($store['image']): ?>
-                  <a class="store-link" href="<?php echo $store['link']; ?>">
-                    <img class="img-fluid mb-2" src="<?php echo $store['image']['url']; ?>">
-                  </a>
+                  <a 
+                    href="<?php echo $store['link']; ?>"
+                    class="store-link -js-img-onscroll" 
+                    data-onscroll-src="<?php echo $store['image']['url']; ?>"
+                  ></a>
                   <?php endif; ?>
                 </div>
               </div>
@@ -260,7 +261,7 @@ foreach ($stores as $key => $store):
                 <?php endif; ?>
                 <?php if ($store['website']): ?>
                 <div class="my-2  font-size-dec">
-                  <a target="_blank" class=" text-decoration-none" href="<?php echo $store['website']; ?>">
+                  <a target="_blank" class=" text-decoration-none text-inherit text-hover-theme" href="<?php echo $store['website']; ?>">
                     <div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_mouse.svg'; ?></div>
                     &nbsp;
                     <span class="d-inline-block align-middle">Visit website</span>

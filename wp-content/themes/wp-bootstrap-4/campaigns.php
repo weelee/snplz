@@ -53,10 +53,13 @@ foreach ($posts as $key => $campaign):
 $image = get_field ('campaign_image', $campaign->ID);
 $subtitle = get_field ('campaign_subtitle', $campaign->ID);
 ?>
-  <div class="col-12 col-sm-6 col-lg-4 mb-4 -js-wow fadeInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
+  <div class="col-12 col-sm-6 col-lg-4 mb-4 -js-wow fadeInUp" data-wow-delay="<?php echo ($key / 10); ?>s">
     <div class="bg-white rounded-lg overflow-hidden shadow h-100 d-flex flex-column position-relative">
       <a href="<?php echo get_permalink($campaign->ID); ?>">
-        <div class="flex-shrink-0 bg-img h-img-event" style="background-image:url('<?php echo $image['url']; ?>');"></div>
+        <div 
+          class="flex-shrink-0 bg-img h-img-event -js-img-onscroll" 
+          data-onscroll-bg="<?php echo $image['url']; ?>"
+        ></div>
       </a>
       <div class="p-3 flex-grow-1 d-flex flex-column">
         <div class="flex-grow-1">

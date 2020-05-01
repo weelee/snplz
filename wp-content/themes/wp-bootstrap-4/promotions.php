@@ -51,11 +51,14 @@ $subtitle = get_field ('promo_subtitle', $promo->ID);
 $store = get_field ('promo_store', $promo->ID);
 $address = get_field ('store_address', $store->ID);
 ?>
-            <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow fadeInUp" data-wow-delay="<?php echo (($key / 10) + .5); ?>s">
+            <div class="px-2 col-6 col-md-4 col-lg-3 my-2 -js-wow fadeInUp" data-wow-delay="<?php echo ($key / 10); ?>s">
               <div class="p-3 bg-white rounded-xl shadow h-100 d-flex flex-column">
                 <div class="flex-shrink-0">
                   <a href="<?php echo get_permalink($promo->ID); ?>">
-                    <div class="ratio-square rounded-xl bg-img mb-3" style="background-image:url('<?php echo $image['url']; ?>');"></div>
+                    <div 
+                      class="ratio-square rounded-xl bg-img mb-3 -js-img-onscroll" 
+                      data-onscroll-bg="<?php echo $image['url']; ?>"
+                    ></div>
                   </a>
                 </div>
                 <div class="flex-shrink-0">
