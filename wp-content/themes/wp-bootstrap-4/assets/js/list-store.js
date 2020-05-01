@@ -322,13 +322,16 @@
       $('.-js-item-store').not (".d-none").each (
         function (index, item) {
           if (is_item_visible (item)) {
-            $(item).css (
-              {
-                'animationName':"",
-                'visibility':"",
-              }
-            );
-            $(item).addClass ("animated");
+            if (!$(item).hasClass ("animated"))
+            {
+              $(item).css (
+                {
+                  'animationName':"",
+                  'visibility':"",
+                }
+              );
+              $(item).addClass ("animated");
+            }
           }
         }
       );
