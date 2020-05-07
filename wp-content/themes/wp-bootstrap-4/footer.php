@@ -14,6 +14,13 @@
 <?php 
 
 $ID_PAGE_ABOUT = 13;
+$ID_PAGE_STOREDIRECTORY = 92;
+$ID_PAGE_PROMO = 74;
+$ID_PAGE_EVENTS = 107;
+$ID_PAGE_CAMPAIGNS = 109;
+$ID_PAGE_TERMS = 299;
+$ID_PAGE_FAQ = 301;
+$ID_PAGE_PRIVACY = 3;
 
 $ophours = get_field ('mall_hours', $ID_PAGE_ABOUT);
 $address = get_field ('mall_address_contact', $ID_PAGE_ABOUT);
@@ -183,7 +190,7 @@ else {
 						<ul class="list-unstyled pl-2 mb-4">
 <?php if (count ($promos) > 0): ?>
 							<li class="my-1">
-								<a href="<?php echo get_permalink (get_page_by_path ('promotions')); ?>">Promotions</a>
+								<a href="<?php echo get_permalink ($ID_PAGE_PROMO); ?>">Promotions</a>
 							</li>
 <?php endif; /* (count ($promos) > 0) */ ?>
 <?php 
@@ -201,7 +208,7 @@ else {
 ?>
 <?php if (count ($campaigns) > 0): ?>
 							<li class="my-1">
-								<a href="<?php echo get_permalink (get_page_by_path ('campaigns')); ?>">Campaigns</a>
+								<a href="<?php echo get_permalink ($ID_PAGE_CAMPAIGNS); ?>">Campaigns</a>
 							</li>
 <?php endif; /* (count ($campaigns) > 0) */ ?>
 						</ul>
@@ -210,7 +217,7 @@ else {
 
 					<div class="mb-4">
 <?php if (count ($events) > 0): ?>
-					<div><a class="link-muted link-hover-white" href="/events"><span class="text-uppercase">Events</span></a></div>
+					<div><a class="link-muted link-hover-white" href="<?php echo get_permalink ($ID_PAGE_EVENTS); ?>"><span class="text-uppercase">Events</span></a></div>
 						<!--ul class="list-unstyled pl-2 mb-4">
 <?php foreach ($events as $event): ?>
 							<li class="my-1">
@@ -242,7 +249,7 @@ else {
 
 				<!-- col 2: -->
 				<div class="<?php if ($has_col1) echo "col-6 col-sm-7 col-md-5 col-lg-3"; else echo "col-12 col-sm-7 col-md-5 col-lg-5"; ?> mb-4">
-					<div><span class="text-uppercase text-muted">Store Directory</span></div>
+					<div><a href="<?php echo get_permalink ($ID_PAGE_STOREDIRECTORY); ?>" class="text-uppercase link-muted link-hover-white">Store Directory</a></div>
 					<ul class="list-unstyled pl-2 mb-4">
 <?php
 	foreach ($catstore as $cat):
@@ -363,13 +370,13 @@ $social_menu = array (
 				<div class="flex-shrink-0">
 					<div class="text-muted">
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('terms-of-use')); ?>">Terms of Use</a>
+							<a class="text-muted" href="<?php echo get_permalink ($ID_PAGE_TERMS); ?>">Terms of Use</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('faq')); ?>">FAQs</a>
+							<a class="text-muted" href="<?php echo get_permalink ($ID_PAGE_FAQ); ?>">FAQs</a>
 						</div>
 						<div class="d-inline-block align-middle px-2 has-separator">
-							<a class="text-muted" href="<?php echo get_permalink (get_page_by_path ('privacy-policy')); ?>">Privacy Policy</a>
+							<a class="text-muted" href="<?php echo get_permalink ($ID_PAGE_PRIVACY); ?>">Privacy Policy</a>
 						</div>
 					</div>
 				</div>
