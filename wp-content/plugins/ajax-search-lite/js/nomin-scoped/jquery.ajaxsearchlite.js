@@ -119,8 +119,6 @@
             if ( ASL.js_retain_popstate == 1 )
                 $this.initPrevState();
 
-            $this.createVerticalScroll();
-
             if (detectOldIE())
                 $this.n.container.addClass('asl_msie');
 
@@ -193,38 +191,135 @@
             });
         },
 
-        analytics: function(term) {
+        gaPageview: function(term) {
             var $this = this;
+            var tracking_id = $this.gaGetTrackingID();
 
-            // YOAST uses __gaTracker, if not defined check for ga, if nothing go null, FUN EH??
-            var fun = typeof __gaTracker == "function" ? __gaTracker : (typeof ga == "function" ? ga : null);
-            if (!window.location.origin) {
-              window.location.origin = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port: '');
+            if ( typeof ASL.analytics == 'undefined' || ASL.analytics.method != 'pageview' )
+                return false;
+
+            if ( ASL.analytics.string != '' ) {
+                // YOAST uses __gaTracker, if not defined check for ga, if nothing go null, FUN EH??
+                var _ga = typeof __gaTracker == "function" ? __gaTracker : (typeof ga == "function" ? ga : false);
+                var _gtag = typeof gtag == "function" ? gtag : false;
+
+                if (!window.location.origin) {
+                    window.location.origin = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
+                }
+                // Multisite Subdirectory (if exists)
+                var url = $this.o.homeurl.replace(window.location.origin, '');
+
+                // GTAG bypass pageview tracking method
+                if ( _gtag !== false ) {
+                    if ( tracking_id !== false ) {
+                        _gtag('config', tracking_id, {'page_path': url + ASL.analytics.string.replace("{asl_term}", term)});
+                    }
+                } else if ( _ga !== false ) {
+                    if ( tracking_id !== false ) {
+                        _ga('create', tracking_id, 'auto');
+                    }
+                    _ga('send', 'pageview', {
+                        'page': url + ASL.analytics.string.replace("{asl_term}", term),
+                        'title': 'Ajax Search'
+                    });
+                }
             }
-            // Multisite Subdirectory (if exists)
-            var url = $this.o.homeurl.replace(window.location.origin, '');
+        },
 
-            if (fun != null && $this.o.analytics && $this.o.analyticsString != '') {
-                var string = $this.o.analyticsString.replace("{asl_term}", term).replace("{asp_term}", term);
-                fun('send', 'pageview', {
-                    'page': url + string,
-                    'title': 'Ajax Search'
+        gaEvent: function(which, data) {
+            var $this = this;
+            var tracking_id = $this.gaGetTrackingID();
+
+            if ( typeof ASL.analytics == 'undefined' || ASL.analytics.method != 'event' )
+                return false;
+
+            // Get the scope
+            var _gtag = typeof gtag == "function" ? gtag : false;
+            var _ga = typeof __gaTracker == "function" ? __gaTracker : (typeof ga == "function" ? ga : false);
+
+            if ( _gtag === false && _ga === false )
+                return false;
+
+            if (
+                typeof (ASL.analytics.event[which]) != 'undefined' &&
+                ASL.analytics.event[which].active == 1 &&
+                typeof 'gtag' != 'undefined'
+            ) {
+                var def_data = {
+                    "search_id": $this.o.id,
+                    "search_name": $this.o.name,
+                    "phrase": $this.n.text.val(),
+                    "option_name": '',
+                    "option_value": '',
+                    "result_title": '',
+                    "result_url": '',
+                    "results_count": ''
+                };
+                var event = {
+                    'event_category': ASL.analytics.event[which].category,
+                    'event_label': ASL.analytics.event[which].label,
+                    'value': ASL.analytics.event[which].value
+                };
+                data = $.extend(def_data, data);
+                $.each(data, function (k, v) {
+                    v = String(v).replace(/[\s\n\r]+/g, " ").trim();
+                    $.each(event, function (kk, vv) {
+                        var regex = new RegExp('\{' + k + '\}', 'gmi');
+                        event[kk] = vv.replace(regex, v);
+                    });
                 });
+                if ( _gtag === false ) {
+                    if ( tracking_id !== false ) {
+                        _ga('create', tracking_id, 'auto');
+                    }
+                    _ga('send', 'event',
+                        event.event_category,
+                        ASL.analytics.event[which].action,
+                        event.event_label,
+                        event.value
+                    );
+                } else {
+                    if ( tracking_id !== false ) {
+                        event.send_to = tracking_id;
+                    }
+                    _gtag('event', ASL.analytics.event[which].action, event);
+                }
             }
+        },
+
+        gaGetTrackingID: function() {
+            var $this = this;
+            var ret = false;
+
+            if ( typeof ASL.analytics == 'undefined' )
+                return ret;
+
+            if ( typeof ASL.analytics.tracking_id != 'undefined' && ASL.analytics.tracking_id != '' ) {
+                return ASL.analytics.tracking_id;
+            } else {
+                // GTAG bypass pageview tracking method
+                var _gtag = typeof gtag == "function" ? gtag : false;
+                if ( _gtag !== false && typeof ga != 'undefined' && typeof ga.getAll != 'undefined' ) {
+                    var id = false;
+                    ga.getAll().forEach( function(tracker) {
+                        id = tracker.get('trackingId');
+                    });
+                    return id;
+                }
+            }
+
+            return ret;
         },
 
         createVerticalScroll: function () {
             var $this = this;
 
             if ( $this.is_scroll && typeof $this.scroll.recalculate === 'undefined' ) {
-                setTimeout(function(){
-                    $this.scroll = new asl_SimpleBar($this.n.results.get(0), {
-                        direction: $('body').hasClass('rtl') ? 'rtl' : 'ltr',
-                        autoHide: true
-                    });
-                }, 25);
+                $this.scroll = new asl_SimpleBar($this.n.results.get(0), {
+                    direction: $('body').hasClass('rtl') ? 'rtl' : 'ltr',
+                    autoHide: true
+                });
             }
-
         },
 
         initEvents: function () {
@@ -244,6 +339,7 @@
             // Some kind of crazy rev-slider fix
             $this.n.text.click(function(e){
                 $(this).focus();
+                $this.gaEvent('focus');
             });
 
             $this.n.text.on('focus input', function(e){
@@ -401,6 +497,14 @@
             $('div.asl_option label', $this.n.searchsettings).click(function(e){
                 e.preventDefault(); // Let the previous handler handle the events, disable this
             });
+
+            // GTAG on results click
+            $this.n.resultsDiv.on('click', '.results .item', function() {
+                $this.gaEvent('result_click', {
+                   'result_title': $(this).find('a.asl_res_url').text(),
+                   'result_url': $(this).find('a.asl_res_url').attr('href')
+                });
+            });
         },
 
         initNavigationEvent: function () {
@@ -501,6 +605,7 @@
 
                 var isInput = $(this).hasClass("orig");
                 if ( $this.n.text.val().length >= $this.o.charcount && isInput && $this.ktype == 'keyup' && $this.keycode == 13 ) {
+                    $this.gaEvent('return');
                     if ( $this.o.redirect_on_enter == 1 ) {
                         if ($this.o.redirectEnterTo != 'first_result') {
                             $this.doRedirectToResults($this.ktype);
@@ -566,6 +671,10 @@
                 }
                 if ($(this).hasClass('orig') && $this.ktype == 'click') return;
 
+                if ( !isInput && $this.ktype == 'click' ) {
+                    $this.gaEvent('magnifier');
+                }
+
                 if ($this.o.trigger_on_click == 0 && $this.ktype == 'click') return;
                 if ($this.o.triggerontype == 0 && $this.ktype == 'input') return;
 
@@ -613,6 +722,10 @@
                 $('input[type=checkbox]', $this.n.searchsettings).on('asl_chbx_change', function(){
                     if ($this.n.text.val().length < $this.o.charcount) return;
                     if ($this.post != null) $this.post.abort();
+                    $this.gaEvent('facet_change', {
+                        'option_label': $(this).closest('fieldset').find('legend').text(),
+                        'option_value': $(this).closest('.asl_option').find('.asl_option_label').text() + ($(this).prop('checked') ? '(checked)' : '(unchecked)')
+                    });
                     clearTimeout(t);
                     t = setTimeout(function() {
                         $this.search();
@@ -671,7 +784,7 @@
 
             if ( $this.o.overridewpdefault ) {
                 if ( $this.o.override_method == "post") {
-                    asp_submit_to_url($this.o.homeurl + url, 'post', {
+                    asl_submit_to_url($this.o.homeurl + url, 'post', {
                         asl_active: 1,
                         p_asl_data: $('form', $this.n.searchsettings).serialize()
                     }, _loc);
@@ -683,7 +796,7 @@
                         open_in_new_tab(_url)
                 }
             } else {
-                asp_submit_to_url($this.o.homeurl + url, 'post', {
+                asl_submit_to_url($this.o.homeurl + url, 'post', {
                     np_asl_data: $('form', $this.n.searchsettings).serialize()
                 }, _loc);
             }
@@ -804,6 +917,8 @@
                 return false;
             }
 
+            $this.gaEvent('search_start');
+
             // New method without JSON
             $this.post = $.post(ASL.ajaxurl, data, function (response) {
                 response = response.replace(/^\s*[\r\n]/gm, "");
@@ -823,7 +938,9 @@
 
                 $this.n.items = $('.item', $this.n.resultsDiv);
 
-                $this.analytics($this.n.text.val());
+                $this.gaEvent('search_end', {'results_count':$this.n.items.length});
+
+                $this.gaPageview($this.n.text.val());
 
                 if ( $this.isRedirectToFirstResult() ) {
                     $this.doRedirectToFirstResult();
@@ -859,7 +976,7 @@
 
                             if ( $this.o.overridewpdefault ) {
                                 if ( $this.o.override_method == "post") {
-                                    asp_submit_to_url($this.o.homeurl + url, 'post', {
+                                    asl_submit_to_url($this.o.homeurl + url, 'post', {
                                         asl_active: 1,
                                         p_asl_data: $('form', $this.n.searchsettings).serialize()
                                     });
@@ -867,7 +984,7 @@
                                     location.href = $this.o.homeurl + url + "&asl_active=1&p_asid=" + $this.o.id + "&p_asl_data=" + Base64.encode($('form', $this.n.searchsettings).serialize());
                                 }
                             } else {
-                                asp_submit_to_url($this.o.homeurl + url, 'post', {
+                                asl_submit_to_url($this.o.homeurl + url, 'post', {
                                     np_asl_data: $('form', $this.n.searchsettings).serialize()
                                 });
                             }
@@ -879,7 +996,7 @@
                 if ( jqXHR.aborted || textStatus == 'abort' )
                     return;
                 $this.n.resdrg.html("");
-                $this.n.resdrg.html('<div class="asp_nores">The request failed. Please check your connection! Status: ' + jqXHR.status + '</div>');
+                $this.n.resdrg.html('<div class="asl_nores">The request failed. Please check your connection! Status: ' + jqXHR.status + '</div>');
                 $this.n.items = $('.item', $this.n.resultsDiv);
                 $this.hideLoader();
                 $this.showResults();
@@ -920,6 +1037,10 @@
 
         showResults: function( ) {
             var $this = this;
+
+            // Create the scrollbars if needed
+            $this.createVerticalScroll();
+
             switch ($this.o.resultstype) {
                 case 'vertical':
                     $this.showVerticalResults();
@@ -1057,7 +1178,7 @@
                 $this.resize();
 
                 // Mark the last item
-                $this.n.items.last().addClass('asp_last_item');
+                $this.n.items.last().addClass('asl_last_item');
 
                 if ($this.o.highlight == 1) {
                     var wholew = (($this.o.highlightwholewords == 1) ? true : false);
@@ -1381,7 +1502,7 @@
         return encodeURIComponent(s).replace(/\%20/g, '+');
     }
 
-    function asp_submit_to_url(action, method, input, target) {
+    function asl_submit_to_url(action, method, input, target) {
         'use strict';
         var form;
         form = $('<form />', {

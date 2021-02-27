@@ -355,7 +355,11 @@ if ( function_exists('qtranxf_getLanguage') ) {
 ?>
 <?php ob_start(); ?>
 {
-    "homeurl": "<?php echo function_exists("pll_home_url") ? @pll_home_url() : home_url("/"); ?>",
+    <?php if ( is_admin() ): ?>
+    "homeurl": "<?php echo home_url("/"); ?>",
+    <?php else: ?>
+    "homeurl": "<?php echo function_exists("pll_home_url") ? PLL()->links->get_home_url( '', true ) : home_url("/"); ?>",
+    <?php endif; ?>
     "resultstype": "vertical",
     "resultsposition": "hover",
     "itemscount": <?php echo ((isset($style['itemscount']) && $style['itemscount']!="")?$style['itemscount']:"10"); ?>,
@@ -365,7 +369,7 @@ if ( function_exists('qtranxf_getLanguage') ) {
     "showauthor": <?php echo ((isset($style['showauthor']) && $style['showauthor']!="")?$style['showauthor']:"1"); ?>,
     "showdate": <?php echo ((isset($style['showdate']) && $style['showdate']!="")?$style['showdate']:"1"); ?>,
     "showdescription": <?php echo ((isset($style['showdescription']) && $style['showdescription']!="")?$style['showdescription']:"1"); ?>,
-    "charcount":  <?php echo ((isset($style['charcount']) && $style['charcount']!="")?$style['charcount']:"3"); ?>,
+    "charcount":  <?php echo ((isset($style['charcount']) && $style['charcount']!="")?$style['charcount']:"0"); ?>,
     "defaultImage": "<?php echo w_isset_def($style['image_default'], "")==""?ASL_URL."img/default.jpg":$style['image_default']; ?>",
     "highlight": <?php echo $style['kw_highlight']; ?>,
     "highlightwholewords": <?php echo $style['kw_highlight_whole_words']; ?>,
@@ -394,7 +398,7 @@ if ( function_exists('qtranxf_getLanguage') ) {
     "iiblurOverlay": <?php echo w_isset_def($style['i_overlay_blur'], 1); ?>,
     "iihideContent": <?php echo w_isset_def($style['i_hide_content'], 1); ?>,
     "iianimation": "<?php echo w_isset_def($style['i_animation'], 1); ?>",
-    "analytics": <?php echo w_isset_def($ana_options['analytics'], 0); ?>,
+    "analytics": "<?php echo w_isset_def($ana_options['analytics'], 0); ?>",
     "analyticsString": "<?php echo w_isset_def($ana_options['analytics_string'], ""); ?>",
     "redirectonclick": <?php echo $style['redirect_click_to'] != 'ajax_search' && $style['redirect_click_to'] != 'nothing' ? 1 : 0; ?>,
     "redirectClickTo": "<?php echo $style['redirect_click_to']; ?>",

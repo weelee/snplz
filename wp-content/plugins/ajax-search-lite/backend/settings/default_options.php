@@ -10,10 +10,55 @@ function asl_do_init_options() {
     /* Default caching options */
     $options = array();
 
+    /* Analytics options */
     $options['asl_analytics_def'] = array(
-        'analytics' => 0,
-        'analytics_string' => "?ajax_search={asl_term}"
+        'analytics' => 0, // 0, ga, gtag
+        'analytics_tracking_id' => "",
+        'analytics_string' => "?ajax_search={asl_term}",
+        // Gtag on input focus
+        'gtag_focus' => 1,
+        'gtag_focus_action' => 'focus',
+        'gtag_focus_ec' => 'ASL',
+        'gtag_focus_el' => 'Input focus',
+        'gtag_focus_value' => '1',
+        // Gtag on search start
+        'gtag_search_start' => 0,
+        'gtag_search_start_action' => 'search_start',
+        'gtag_search_start_ec' => 'ASL',
+        'gtag_search_start_el' => 'Phrase: {phrase}',
+        'gtag_search_start_value' => '1',
+        // Gtag on search end
+        'gtag_search_end' => 1,
+        'gtag_search_end_action' => 'search_end',
+        'gtag_search_end_ec' => 'ASL',
+        'gtag_search_end_el' => '{phrase} | {results_count}',
+        'gtag_search_end_value' => '1',
+        // Gtag on magnifier
+        'gtag_magnifier' => 1,
+        'gtag_magnifier_action' => 'magnifier',
+        'gtag_magnifier_ec' => 'ASL',
+        'gtag_magnifier_el' => 'Magnifier clicked',
+        'gtag_magnifier_value' => '1',
+        // Gtag on return
+        'gtag_return' => 1,
+        'gtag_return_action' => 'return',
+        'gtag_return_ec' => 'ASL',
+        'gtag_return_el' => 'Return button pressed',
+        'gtag_return_value' => '1',
+        // Gtag on facet change
+        'gtag_facet_change' => 0,
+        'gtag_facet_change_action' => 'facet_change',
+        'gtag_facet_change_ec' => 'ASL',
+        'gtag_facet_change_el' => '{option_label} | {option_value}',
+        'gtag_facet_change_value' => '1',
+        // Gtag on result click
+        'gtag_result_click' => 1,
+        'gtag_result_click_action' => 'result_click',
+        'gtag_result_click_ec' => 'ASL',
+        'gtag_result_click_el' => '{result_title} | {result_url}',
+        'gtag_result_click_value' => '1',
     );
+
 
     $options['asl_performance_def'] = array(
         'use_custom_ajax_handler' => 0,
@@ -61,6 +106,7 @@ function asl_do_init_options() {
         'searchincontent' => 1,
         'searchinexcerpt' => 1,
         'search_in_permalinks' => 0,
+        'post_password_protected' => 1,
         'search_in_ids' => 0,
         'search_all_cf' => 0,
         'customfields' => "",
@@ -239,6 +285,7 @@ function asl_do_init_options() {
 
         'woo_exclude_outofstock' => 0,
         'exclude_woo_hidden' => 1,
+        'exclude_woo_catalog' => 0,
         'excludecategories' => '',
         'excludeposts' => '',
         //'exclude_term_ids' => '',
@@ -263,8 +310,8 @@ function asl_parse_options() {
 }
 
 /**
- * This is the same as wd_asp()->instances->decode_params()
- * Needed, because the wd_asp()->instances is not set at this point yet.
+ * This is the same as wd_asl()->instances->decode_params()
+ * Needed, because the wd_asl()->instances is not set at this point yet.
  * Decodes the base encoded params after getting them from the DB
  *
  * @param $params

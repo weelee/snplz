@@ -21,14 +21,16 @@ if (!class_exists("ASL_Helpers")) {
          *
          * @uses wd_mysql_escape_mimic()
          * @param $string
+         * @param $remove_quotes
+         * @param $remove
          * @return array|mixed
          */
-        public static function escape( $string ) {
+        public static function escape( $string, $remove_quotes = false, $remove = '' ) {
 
             // recursively go through if it is an array
             if ( is_array($string) ) {
                 foreach ($string as $k => $v) {
-                    $string[$k] = self::escape($v);
+                    $string[$k] = self::escape($v, $remove_quotes , $remove);
                 }
                 return $string;
             }
@@ -36,11 +38,45 @@ if (!class_exists("ASL_Helpers")) {
             if ( is_float( $string ) )
                 return $string + 0;
 
+            if ( $remove_quotes ) {
+                $string = str_replace(
+                    array(chr(145), chr(146), chr(147), chr(148), chr(150), chr(151),
+                        chr(133), "'", '"'
+                    ),
+                    '', $string);
+            }
+            if ( !empty($remove) ) {
+                $string = str_replace(str_split($remove), '', $string);
+            }
+
             if ( function_exists( 'esc_sql' ) )
                 return esc_sql( $string );
 
             // Okay, what? Not one function is present, use the one we have
             return wd_mysql_escape_mimic($string);
+        }
+
+        /**
+         * Removes gutemberg blocks from the given string by block names array
+         *
+         * @param $content
+         * @param string[] $block_names
+         * @return string
+         */
+        public static function removeGutenbergBlocks($content, $block_names = array('core-embed/*')) {
+            foreach ( $block_names as &$block_name ) {
+                $block_name = str_replace('*', 'AAAAAAAAAAAAAAA', $block_name);
+                $block_name =  preg_quote($block_name);
+                $block_name = str_replace('AAAAAAAAAAAAAAA', '.*?', $block_name);
+            }
+            $block_names =  implode('|', $block_names);
+
+            // preg_quote does not escape '/' by default - use the '~' or '#' as the regex delimiter
+            return preg_replace(
+                "~<!--\s+wp:($block_names)(\s+\{(.*?)\})?\s+-->(.*?)<!--\s+\/wp:($block_names)\s+-->~s",
+                '',
+                $content
+            );
         }
 
         /**

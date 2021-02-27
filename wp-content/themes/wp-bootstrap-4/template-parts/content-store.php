@@ -14,6 +14,7 @@ $category = get_field ('store_category');
 $address = get_field ('store_address');
 $phone = get_field ('store_phone');
 $website = get_field ('store_website');
+$email = get_field ('store_email');
 $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02'), get_field ('store_gallery_03'), get_field ('store_gallery_04'));
 ?>
 
@@ -93,6 +94,13 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 						<span class="d-inline-block align-middle">Visit website</span>
 					</a>
 				</div>
+			<?php endif; ?>
+			<?php if ($email): ?>
+				<a class=" text-decoration-none" target="_blank" href="mailto:<?php echo $email; ?>">
+					<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_email_grey.svg'; ?></div>
+					&nbsp;
+					<div class="d-inline-block align-middle "><?php echo $email; ?></div>
+				</a>
 			<?php endif; ?>
 			</div>
 		</div>

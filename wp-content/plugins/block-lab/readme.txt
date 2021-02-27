@@ -3,15 +3,22 @@
 Contributors: lukecarbis, ryankienstra, Stino11, rheinardkorf
 Tags: gutenberg, blocks, block editor, fields, template
 Requires at least: 5.0
-Tested up to: 5.4
+Tested up to: 5.5
 Requires PHP: 5.6
-Stable tag: 1.5.5
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl
 
 The easy way to build custom blocks for Gutenberg.
 
 == Description ==
+
+= IMPORTANT! =
+The Block Lab team has moved its custom block efforts over to [Genesis Custom Blocks](https://wordpress.org/plugins/genesis-custom-blocks/). To take advantage of all the great things about Block Lab as well as gain access to all new features as they are released, we recommend that you install Genesis Custom Blocks.
+
+If you’re an existing Block Lab user and would like to learn more about what this means for you, including how to easily and automatically migrate to the new plugin, you can find more details [here](https://getblocklab.com/welcome-to-genesis-custom-blocks).
+
+----
 
 Gutenberg, the new WordPress editor, opens up a whole new world for the way we build pages, posts, and websites with WordPress. Block Lab makes it easy to harness Gutenberg and build custom blocks the way you want them to be built. Whether you want to implement a custom design, deliver unique functionality, or even remove your dependence on other plugins, Block Lab equips you with the tools you need to hit “Publish” sooner.
 
@@ -28,9 +35,6 @@ Let the plugin do the heavy lifting so you can use familiar WordPress developmen
 
 = Developer Friendly Functions =
 Simple to use functions, ready to render and work with the values stored through your custom block fields.
-
-= Connect with Community =
-Join The Lab, our free Block Lab Community on Slack. The Lab is our real-time home for sharing resources, learning, and making connections. [Learn more.](https://getblocklab.com/welcome-to-the-lab/)
 
 == Links ==
 * [WordPress.org](https://wordpress.org/plugins/block-lab)
@@ -64,9 +68,23 @@ A: [Here](https://getblocklab.com/docs/)
 
 == Contributing ==
 
-See [Contributing to Block Lab](https://github.com/getblocklab/block-lab/blob/develop/CONTRIBUTING.md).
+See [Contributing to Genesis Custom Blocks](https://github.com/studiopress/genesis-custom-blocks/blob/develop/CONTRIBUTING.md).
 
-== Changelog ===
+== Changelog ==
+
+= 1.6.0 – 2020-09-02 =
+
+Migration to Genesis Custom Blocks
+
+* New: Full migration UI to Genesis Custom Blocks, the new home of our custom block efforts
+* The new plugin has the same features, and your existing blocks and content should work the same after migration
+
+= 1.5.6 – 2020-08-10 =
+
+Small bugfixes, improved testing
+
+* Fix: Prevent a console warning for a prop in WP 5.5
+* New: More JS component tests, and an e2e test
 
 = 1.5.5 – 2020-04-23 =
 
@@ -110,7 +128,7 @@ This is a bugfix release, focused mostly on compatibility with WordPress 5.3.
 
 = 1.5.0 – 2019-10-30 =
 
-Ready for a big release? We're really happy to be introducing quite a number of highly requested features, including a PHP API for registering blocks with code, a new text field with lists and headings, and some neat workflow efficiencies when building your block. 
+Ready for a big release? We're really happy to be introducing quite a number of highly requested features, including a PHP API for registering blocks with code, a new text field with lists and headings, and some neat workflow efficiencies when building your block.
 
 * New: There's now a PHP API for registering blocks using code (instead of the WP Admin UI). Documentation is [here](https://github.com/getblocklab/block-lab/pull/434) for now, but more on its way soon
 * New: Classic Text control (for Block Lab Pro users)! This field is similar to Rich Text, but has a few extra options for things like lists and headings

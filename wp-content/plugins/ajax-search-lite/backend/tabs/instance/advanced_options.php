@@ -2,10 +2,17 @@
     <legend>WooCommerce related</legend>
     <div class="item">
         <?php
-        $o = new wpdreamsYesNo("exclude_woo_hidden", __("Exclude hidden WooCommerce products from search?", "ajax-search-lite"), $sd['exclude_woo_hidden']);
+        $o = new wpdreamsYesNo("exclude_woo_hidden", __("Exclude hidden search WooCommerce products from search?", "ajax-search-lite"), $sd['exclude_woo_hidden']);
         $params[$o->getName()] = $o->getData();
         ?>
-        <p class="descMsg">'Hidden' in this case means either hidden from search, hidden from catalog or both.</p>
+        <p class="descMsg">'Hidden' in this case means "Shop only" or "Hidden"</p>
+    </div>
+    <div class="item">
+        <?php
+        $o = new wpdreamsYesNo("exclude_woo_catalog", __("Exclude hidden catalog WooCommerce products from search?", "ajax-search-lite"), $sd['exclude_woo_catalog']);
+        $params[$o->getName()] = $o->getData();
+        ?>
+        <p class="descMsg">This case means "Search results only"</p>
     </div>
     <div class="item">
         <?php

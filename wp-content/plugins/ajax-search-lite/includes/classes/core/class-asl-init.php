@@ -57,12 +57,20 @@ class WD_ASL_Init {
      */
     public function backwards_compatibility_fixes() {
 
-        // 4.18.1
+        // 4.8.1
         $comp = wd_asl()->o['asl_compatibility'];
         if ( isset($comp['load_mcustom_js']) ) {
             wd_asl()->o['asl_compatibility']['load_scroll_js'] = $comp['load_mcustom_js'];
             unset( wd_asl()->o['asl_compatibility']['load_mcustom_js']);
             asl_save_option('asl_compatibility');
+        }
+
+        // 4.18.2
+        $ana = wd_asl()->o['asl_analytics'];
+        // Analytics Options fixes 4.8.2
+        if ( isset($ana['analytics']) && $ana['analytics'] == 1 ) {
+            wd_asl()->o['asl_analytics']['analytics'] = 'pageview';
+            asl_save_option('asl_analytics');
         }
 
         /*
@@ -170,6 +178,11 @@ class WD_ASL_Init {
             }
         }
 
+        $exit1 = apply_filters('asl_load_css_js', false);
+        $exit2 = apply_filters('asl_load_js', false);
+        if ( $exit1 || $exit2 )
+            return false;
+
         // ------------ Dequeue some scripts causing issues on the back-end --------------
         wp_dequeue_script( 'otw-admin-colorpicker' );
         wp_dequeue_script( 'otw-admin-select2' );
@@ -179,6 +192,7 @@ class WD_ASL_Init {
         wp_dequeue_script( 'otw-admin-variables');
 
         $performance_options = wd_asl()->o['asl_performance'];
+        $analytics = wd_asl()->o['asl_analytics'];
 
         $prereq = 'jquery';
         $js_source = $com_opt['js_source'];
@@ -196,7 +210,7 @@ class WD_ASL_Init {
             wp_enqueue_script('wpdreams-gestures');
             wp_register_script('wpdreams-highlight', ASL_URL . 'js/' . $js_source . '/jquery.highlight.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-highlight');
-            if ($load_mcustom) {
+            if ( $load_mcustom ) {
                 wp_register_script('wpdreams-scroll', ASL_URL . 'js/' . $js_source . '/simplebar.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
                 wp_enqueue_script('wpdreams-scroll');
             }
@@ -235,7 +249,63 @@ class WD_ASL_Init {
             'scrollbar' => $load_mcustom,
             'js_retain_popstate' => $com_opt['js_retain_popstate'],
             'version' => ASL_CURRENT_VERSION,
-            'fix_duplicates' => $com_opt['js_fix_duplicates']
+            'fix_duplicates' => $com_opt['js_fix_duplicates'],
+            'analytics' => array(
+                'method' => $analytics['analytics'],
+                'tracking_id' => $analytics['analytics_tracking_id'],
+                'string' => $analytics['analytics_string'],
+                'event' => array(
+                    'focus' => array(
+                        'active' => $analytics['gtag_focus'],
+                        'action' => $analytics['gtag_focus_action'],
+                        "category" => $analytics['gtag_focus_ec'],
+                        "label" =>  $analytics['gtag_focus_el'],
+                        "value" => $analytics['gtag_focus_value']
+                    ),
+                    'search_start' => array(
+                        'active' => $analytics['gtag_search_start'],
+                        'action' => $analytics['gtag_search_start_action'],
+                        "category" => $analytics['gtag_search_start_ec'],
+                        "label" =>  $analytics['gtag_search_start_el'],
+                        "value" => $analytics['gtag_search_start_value']
+                    ),
+                    'search_end' => array(
+                        'active' => $analytics['gtag_search_end'],
+                        'action' => $analytics['gtag_search_end_action'],
+                        "category" => $analytics['gtag_search_end_ec'],
+                        "label" =>  $analytics['gtag_search_end_el'],
+                        "value" => $analytics['gtag_search_end_value']
+                    ),
+                    'magnifier' => array(
+                        'active' => $analytics['gtag_magnifier'],
+                        'action' => $analytics['gtag_magnifier_action'],
+                        "category" => $analytics['gtag_magnifier_ec'],
+                        "label" =>  $analytics['gtag_magnifier_el'],
+                        "value" => $analytics['gtag_magnifier_value']
+                    ),
+                    'return' => array(
+                        'active' => $analytics['gtag_return'],
+                        'action' => $analytics['gtag_return_action'],
+                        "category" => $analytics['gtag_return_ec'],
+                        "label" =>  $analytics['gtag_return_el'],
+                        "value" => $analytics['gtag_return_value']
+                    ),
+                    'facet_change' => array(
+                        'active' => $analytics['gtag_facet_change'],
+                        'action' => $analytics['gtag_facet_change_action'],
+                        "category" => $analytics['gtag_facet_change_ec'],
+                        "label" =>  $analytics['gtag_facet_change_el'],
+                        "value" => $analytics['gtag_facet_change_value']
+                    ),
+                    'result_click' => array(
+                        'active' => $analytics['gtag_result_click'],
+                        'action' => $analytics['gtag_result_click_action'],
+                        "category" => $analytics['gtag_result_click_ec'],
+                        "label" =>  $analytics['gtag_result_click_el'],
+                        "value" => $analytics['gtag_result_click_value']
+                    )
+                )
+            )
         ));
 
     }
@@ -273,6 +343,15 @@ class WD_ASL_Init {
     public function pluginWipe() {
         // Options
         $this->pluginReset( false );
+
+        // Additional options
+        $options = array(
+            'asl_options',
+            'asl_version',
+            'asl_debug_data'
+        );
+        foreach ($options as $o)
+            delete_option($o);
 
         // Database
         wd_asl()->db->delete();

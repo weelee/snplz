@@ -38,10 +38,14 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
             $wcl = '%'; // Wildcard Left
             $wcr = '%'; // Wildcard right
             if ( $options['set_exactonly'] == 1 ) {
-                if ( $sd['exact_match_location'] == 'start' )
+                if ( $sd['exact_match_location'] == 'start' ) {
                     $wcl = '';
-                else if ( $sd['exact_match_location'] == 'end' )
+                } else if ( $sd['exact_match_location'] == 'end' ) {
                     $wcr = '';
+                } else if ( $sd['exact_match_location'] == 'full' ) {
+                    $wcr = '';
+                    $wcl = '';
+                }
             }
 
 			if ( isset($options['non_ajax_search']) )
@@ -60,13 +64,21 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 			$post_statuses = "( $wpdb->posts.post_status IN ($post_statuses) )";
 			/*---------------------------------------------------------------*/
 
+            /*------------------------- Paswword ----------------------------*/
+            $post_password_query = '';
+            if ( $sd['post_password_protected'] == 0 ) {
+                $post_password_query = " AND ( $wpdb->posts.post_password = '' )";
+            }
+            /*---------------------------------------------------------------*/
+
 			/*----------------------- Gather Types --------------------------*/
 			if ($options['set_inposts'] == 1)
 				$types[] = "post";
 			if ($options['set_inpages'])
 				$types[] = "page";
-			if (isset($options['customset']) && count($options['customset']) > 0)
-				$types = array_merge($types, $options['customset']);
+			if (isset($options['customset']) && count($options['customset']) > 0) {
+                $types = array_merge( $types, ASL_Helpers::escape($options['customset'], true, ' ;:.,(){}@[]!?&|#^=') );
+            }
 			if (count($types) < 1) {
 				return '';
 			} else {
@@ -386,11 +398,16 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 
 			/*------------------- WooCommerce Visibility --------------------*/
             $woo_visibility_query = '';
-            if ( class_exists('WooCommerce') && $sd['exclude_woo_hidden'] == 1 ) {
+            if ( class_exists('WooCommerce') && ( $sd['exclude_woo_hidden'] == 1 || $sd['exclude_woo_catalog'] == 1 ) ) {
                 // Check if this is version > 3.0
-                if ( asp_woo_version_check('3.0') ) {
+                if ( asl_woo_version_check('3.0') ) {
+                    $exclude = array();
+                    if ( $sd['exclude_woo_hidden'] == 1 )
+                        $exclude[] = 'exclude-from-search';
+                    if ( $sd['exclude_woo_catalog'] == 1 )
+                        $exclude[] = 'exclude-from-catalog';
                     $_t = get_terms(array(
-                        'slug' => array('exclude-from-search'),
+                        'slug' => $exclude,
                         'hide_empty' => 0,
                         'fields' => 'ids'
                     ));
@@ -607,6 +624,7 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
                 $woo_visibility_query
                 $cf_select
             AND $post_statuses
+    	    $post_password_query
             AND $term_query
             AND {like_query}
             $exclude_posts
@@ -920,6 +938,8 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
             $performance_options = get_option('asl_performance');
             $comp_options = wd_asl()->o['asl_compatibility'];
 
+            $this->deregisterShortcodes();
+
 			/* Images, title, desc */
 			foreach ( $pageposts as $k => $v ) {
 
@@ -1075,6 +1095,9 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 				if ( $_content == "" && $r->content != '') {
 					$_content = $r->content;
 				}
+
+                // Remove unneccessary gutemberg blocks
+                $_content = ASL_Helpers::removeGutenbergBlocks($_content, array('core-embed/*'));
 
 				// Deal with the shortcodes here, for more accuracy
 				if ( $sd['shortcode_op'] == "remove" ) {
@@ -1313,6 +1336,18 @@ if ( ! class_exists( 'wpdreams_searchContent' ) ) {
 				return $str;
 			}
 		}
+
+        public function deregisterShortcodes() {
+            // Remove shortcodes with contents
+            $ignore_shortcodes = array(
+                "wpdreams_ajaxsearchlite", "wpdreams_ajaxsearchpro", "wd_asl",
+                "embed"
+            );
+            foreach ( $ignore_shortcodes as $shortcode ) {
+                remove_shortcode( $shortcode );
+                add_shortcode( $shortcode, array( $this, 'return_empty_string' ) );
+            }
+        }
 
 		/**
 		 * An empty function to override individual shortcodes, this must be public

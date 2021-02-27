@@ -3,8 +3,8 @@ Contributors: wpdreams
 Donate link: http://wp-dreams.com
 Tags: search, better wordpress search, search plugin, relevance search, widget, Post, ajax search, search filter, wp ajax search, custom fields search, better search, ajax search plugin, wp search, wp search plugin, filter, relevant search plugin, wordpress search, Live Search, shortcode, google, autocomplete, suggest, woocommerce, woocommerce search, product, product search, custom search, ajax, suggest, autosuggest, search autocomplete, live, plugin, sidebar, product tag search, products, woocommerce tag search, WooCommerce Plugin, shop, search by sku, relevant search, highlight, term, image, custom search, ecommerce, Predictive Search, search product, shop, typehead, suggest, instant-search
 Requires at least: 3.5
-Tested up to: 5.4
-Stable tag: 4.8.1
+Tested up to: 5.6
+Stable tag: 4.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,45 +12,42 @@ A powerful ajax search engine for WordPress. Add a live search form to your site
 
 == Description ==
 
-Ajax Search Lite - is a live search plugin for WordPress. This responsive live search engine, which will boost your user experience by providing a user friendly ajax powered search form - an ajax live search. You can filter the results with the category and post type filter boxes as well. Google autocomplete and keyword suggestions also included.
+**Ajax Search Lite** is a live search plugin for WordPress. This responsive live search engine, which will boost your user experience by providing a user friendly ajax powered search form - a live search bar. You can filter the results with the category and post type filter boxes as well. Google autocomplete and keyword suggestions also included.
 
-Very smooth animations with mobile device support and regular updates. Use Ajax Search Lite as a replacement for the default WordPress search with a better looking, more efficient search engine.
-Fine-tune the user experience by providing a powerful ajax search plugin to your visitors. It will rock your site! Supports custom post types and custom fields and more. Boost your site search engine with this custom built live search engine.
+Very smooth animations with mobile device support and regular updates. Use **Ajax Search Lite** as a replacement for the default WordPress search with a better looking, more efficient search engine.
+Fine-tune the user experience by providing a powerful ajax search plugin to your visitors. Supports custom post types and custom fields and more. Boost your site search engine with this custom built live search engine.
 
-[Live Demo](https://lite.ajaxsearchpro.com)
+[Live Demo](https://lite.ajaxsearchpro.com) | [Facebook](https://www.facebook.com/pages/WPDreams/383702515034741) | [Twitter](https://twitter.com/ernest_marcinko)
 
-[Facebook](https://www.facebook.com/pages/WPDreams/383702515034741)
+#### Features List
 
-[Twitter](https://twitter.com/ernest_marcinko)
-
-**Features List:**
-
-* Search in posts and pages
-* Search in custom post types such as WooCommerce products, Events, Portfolio items and more
-* Search in title, description, excerpt, categories and tags and custom fields
-* Automatic search replacement as well as widget and shortcode availalbe
+* Search in **posts** and **pages**
+* Search in **custom post types** such as WooCommerce **Products**, **Events**, **Portfolio** items and more
+* Search in **title**, **description**, **excerpt**, **categories** and **tags** and any **custom fields**
+* Automatic search replacement as well as **widget** and **shortcode** availalbe
 * Custom Filter boxes (checkbox filters) for categories and post types
-* WPML and Qtranslate compatible
+* **WPML** and **QtranslateX** compatible
 * 8 built in templates + options for color adjustments
-* Retina ready vectorized SVG and CSS3 icons
+* Retina ready vectorized **SVG** and **CSS3** icons
 * Category and post exclusions
 * Frontend search settings boxes
 * Images in search results
 * Fully ajax powered
-* 40+ options on the backend
+* **40+ options** on the backend
 * Caches images for faster response time
 * Performance Options
-* Google analytics integration
+* **Google analytics integration** - both as **Events** and Pageviews
 * Primary and Secondary ordering options
 * Highly compatible and responsive
 
-Homepage: [wp-dreams.com](http://wp-dreams.com)
+[Demo](https://lite.ajaxsearchpro.com) | [Pro Version Demo](https://ajaxsearchpro.com)
 
-Pro version Demo:  [Ajax Search Pro](https://ajaxsearchpro.com)
+#### Support
+Feel free to [contact us](https://wordpress.org/support/plugin/ajax-search-lite/) via the support forums.
 
-**Pro version fetures:**
+#### In Pro version
 
-* Frontend Demo: [Ajax Search Pro](https://ajaxsearchpro.com)
+* [Front-end demo](https://ajaxsearchpro.com) | [Back-end demo](https://ajaxsearchpro.com/admin-demo/)
 * Search in BuddyPress, BBPress, JigoShop, Woocommerce
 * Search in Media Attachments and contents (PDF, Office etc..)
 * Search in BuddyPress activity feed, users and group names
@@ -69,7 +66,8 @@ Pro version Demo:  [Ajax Search Pro](https://ajaxsearchpro.com)
 * Caching options & Search statistics
 * Keyword Highlighting & more...
 * Highly compatible and responsive
-* Full features list: [Full Features List](https://ajaxsearchpro.com/features/)
+* [Full Features List](https://ajaxsearchpro.com/features/)
+
 
 == Installation ==
 
@@ -107,6 +105,32 @@ and will let you know what to do.
 2. Administrator area - nice and smooth
 
 == Changelog ==
+= 4.8.6 =
+* Added: get_asl_result_field and the_get_asl_result_field functions
+* Reset/Wipe options now work correctly
+* Issue on multisite results pages
+* Fixed missing script files from previous commit
+
+= 4.8.5 =
+* Option to exclude Password protected posts
+* Exact matching - Full exact matching added (mathing a field exactly, from start to the end)
+* asl_load_css, asl_load_js and asl_load_css_js hooks - when returns true, the JS, CSS or both are stopped from loading
+* WP 5.6 compatible
+* Image parsing on multisite - now automatically tries to fetch the images from across blogs on the results page
+
+= 4.8.4 =
+* Option to exclude WooCommerce hidden catalog products
+* Fixed issues with the singleton class structures:   https://wordpress.org/support/topic/feature-requests-177/#post-13145770
+* Detection the search within dynamically loaded elements - like Elementor pop-ups and similar.
+* Removes [embed] shortcodes and embed Gutenberg blocks from the content
+
+= 4.8.3 =
+* Better escaping method
+* Possible security issue fixed
+
+= 4.8.2 =
+* Reworked Google Analytics integration - supporting Events tracking and both Universal and Gtag integration methods
+
 = 4.8.1 =
 * Image parser - now the number of image to get from the content can be defined. The parser will check for alternative image attributes as well
 * Scrollbar script switched to simplebar
