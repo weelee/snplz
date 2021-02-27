@@ -106,10 +106,10 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 		</div>
 	</div>
 
-	<?php 
-		if ($gallery && count ($gallery) > 0):
-	?>
 	<div class="my-5">
+	<?php 
+		if ($gallery && count ($gallery) > 0 && isset ($gallery[0]) && $gallery[0] != false):
+	?>
 		<h5>Gallery</h5>
 		<div class="row mx-n2">
 	<?php
@@ -124,10 +124,10 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 			endforeach; 
 	?>
 		</div>
-	</div>
-	<?php
+		<?php
 		endif;
 	?>
+	</div>
 	<!-- /.card-body -->
 
 	<?php if ( 'post' === get_post_type() ) : ?>
