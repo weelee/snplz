@@ -79,7 +79,7 @@ function store_sortable_columns( $columns ) {
   $columns['store_category'] = 'store_category';
   $columns['store_accept_sunvoucher'] = 'store_accept_sunvoucher';
   $columns['store_isnew'] = 'store_isnew';
+  $columns['store_address'] = 'store_address';
   return $columns;
 }
 */
-
