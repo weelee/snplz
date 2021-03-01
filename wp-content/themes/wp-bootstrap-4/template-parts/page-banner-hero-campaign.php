@@ -6,7 +6,7 @@ if (!$image) {
 }
 if ($image):
 ?>
-<div class="position-relative z-0">
+<div class="position-relative z-0 overflow-hidden">
   <div class="position-absolute z-1 w-100 h-100 bg-black-03"></div>
   <div 
     class="wh-banner-hero bg-img bg-pos-middle position-relative z-0"

@@ -99,7 +99,7 @@ $gallery = Array (get_field ('store_gallery_01'), get_field ('store_gallery_02')
 				<a class=" text-decoration-none" target="_blank" href="mailto:<?php echo $email; ?>">
 					<div class="d-inline-block align-middle" style="width:1rem;"><?php include get_template_directory () . '/assets/images/icon_email_grey.svg'; ?></div>
 					&nbsp;
-					<div class="d-inline-block align-middle "><?php echo $email; ?></div>
+					<div class="d-inline-block align-middle ">Send email</div>
 				</a>
 			<?php endif; ?>
 			</div>
