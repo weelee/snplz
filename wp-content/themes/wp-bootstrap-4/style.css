@@ -1291,7 +1291,8 @@ div.asl_r .results .item .asl_content .asl_desc {
 
   .wh-wave-store svg {
     width: 100%;
-    position: relative;
+    /* position: absolute; */
+    bottom: 0;
     right: 0;
   }
 

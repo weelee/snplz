@@ -6,7 +6,7 @@ if (!$image) {
 }
 if ($image):
 ?>
-<div class="position-relative z-0 overflow-hidden">
+<div class="position-relative z-0">
   <div 
     class="bg-img bg-pos-middle position-relative z-0 ml-auto wh-hero-store"
     style="background-image:url('<?php echo $image[0]; ?>');"
