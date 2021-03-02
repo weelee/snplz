@@ -736,8 +736,8 @@ a.link-muted {
 }
 
 .wh-hero-store {
-  width: 80%;
-  height: 39.9vw;
+  width: 85%;
+  height: 40vw;
 }
 
 .wh-wave-store {
@@ -745,10 +745,11 @@ a.link-muted {
 }
 
 .wh-wave-store svg {
-  width: 120%;
+  width: auto;
+  height: 100%;
   position: absolute;
   bottom: 0;
-  right: -5%;
+  right: 0;
 }
 
 .wh-slick-item {
@@ -1287,7 +1288,7 @@ div.asl_r .results .item .asl_content .asl_desc {
   }
 
   .wh-wave-store {
-    height: 33.1vw;
+    height: 33vw;
   }
 
   .wh-wave-store svg {
