@@ -1,7 +1,7 @@
 <?php 
 $image = wp_get_attachment_image_src (get_post_thumbnail_id ($post->ID), 'full'); 
 ?>
-<div class="position-relative z-0 mb-md-n5">
+<div class="position-relative z-0 overflow-hidden mb-md-n5">
   <div class="position-absolute z-1 w-100 h-100 bg-black-03"></div>
   <div 
     class="wh-banner-hero bg-img bg-pos-middle position-relative z-0"

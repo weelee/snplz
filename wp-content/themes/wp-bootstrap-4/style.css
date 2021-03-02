@@ -747,6 +747,7 @@ a.link-muted {
 .wh-wave-store svg {
   width: 120%;
   position: absolute;
+  bottom: 0;
   right: -5%;
 }
 
