@@ -749,7 +749,7 @@ a.link-muted {
   height: 100%;
   position: absolute;
   bottom: 0;
-  right: 0;
+  right: -1rem;
 }
 
 .wh-slick-item {
@@ -1524,9 +1524,16 @@ div.asl_r .results .item .asl_content .asl_desc {
   }
 }
 
+@media (min-width:1400px) {
+  .wh-wave-store svg {
+    right: -1.5vw;
+  }
+}
+
 @media (min-width:1600px) {
 
   .snplz-slick-dots .slick-dots {
     bottom: 6rem;
   }
+
 }
