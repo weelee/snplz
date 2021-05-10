@@ -1082,6 +1082,13 @@ div.asl_r .results .item .asl_content .asl_desc {
   text-decoration: underline;
 }
 
+.ui-autocomplete .ui-menu-item .ui-state-active {
+  border-style: none;
+  background-color: transparent;
+  color: #e87206;
+  margin: 0;
+}
+
 .snplz-slick-event .slick-list {
   border-radius: inherit;
 }

@@ -239,7 +239,7 @@ foreach ($stores as $key => $store):
           >
             <div class="p-3 p-lg-4 bg-white rounded-lg shadow h-100 d-flex flex-column">
               <div class="flex-grow-1 ratio-sm-square position-relative">
-                <div class="position-sm-absolute w-100 h-100 d-flex align-items-center">
+                <div class="position-sm-absolute w-100 h-100 d-flex align-items-center justify-content-center">
                   <?php if ($store['image']): ?>
                   <a 
                     href="<?php echo $store['link']; ?>"
