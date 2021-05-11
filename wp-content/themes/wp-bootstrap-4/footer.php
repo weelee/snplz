@@ -290,7 +290,7 @@ endforeach;
 											<a href="/gift-vouchers">Gift Vouchers</a>
 										</li>
 										<li class="my-1">
-											<a href="/about/amenities-services/">Car Park</a>
+											<a href="/about/amenities-services/">Amenities &amp; Services</a>
 										</li>
 									</ul>
 								</div>
@@ -302,6 +302,9 @@ endforeach;
 								<ul class="list-unstyled pl-2 mb-4">
 									<li class="my-1">
 										<a href="/about/getting-here/">Getting There</a>
+									</li>
+									<li class="my-1">
+										<a href="/about/amenities-services/">Customer Service Counter</a>
 									</li>
 									<li class="my-1">
 <?php 
