@@ -1819,6 +1819,11 @@ jQuery(function($){
         }
     });
 
+    // -------------- Textarea Expandable  ---------------
+    // This needs to be triggered once the window is loaded, otherwise it may have no effect on init
+    $('textarea.wd_textarea_expandable').textareaAutoSize();
+    $('textarea.wd_textarea_expandable').trigger('input');
+
 
     // ----------------------- ETC.. ---------------------
     $('.successMsg').each(function () {

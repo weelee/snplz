@@ -99,7 +99,7 @@ class WD_ASL_Instances {
      * @param $data
      * @return false|int
      */
-    public function update( $id = 0, $data ) {
+    public function update( $id = 0, $data = array() ) {
 
         $this->refresh = true;
 

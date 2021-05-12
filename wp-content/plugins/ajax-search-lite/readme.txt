@@ -3,8 +3,8 @@ Contributors: wpdreams
 Donate link: http://wp-dreams.com
 Tags: search, better wordpress search, search plugin, relevance search, widget, Post, ajax search, search filter, wp ajax search, custom fields search, better search, ajax search plugin, wp search, wp search plugin, filter, relevant search plugin, wordpress search, Live Search, shortcode, google, autocomplete, suggest, woocommerce, woocommerce search, product, product search, custom search, ajax, suggest, autosuggest, search autocomplete, live, plugin, sidebar, product tag search, products, woocommerce tag search, WooCommerce Plugin, shop, search by sku, relevant search, highlight, term, image, custom search, ecommerce, Predictive Search, search product, shop, typehead, suggest, instant-search
 Requires at least: 3.5
-Tested up to: 5.6
-Stable tag: 4.8.6
+Tested up to: 5.7
+Stable tag: 4.9.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,6 +105,40 @@ and will let you know what to do.
 2. Administrator area - nice and smooth
 
 == Changelog ==
+= 4.9.3 =
+* Fixed: image parser now works correctly, when the result descriptions are turned off
+* Improved: the plugin script now tries to detect possible loading conflicts or timing issues and tries to resolve them
+
+= 4.9.2 =
+* Fixed: Pagination on results page missing
+* Fixed: Some strings on the back-end incorrect
+* Fixed: Divi visual builder not working
+
+= 4.9.1 =
+* Fixed: Category exclusions sometimes caused missing results
+
+= 4.9 =
+* Added: Keyword highlighting and scrolling on the single results page
+* Added: JS hooks
+* Added: Options to change theme colors, result background, results box background, title fonts, description and other fonts
+* Added: Ordering - by menu order and by custom field added
+* Added: advanced title and content fields
+* Added: description context option
+* Added: exact match location option
+* Added: image options -> background cover
+* Added: Advanced Options -> Keyword exceptions tab
+* Added: image options -> image filename exclusions
+* Changed: Updated the engine and the API from the Pro version
+* Changed: jquery.gestures.js removed - not needed anymore
+* Compatibility checked against WP 5.7
+* Fixed: Posts per page option - changed to "auto" by default, parses the wordpress value if not set
+* Fixed: Results keyword highlighter now supports accented/non-accented keywords
+* Fixed: Context finder function - fixed an issue when the minimum word length is below the first phrase word lenght, the function returned the incorrect (long) string
+* Fixed: Context finder function - now accented and non-accented variations will also work
+* Fixed: Russian quotation marks for exact matches are now recognized: «»
+* Fixed: wp_localize_script - some uses of that function replaced with an internal solution, to prevent cache plugin incompatibilities
+* Fixed: Known possible jQuery.migrate deprecation warnings
+
 = 4.8.6 =
 * Added: get_asl_result_field and the_get_asl_result_field functions
 * Reset/Wipe options now work correctly

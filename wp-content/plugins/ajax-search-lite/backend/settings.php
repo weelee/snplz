@@ -4,9 +4,8 @@ $messages = "";
 
 $inst = wd_asl()->instances->get(0);
 $sd = &$inst['data'];
-$_def = get_option('asl_defaults');
-$_dk = 'asl_defaults';
 ?>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css'>
 <div id="fb-root"></div>
 <script>(function(d, s, id) {
         var js, fjs = d.getElementsByTagName(s)[0];
@@ -76,7 +75,13 @@ $_dk = 'asl_defaults';
                 </div>
                 <div tabid="2">
                     <fieldset>
-                        <legend><?php _e("Image Options", "ajax-search-lite"); ?></legend>
+                        <legend><?php _e("Image Options", "ajax-search-lite"); ?>
+							<span class="asl_legend_docs">
+								<a target="_blank" href="https://documentation.ajaxsearchlite.com/image-settings"><span class="fa fa-book"></span>
+									<?php echo __('Documentation', 'ajax-search-lite'); ?>
+								</a>
+							</span>
+						</legend>
 
                         <?php include(ASL_PATH . "backend/tabs/instance/image_options.php"); ?>
 
@@ -84,7 +89,13 @@ $_dk = 'asl_defaults';
                 </div>
                 <div tabid="3">
                     <fieldset>
-                        <legend><?php _e("Frontend Search Settings", "ajax-search-lite"); ?></legend>
+                        <legend><?php _e("Frontend Search Settings", "ajax-search-lite"); ?>
+							<span class="asl_legend_docs">
+								<a target="_blank" href="https://documentation.ajaxsearchlite.com/frontend-search-filters"><span class="fa fa-book"></span>
+									<?php echo __('Documentation', 'ajax-search-lite'); ?>
+								</a>
+							</span>
+						</legend>
 
                         <?php include(ASL_PATH . "backend/tabs/instance/frontend_options.php"); ?>
 

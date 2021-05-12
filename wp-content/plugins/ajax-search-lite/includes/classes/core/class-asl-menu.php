@@ -57,9 +57,14 @@ if (!class_exists("WD_ASL_Menu")) {
                 "slug" => "asl_maintenance"
             ),
             array(
-                "title" => "Help & Support",
+                "title" => "<span class='asl_menu_help'>Help & Support</span>",
                 "file" => "/backend/help_and_support.php",
                 "slug" => "asl_help_and_support"
+            ),
+            array(
+                "title" => "<span class='asl_menu_pro'>Go PRO</span>",
+                "file" => "/backend/go_pro.php",
+                "slug" => "asl_go_pro"
             )
         );
 

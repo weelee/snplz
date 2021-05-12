@@ -25,7 +25,7 @@ defined('ABSPATH') or die("You can't access this file directly.");
  * @since: 4.0
  */
 ?>
-<div class='item<?php echo apply_filters('asl_result_css_class', $asl_res_css_class); ?>'>
+<div class='item<?php echo apply_filters('asl_result_css_class', $asl_res_css_class, $r->id, $r); ?>'>
 
     <?php do_action('asl_res_vertical_begin_item'); ?>
 

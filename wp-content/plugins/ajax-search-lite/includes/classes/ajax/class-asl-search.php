@@ -15,55 +15,66 @@ if (!class_exists("WD_ASL_Search_Handler")) {
      */
     class WD_ASL_Search_Handler extends WD_ASL_Handler_Abstract {
 
+		/**
+		 * Oversees and handles the search request
+		 *
+		 * @param bool $dontGroup
+		 * @return array|mixed|void
+		 */
+		public function handle($dontGroup = false) {
 
-        /**
-         * Oversees and handles the search request
-         *
-         * @param bool $dontGroup
-         * @return array|mixed|void
-         */
-        public function handle($dontGroup = false) {
+			$s = $_POST['aslp'];
 
-            $s = $_POST['aslp'];
-            $s = apply_filters('asl_search_phrase_before_cleaning', $s);
+			if (is_array($_POST['options']))
+				$options = $_POST['options'];
+			else
+				parse_str($_POST['options'], $options);
 
-            $s = stripcslashes($s);
-            $s = trim($s);
-            $s = preg_replace('/\s+/', ' ', $s);
+			$id = 0;
+			$instance = wd_asl()->instances->get($id);
+			$sd = &$instance['data'];
 
-            $s = apply_filters('asl_search_phrase_after_cleaning', $s);
+			$asl_query = new ASL_Query(array(
+				"s"    => $s,
+				"_id"  => $id,
+				"_ajax_search"  => true,
+				"_call_num"     => isset($_POST['asl_call_num']) ? $_POST['asl_call_num'] : 0
+			), $id, $options);
+			$results = $asl_query->posts;
 
-            $id = 0;
-            $instance = wd_asl()->instances->get($id);
-            $sd = &$instance['data'];
+			if (count($results) <= 0 && isset($sd['keywordsuggestions']) && $sd['keywordsuggestions']) {
+				$results = $asl_query->kwSuggestions();
+			} else if (count($results) > 0) {
+				$results = apply_filters('asl_only_non_keyword_results', $results, $id, $s, $asl_query->getArgs());
+			}
 
-            $searchController = new asl_searchController(array(
-                "phrase"    => $s,
-                "id"        => $id,
-                "instance"  => $instance
-            ));
+			$results = apply_filters('asl_ajax_results', $results, $id, $s, $sd);
 
-            $results = $searchController->search();
+			do_action('asl_after_search', $s, $results, $id);
 
-            if (count($results) <= 0 && $sd['kw_suggestions'])
-                $results = $searchController->kwSuggestions();
+			$html_results = asl_generate_html_results( $results, $sd );
 
-            do_action('asl_after_search', $s, $results, $id);
+			// Override from hooks
+			if (isset($_POST['asl_get_as_array'])) {
+				return $results;
+			}
 
-            // Override from hooks
-            if (isset($_POST['asl_get_as_array'])) {
-                return $results;
-            }
+			$html_results = apply_filters('asl_before_ajax_output', $html_results, $id, $results, $asl_query->getArgs());
 
-            // Generate the results here
-            $html_results = asl_generate_html_results( $results, $sd );
+			$final_output = "";
+			/* Clear output buffer, possible warnings */
+			$final_output .= "!!ASLSTART!!" . $html_results . "!!ASLEND!!";
+			$final_output .= "!!ASLSTART_DATA!!";
+			$final_output .= json_encode(array(
+				'results_count' => isset($results["keywords"]) ? 0 : count($results),
+				'full_results_count' => $asl_query->found_posts
+			));
+			$final_output .= "!!ASLEND_DATA!!";
 
-            /* Clear output buffer, possible warnings */
-            print "!!ASLSTART!!";
-            print_r($html_results);
-            print "!!ASLEND!!";
-            die();
-        }
+			ASL_Helpers::prepareAjaxHeaders();
+			print_r($final_output);
+			die();
+		}
 
         // ------------------------------------------------------------
         //   ---------------- SINGLETON SPECIFIC --------------------

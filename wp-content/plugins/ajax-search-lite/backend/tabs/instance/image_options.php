@@ -1,100 +1,97 @@
 <div class="item">
     <?php
-    $option_name = "show_images";
-    $option_desc = __("Show images in results?", "ajax-search-lite");
-    $o = new wpdreamsYesNo($option_name, $option_desc,
-        $sd[$option_name]);
+    $o = new wpdreamsYesNo('show_images', __("Show images in results?", "ajax-search-lite"),
+        $sd['show_images']);
     $params[$o->getName()] = $o->getData();
     ?>
 </div>
-<div class="item">
+<div class="item item-flex-nogrow item-flex-wrap">
     <?php
-    $option_name = "image_width";
-    $option_desc = __("Image width", "ajax-search-lite");
-    $o = new wpdreamsTextSmall($option_name, $option_desc,
-        $sd[$option_name]);
+    $o = new wpdreamsTextSmall('image_width', __("Image width (px)", "ajax-search-lite"),
+        $sd['image_width']);
     $params[$o->getName()] = $o->getData();
+
+    $o = new wpdreamsTextSmall('image_height', __("height (px)", "ajax-search-lite"),
+        $sd['image_height']);
+    $params[$o->getName()] = $o->getData();
+
+	$o = new wpdreamsCustomSelect('image_display_mode', __('display mode', 'ajax-search-lite'), array(
+		'selects'=>array(
+			array("option" => "Cover the space", "value" => "cover"),
+			array("option" => "Contain the image", "value" => "contain")
+		),
+		'value'=>$sd['image_display_mode']
+	));
+	$params[$o->getName()] = $o->getData();
     ?>
 </div>
 <div class="item">
-    <?php
-    $option_name = "image_height";
-    $option_desc = __("Image height", "ajax-search-lite");
-    $o = new wpdreamsTextSmall($option_name, $option_desc,
-        $sd[$option_name]);
-    $params[$o->getName()] = $o->getData();
-    ?>
+	<?php
+	$o = new wpdreamsYesNo('image_apply_content_filter', __('Execute shortcodes when looking for images in content?', 'ajax-search-lite'),
+		$sd['image_apply_content_filter']);
+	$params[$o->getName()] = $o->getData();
+	?>
+	<p class="descMsg">
+		<?php echo __('Will execute shortcodes and apply the content filter before looking for images in the post content.', 'ajax-search-lite'); ?><br>
+		<?php echo __('If you have <strong>missing images in results</strong>, try turning ON this option. <strong>Can cause lower performance!</strong>', 'ajax-search-lite'); ?>
+	</p>
 </div>
 <fieldset>
     <legend>Image source settings</legend>
     <div class="item">
         <?php
-        $option_name = "image_source1";
-        $option_desc = __("Primary image source", "ajax-search-lite");
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source1', __("Primary image source", "ajax-search-lite"), array(
             'selects'=>$sd['image_sources'],
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source1']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_source2";
-        $option_desc = __("Alternative image source 1", "ajax-search-lite");
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source2', __("Alternative image source 1", "ajax-search-lite"), array(
             'selects'=>$sd['image_sources'],
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source2']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_source3";
-        $option_desc = __("Alternative image source 2", "ajax-search-lite");
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source3', __("Alternative image source 2", "ajax-search-lite"), array(
             'selects'=>$sd['image_sources'],
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source3']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_source4";
-        $option_desc = __("Alternative image source 3", "ajax-search-lite");
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source4', __("Alternative image source 3", "ajax-search-lite"), array(
             'selects'=>$sd['image_sources'],
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source4']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_source5";
-        $option_desc = __("Alternative image source 4", "ajax-search-lite");
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source5', __("Alternative image source 4", "ajax-search-lite"), array(
             'selects'=>$sd['image_sources'],
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source5']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_default";
-        $option_desc = __("Default image url", "ajax-search-lite");
-        $o = new wpdreamsUpload($option_name, $option_desc,
-            $sd[$option_name]);
+        $o = new wpdreamsUpload('image_default', __("Default image url", "ajax-search-lite"),
+            $sd['image_default']);
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_source_featured";
-        $option_desc = "Featured image size source";
         $_feat_image_sizes = get_intermediate_image_sizes();
         $feat_image_sizes = array(
             array(
@@ -107,19 +104,17 @@
                 "option" => $v,
                 "value"  => $v
             );
-        $o = new wpdreamsCustomSelect($option_name, $option_desc, array(
+        $o = new wpdreamsCustomSelect('image_source_featured', __("Featured image size source", "ajax-search-lite"), array(
             'selects'=>$feat_image_sizes,
-            'value'=>$sd[$option_name]
+            'value'=>$sd['image_source_featured']
         ));
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
     <div class="item">
         <?php
-        $option_name = "image_custom_field";
-        $option_desc = __("Custom field containing the image", "ajax-search-lite");
-        $o = new wpdreamsText($option_name, $option_desc,
-            $sd[$option_name]);
+        $o = new wpdreamsText('image_custom_field', __("Custom field containing the image", "ajax-search-lite"),
+            $sd['image_custom_field']);
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
@@ -130,6 +125,14 @@
         $params[$o->getName()] = $o->getData();
         ?>
     </div>
+	<div class="item">
+		<?php
+		$o = new wd_TextareaExpandable('image_parser_exclude_filenames', 'Exclude images by file names (comma separated)',
+			$sd['image_parser_exclude_filenames']);
+		$params[$o->getName()] = $o->getData();
+		?>
+		<div class="descMsg"><?php echo __('If any part of the image filename or path contains any of the above strings, it is excluded.', 'ajax-search-lite') ?></div>
+	</div>
 </fieldset>
 <div class="item">
     <input type="hidden" name='asl_submit' value=1 />

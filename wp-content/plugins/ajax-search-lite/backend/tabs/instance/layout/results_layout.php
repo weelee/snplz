@@ -38,14 +38,6 @@
     ); ?>
     </div>
 </div>
-<div class="item">
-    <?php
-    $o = new wpdreamsYesNo("description_context", __("Display the description context?", "ajax-search-lite"),
-        $sd['description_context']);
-    $params[$o->getName()] = $o->getData();
-    ?>
-    <p class="descMsg"><?php __("Will display the description from around the search phrase, not from the beginning.", "ajax-search-lite"); ?></p>
-</div>
 <div class="item"><?php
     $o = new wpdreamsTextSmall("v_res_max_height", __("Result box maximum height", "ajax-search-lite"), $sd['v_res_max_height']);
     $params[$o->getName()] = $o->getData();
@@ -88,14 +80,21 @@
     $params[$o->getName()] = $o->getData();
     ?>
 </div>
-<div class="item">
+<div class="item item-flex-nogrow item-flex-wrap">
     <?php
     $o = new wpdreamsYesNo("description_context", __("Display the description context?", "ajax-search-lite"), $sd['description_context']);
     $params[$o->getName()] = $o->getData();
-    ?>
-    <p class="descMsg">
-        <?php echo __("Will display the description from around the search phrase, not from the beginning.", "ajax-search-lite"); ?>
-    </p>
+
+	$o = new wpdreamsTextSmall("description_context_depth", __(' ..depth', 'ajax-search-lite'), $sd['description_context_depth']);
+	$params[$o->getName()] = $o->getData();
+	?><div>characters.</div>
+	<div class='descMsg' style="min-width: 100%;
+        flex-wrap: wrap;
+        flex-basis: auto;
+        flex-grow: 1;
+        box-sizing: border-box;">
+		<?php echo __('Will display the description from around the search phrase, not from the beginning.', 'ajax-search-lite'); ?>
+	</div>
 </div>
 <div class="item">
     <?php

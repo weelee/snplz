@@ -7,25 +7,40 @@
 <div class='tabscontent'>
     <div tabid="101">
         <fieldset>
-            <legend>Sources & Basics</legend>
+            <legend><?php _e("Sources & Basics", "ajax-search-lite"); ?>
+				<span class="asl_legend_docs">
+					<a target="_blank" href="https://documentation.ajaxsearchlite.com/general-options/sources-and-basics"><span class="fa fa-book"></span>
+						<?php echo __('Documentation', 'ajax-search-lite'); ?>
+					</a>
+				</span>
+			</legend>
             <?php include(ASL_PATH."backend/tabs/instance/general/sources.php"); ?>
         </fieldset>
     </div>
     <div tabid="102">
-        <fieldset>
-            <legend>Behavior</legend>
-            <?php include(ASL_PATH."backend/tabs/instance/general/behavior.php"); ?>
-        </fieldset>
+		<?php include(ASL_PATH."backend/tabs/instance/general/behavior.php"); ?>
     </div>
     <div tabid="104">
         <fieldset>
-            <legend>Ordering</legend>
+            <legend><?php _e("Ordering", "ajax-search-lite"); ?>
+				<span class="asl_legend_docs">
+					<a target="_blank" href="https://documentation.ajaxsearchlite.com/general-options/ordering"><span class="fa fa-book"></span>
+						<?php echo __('Documentation', 'ajax-search-lite'); ?>
+					</a>
+				</span>
+			</legend>
             <?php include(ASL_PATH."backend/tabs/instance/general/ordering.php"); ?>
         </fieldset>
     </div>
     <div tabid="103">
         <fieldset>
-            <legend>Autocomplete & Suggestions</legend>
+            <legend><?php _e("Autocomplete & Suggestions", "ajax-search-lite"); ?>
+				<span class="asl_legend_docs">
+					<a target="_blank" href="https://documentation.ajaxsearchlite.com/general-options/autocomplete-and-keyword-suggestions"><span class="fa fa-book"></span>
+						<?php echo __('Documentation', 'ajax-search-lite'); ?>
+					</a>
+				</span>
+			</legend>
             <?php include(ASL_PATH."backend/tabs/instance/general/autocomplete.php"); ?>
         </fieldset>
     </div>

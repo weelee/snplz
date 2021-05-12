@@ -17,20 +17,6 @@
 </div>
 <div class="item">
     <?php
-    $o = new wpdreamsYesNo("showsearchinposts", __("Show search in posts selector?", "ajax-search-lite"), $sd['showsearchinposts']);
-    $params[$o->getName()] = $o->getData();
-    $o = new wpdreamsText("searchinpoststext", "Text", $sd['searchinpoststext']);
-    $params[$o->getName()] = $o->getData();
-    ?></div>
-<div class="item">
-    <?php
-    $o = new wpdreamsYesNo("showsearchinpages", __("Show search in pages selector?", "ajax-search-lite"), $sd['showsearchinpages']);
-    $params[$o->getName()] = $o->getData();
-    $o = new wpdreamsText("searchinpagestext", "Text", $sd['searchinpagestext']);
-    $params[$o->getName()] = $o->getData();
-    ?></div>
-<div class="item">
-    <?php
     $o = new wpdreamsYesNo("showsearchintitle", __("Show search in title selector?", "ajax-search-lite"), $sd['showsearchintitle']);
     $params[$o->getName()] = $o->getData();
     $o = new wpdreamsText("searchintitletext", "Text", $sd['searchintitletext']);

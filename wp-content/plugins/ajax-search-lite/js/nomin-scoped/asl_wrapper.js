@@ -1,9 +1,7 @@
 (function(jQuery, $, window){
 // INIT CODE
-// INIT CODE
-
 // Use the window to make sure it is in the main scope, I do not trust IE
-window.ASL = window.ASL || {};
+window.ASL = typeof window.ASL !== 'undefined' ? window.ASL : {};
 
 window.ASL.getScope = function() {
     /**
@@ -20,6 +18,7 @@ window.ASL.getScope = function() {
             for (var i = 0; i < 10; i++) {
                 if (typeof temp.fn.ajaxsearchlite == 'undefined') {
                     temp = jQuery.noConflict(true);
+                    console.log('ASL: executed one noconflict');
                 } else {
                     // Restore the globals to the initial, original one
                     if ( temp.fn.jquery != original.fn.jquery ) {
@@ -38,7 +37,7 @@ window.ASL.getScope = function() {
     if (typeof window[ASL.js_scope] !== "undefined")
         return window[ASL.js_scope];
     else
-        return eval(ASL.js_scope);
+        return false;
 };
 
 window.ASL.initialized = false;
@@ -46,11 +45,75 @@ window.ASL.initialized = false;
 // Call this function if you need to initialize an instance that is printed after an AJAX call
 // Calling without an argument initializes all instances found.
 window.ASL.initialize = function(id) {
-    // this here is either window.ASL or window._ASL
+    function b64_utf8_decode(utftext) {
+        var string = "";
+        var i = 0;
+        var c = c1 = c2 = 0;
+
+        while ( i < utftext.length ) {
+
+            c = utftext.charCodeAt(i);
+
+            if (c < 128) {
+                string += String.fromCharCode(c);
+                i++;
+            }
+            else if((c > 191) && (c < 224)) {
+                c2 = utftext.charCodeAt(i+1);
+                string += String.fromCharCode(((c & 31) << 6) | (c2 & 63));
+                i += 2;
+            }
+            else {
+                c2 = utftext.charCodeAt(i+1);
+                c3 = utftext.charCodeAt(i+2);
+                string += String.fromCharCode(((c & 15) << 12) | ((c2 & 63) << 6) | (c3 & 63));
+                i += 3;
+            }
+
+        }
+
+        return string;
+    }
+
+    function b64_decode(input) {
+        var output = "";
+        var chr1, chr2, chr3;
+        var enc1, enc2, enc3, enc4;
+        var i = 0;
+        var _keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+
+        input = input.replace(/[^A-Za-z0-9\+\/\=]/g, "");
+
+        while (i < input.length) {
+
+            enc1 = _keyStr.indexOf(input.charAt(i++));
+            enc2 = _keyStr.indexOf(input.charAt(i++));
+            enc3 = _keyStr.indexOf(input.charAt(i++));
+            enc4 = _keyStr.indexOf(input.charAt(i++));
+
+            chr1 = (enc1 << 2) | (enc2 >> 4);
+            chr2 = ((enc2 & 15) << 4) | (enc3 >> 2);
+            chr3 = ((enc3 & 3) << 6) | enc4;
+
+            output = output + String.fromCharCode(chr1);
+
+            if (enc3 != 64) {
+                output = output + String.fromCharCode(chr2);
+            }
+            if (enc4 != 64) {
+                output = output + String.fromCharCode(chr3);
+            }
+
+        }
+        output = b64_utf8_decode(output);
+        return output;
+    }
+
+    // window.ASL
     var _this = this;
 
     // Some weird ajax loader problem prevention
-    if ( typeof _this.getScope == 'undefined' )
+    if ( typeof _this.getScope == 'undefined' || typeof _this.version == 'undefined' )
         return false;
 
     // Yeah I could use $ or jQuery as the scope variable, but I like to avoid magical errors..
@@ -71,70 +134,6 @@ window.ASL.initialize = function(id) {
     } else {
         if (typeof id !== 'undefined')
             selector = "div[id*=asl_init_id_" + id + "]";
-
-        function b64_utf8_decode(utftext) {
-            var string = "";
-            var i = 0;
-            var c = c1 = c2 = 0;
-
-            while ( i < utftext.length ) {
-
-                c = utftext.charCodeAt(i);
-
-                if (c < 128) {
-                    string += String.fromCharCode(c);
-                    i++;
-                }
-                else if((c > 191) && (c < 224)) {
-                    c2 = utftext.charCodeAt(i+1);
-                    string += String.fromCharCode(((c & 31) << 6) | (c2 & 63));
-                    i += 2;
-                }
-                else {
-                    c2 = utftext.charCodeAt(i+1);
-                    c3 = utftext.charCodeAt(i+2);
-                    string += String.fromCharCode(((c & 15) << 12) | ((c2 & 63) << 6) | (c3 & 63));
-                    i += 3;
-                }
-
-            }
-
-            return string;
-        }
-
-        function b64_decode(input) {
-            var output = "";
-            var chr1, chr2, chr3;
-            var enc1, enc2, enc3, enc4;
-            var i = 0;
-            var _keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-
-            input = input.replace(/[^A-Za-z0-9\+\/\=]/g, "");
-
-            while (i < input.length) {
-
-                enc1 = _keyStr.indexOf(input.charAt(i++));
-                enc2 = _keyStr.indexOf(input.charAt(i++));
-                enc3 = _keyStr.indexOf(input.charAt(i++));
-                enc4 = _keyStr.indexOf(input.charAt(i++));
-
-                chr1 = (enc1 << 2) | (enc2 >> 4);
-                chr2 = ((enc2 & 15) << 4) | (enc3 >> 2);
-                chr3 = ((enc3 & 3) << 6) | enc4;
-
-                output = output + String.fromCharCode(chr1);
-
-                if (enc3 != 64) {
-                    output = output + String.fromCharCode(chr2);
-                }
-                if (enc4 != 64) {
-                    output = output + String.fromCharCode(chr3);
-                }
-
-            }
-            output = b64_utf8_decode(output);
-            return output;
-        }
 
         /**
          * Getting around inline script declarations with this solution.
@@ -157,6 +156,31 @@ window.ASL.initialize = function(id) {
         });
     }
 
+    if ( _this.highlight.enabled ) {
+        var data = localStorage.getItem('asl_phrase_highlight');
+        localStorage.removeItem('asl_phrase_highlight');
+        if ( data != null ) {
+            data = JSON.parse(data);
+            scope.each(_this.highlight.data, function(i, o){
+                var selector = o.selector != '' && scope(o.selector).length > 0 ? o.selector : 'article';
+                selector = scope(selector).length > 0 ? selector : 'body';
+                scope(selector).highlight(data.phrase, { element: 'span', className: 'asl_single_highlighted', wordsOnly: o.whole, excludeParents : '.asl_w, .asl-try' });
+                if ( o.scroll && scope('.asl_single_highlighted').length > 0 ) {
+                    var stop = scope('.asl_single_highlighted').offset().top - 120;
+                    if (scope("#wpadminbar").length > 0)
+                        stop -= scope("#wpadminbar").height();
+                    stop = stop + o.scroll_offset;
+                    stop = stop < 0 ? 0 : stop;
+                    scope('html').animate({
+                        "scrollTop": stop
+                    }, {
+                        duration: 500
+                    });
+                }
+                return false;
+            });
+        }
+    }
     _this.initialized = true;
 };
 
@@ -244,23 +268,36 @@ window.ASL.ready = function() {
     var scope = _this.getScope();
     var t = null;
 
-    scope(document).ready(function () {
+    if ( scope === false ) {
+        return false;
+    }
+
+    scope(function(){
+
+        /**
+         * If the inline var ASL = ... is moved to an external file and defered, the other object properties may not exist
+         * yes, and the initialize() method will fail.
+         * This method will try to get the timing right.
+         */
+        var interval, tries = 0;
+        interval = setInterval(function(){
+            ++tries;
+            if ( tries > 20 || _this.initialized ) {
+                clearInterval(interval);
+                return false;
+            }
+            console.log('tries', tries);
+
+            _this.initialize();
+
+            clearInterval(interval);
+        }, 200);
+
         _this.initialize();
+
         setTimeout(function(){
             _this.fixClones();
         }, 2500);
-    });
-
-    // Redundancy for safety
-    scope(window).on('load', function () {
-        // It should be initialized at this point, but you never know..
-        if ( !_this.initialized ) {
-            _this.initialize();
-            setTimeout(function(){
-                _this.fixClones();
-            }, 2500);
-            console.log("ASL initialized via window.load");
-        }
     });
 
     // DOM tree modification detection to re-initialize automatically if enabled
@@ -316,9 +353,85 @@ window.ASL.ready = function() {
     });
 };
 
-// Make a reference clone, just in case if an ajax page loader decides to override
-window._ASL = ASL;
+window.ASL.loadScriptStack = function(stack) {
+    if ( stack.length > 0 ) {
+        var scriptTag = document.createElement('script');
+        scriptTag.src = stack.splice(0, 1);
+        if ( stack.length == 0 ) {
+            scriptTag.onload = function () {
+                if (typeof jQuery.fn.ajaxsearchlite !== 'undefined') {
+                    console.log('ASL: Initializing via onload..');
+                    window.ASL.ready();
+                }
+            }
+        } else {
+            scriptTag.onload = function () {
+                window.ASL.loadScriptStack(stack);
+            }
+        }
+        console.log('ASL adding:', scriptTag.src);
+        document.body.appendChild(scriptTag);
+    }
+}
 
-// Call the ready method
-window._ASL.ready();
+window.ASL.init = function() {
+    // jQuery deferred and other loading issues protection
+    if ( typeof jQuery === 'undefined' || typeof jQuery.fn.ajaxsearchlite === 'undefined' ) {
+        console.log('ASL: jQuery script is probably deferred or delayed loading, trying to resolve');
+
+        var asl_interval;
+        /**
+         * The script can reload itself, and get to this point of execution again. We want to keep the number of tries
+         * memorized, otherwise it may result in an endless loop.
+         * @type {number}
+         */
+        window.asl_interval_tries = typeof window.asl_interval_tries !== 'undefined' ? window.asl_interval_tries : 0;
+        asl_interval = setInterval(function(){
+            ++window.asl_interval_tries;
+
+            if ( window.asl_interval_tries > 5 ) {
+                console.log('ASL: faliure, init tried', asl_interval_tries, 'times');
+                clearInterval(asl_interval);
+
+                // This should execute once, even if the script is loaded again.
+                if ( typeof jQuery !== 'undefined' && typeof ASL.min_script_src !== 'undefined' && ASL.min_script_src !== null ) {
+                    console.log('ASL: jQuery exists, adding ASL script dynamically & trying to load.')
+                    ASL.loadScriptStack(ASL.min_script_src);
+                    ASL.min_script_src = null; // prevent duplicate loading
+                }
+                return false;
+            } else {
+                if ( typeof jQuery !== 'undefined' && typeof jQuery.fn.ajaxsearchlite !== 'undefined' ) {
+                    window.ASL.ready();
+                    console.log('ASL: success at try: ', window.asl_interval_tries);
+                    clearInterval(asl_interval);
+                    return false;
+                }
+            }
+        }, 250);
+    } else {
+        // Call the ready method
+        window.ASL.ready();
+    }
+};
+
+if ( typeof window.ASL.version == 'undefined' ) {
+    var asl_init_interval, asl_init_interval_tries = 0;
+    console.log('ASL: global not defined, trying to wait..');
+    asl_init_interval = setInterval(function(){
+        ++asl_init_interval_tries;
+        if ( typeof window.ASL.version != 'undefined' || asl_init_interval_tries > 10 ) {
+            if ( asl_init_interval_tries > 10 ) {
+                console.log('ASL: global found at try ', asl_init_interval_tries);
+            } else {
+                console.log('ASL: global not found, initializing anyways at try ', asl_init_interval_tries);
+            }
+            window.ASL.init();
+            clearInterval(asl_init_interval);
+            return true;
+        }
+    }, 100);
+} else {
+    window.ASL.init();
+}
 })(asljQuery, asljQuery, window);

@@ -1,10 +1,14 @@
 jQuery(function ($) {
-    $('.tabs a[tabid=1]').click(function () {
-        $('.tabs a[tabid=101]').click();
+    $('.tabs a[tabid=1]').on('click', function () {
+        $('.tabs a[tabid=101]').trigger('click');
     });
 
-    $('.tabs a[tabid=4]').click(function () {
-        $('.tabs a[tabid=401]').click();
+    $('.tabs a[tabid=4]').on('click', function () {
+        $('.tabs a[tabid=401]').trigger('click');
+    });
+
+    $('.tabs a[tabid=7]').on('click', function () {
+        $('.tabs a[tabid=701]').trigger('click');
     });
 
     $('.tabs a').on('click', function () {
@@ -88,6 +92,35 @@ jQuery(function ($) {
     });
     $('select[name=keyword_logic]').trigger('change');
 
+    // Search keyword highlighter
+    $('input[name=kw_highlight]').on('change', function(){
+        if ( $(this).val() == 1 ) {
+            $("input[name='kw_highlight_whole_words']").closest('.item').removeClass("disabled");
+            $("input[name='highlight_color']").closest('.item').removeClass("disabled");
+            $("input[name='highlight_bg_color']").closest('.item').removeClass("disabled");
+        } else {
+            $("input[name='kw_highlight_whole_words']").closest('.item').addClass("disabled");
+            $("input[name='highlight_color']").closest('.item').addClass("disabled");
+            $("input[name='highlight_bg_color']").closest('.item').addClass("disabled");
+        }
+    }).trigger('change');
+
+    $('input[name=single_highlight]').on('change', function(){
+        if ( $(this).val() == 1 ) {
+            $("input[name='single_highlightwholewords']").closest('.item').removeClass("disabled");
+            $("input[name='single_highlightcolor']").closest('.item').removeClass("disabled");
+            $("input[name='single_highlightbgcolor']").closest('.item').removeClass("disabled");
+            $("input[name='single_highlight_selector']").closest('.item').removeClass("disabled");
+            $("input[name='single_highlight_scroll']").closest('.item').removeClass("disabled");
+        } else {
+            $("input[name='single_highlightwholewords']").closest('.item').addClass("disabled");
+            $("input[name='single_highlightcolor']").closest('.item').addClass("disabled");
+            $("input[name='single_highlightbgcolor']").closest('.item').addClass("disabled");
+            $("input[name='single_highlight_selector']").closest('.item').addClass("disabled");
+            $("input[name='single_highlight_scroll']").closest('.item').addClass("disabled");
+        }
+    }).trigger('change');
+
     // Primary and Secondary fields for custom fields
     $.each(['titlefield', 'descriptionfield'],
         function(i, v){
@@ -100,6 +133,26 @@ jQuery(function ($) {
             });
             $("select[name='"+v+"']").change();
         });
+
+    // Ordering
+    $('select[name="orderby_primary"]').on('change', function(){
+        if ($(this).val().indexOf('customf') == -1) {
+            $('input[name="orderby_primary_cf"]').parent().addClass('hiddend');
+            $('select[name="orderby_primary_cf_type"]').parent().addClass('hiddend');
+        } else {
+            $('input[name="orderby_primary_cf"]').parent().removeClass('hiddend');
+            $('select[name="orderby_primary_cf_type"]').parent().removeClass('hiddend');
+        }
+    }).trigger('change');
+    $('select[name="orderby_secondary"]').on('change', function(){
+        if ($(this).val().indexOf('customf') == -1) {
+            $('input[name="orderby_secondary_cf"]').parent().addClass('hiddend');
+            $('select[name="orderby_secondary_cf_type"]').parent().addClass('hiddend');
+        } else {
+            $('input[name="orderby_secondary_cf"]').parent().removeClass('hiddend');
+            $('select[name="orderby_secondary_cf_type"]').parent().removeClass('hiddend');
+        }
+    }).trigger('change');
 
     // Theme options
     $('select[name=theme]').on('change', function(){
@@ -136,6 +189,55 @@ jQuery(function ($) {
     });
     $('input[name=override_border]').trigger('change');
 
+    $('input[name=results_bg_override]').on('change', function(){
+        if ( $(this).val() == 0 ) {
+            $('input[name=results_bg_override_color]').parent().addClass('disabled');
+        } else {
+            $('input[name=results_bg_override_color]').parent().removeClass('disabled');
+        }
+    }).trigger('change');
+    $('input[name=results_item_bg_override]').on('change', function(){
+        if ( $(this).val() == 0 ) {
+            $('input[name=results_item_bg_override_color]').parent().addClass('disabled');
+        } else {
+            $('input[name=results_item_bg_override_color]').parent().removeClass('disabled');
+        }
+    }).trigger('change');
+    $('input[name=results_override_border]').on('change', function(){
+        if ( $(this).val() == 0 ) {
+            $('input[name=results_override_border_style]').closest('.wpdreamsBorder').addClass('disabled');
+        } else {
+            $('input[name=results_override_border_style]').closest('.wpdreamsBorder').removeClass('disabled');
+        }
+    }).trigger('change');
+
+    $('input[name=settings_bg_override]').on('change', function(){
+        if ( $(this).val() == 0 ) {
+            $('input[name=settings_bg_override_color]').parent().addClass('disabled');
+        } else {
+            $('input[name=settings_bg_override_color]').parent().removeClass('disabled');
+        }
+    }).trigger('change');
+    $('input[name=settings_override_border]').on('change', function(){
+        if ( $(this).val() == 0 ) {
+            $('input[name=settings_override_border_style]').closest('.wpdreamsBorder').addClass('disabled');
+        } else {
+            $('input[name=settings_override_border_style]').closest('.wpdreamsBorder').removeClass('disabled');
+        }
+    }).trigger('change');
+
+    // Primary and Secondary fields for custom fields
+    $.each(['primary_titlefield', 'secondary_titlefield', 'primary_descriptionfield', 'secondary_descriptionfield'],
+        function(i, v){
+            $("select[name='"+v+"']").on('change', function(){
+                if ( $(this).val() != 'c__f' ) {
+                    $("input[name='"+v+"_cf']").parent().css("display", "none");
+                } else {
+                    $("input[name='"+v+"_cf']").parent().css("display", "");
+                }
+            });
+            $("select[name='"+v+"']").trigger('change');
+        });
 
     // -------------------------------- MODAL MESSAGES ----------------------------------
     var modalItems = [

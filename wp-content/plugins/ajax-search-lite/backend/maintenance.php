@@ -83,7 +83,7 @@ if (!ASL_DEMO) {
     wp_enqueue_script('asl-backend-maintenance', plugin_dir_url(__FILE__) . 'settings/assets/maintenance.js', array(
         'jquery'
     ), ASL_CURR_VER_STRING, true);
-    wp_localize_script('asl-backend-maintenance', 'ASL_MNT', array(
+    ASL_Helpers::addInlineScript('asl-backend-maintenance', 'ASL_MNT', array(
         "admin_url" => admin_url()
     ));
 }

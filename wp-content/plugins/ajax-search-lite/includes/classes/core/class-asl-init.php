@@ -91,7 +91,7 @@ class WD_ASL_Init {
             );
             foreach($adv_fields as $field) {
                 // Force string conversion for proper comparision
-                if ( !in_array($sd[$field].'', $values) ) {
+                if ( isset($sd[$field]) && !in_array($sd[$field].'', $values) ) {
                     // Custom field value is selected
                     $sd[$field.'_cf'] = $sd[$field];
                     $sd[$field] = 'c__f';
@@ -148,6 +148,46 @@ class WD_ASL_Init {
                 $sd['box_width_phone'] = $sd['box_width'];
             }
 
+			// ------------------------- 4.8.7 -----------------------------
+			// No longer exists
+			if ( isset($sd['showsearchinpages']) ) {
+				if ( $sd['showsearchinpages'] == 1  ) {
+					if ($sd['showcustomtypes'] == '') {
+						$sd['showcustomtypes'] = 'page;' . $sd['searchinpagestext'];
+					} else {
+						$sd['showcustomtypes'] = 'page;' . $sd['searchinpagestext'] . '|' . $sd['showcustomtypes'];
+					}
+				}
+				unset($sd['showsearchinpages']);
+				unset($sd['searchinpagestext']);
+			}
+			// No longer exists
+			if ( isset($sd['showsearchinposts']) ) {
+				if ( $sd['showsearchinposts'] == 1  ) {
+					if ($sd['showcustomtypes'] == '') {
+						$sd['showcustomtypes'] = 'post;' . $sd['searchinpoststext'];
+					} else {
+						$sd['showcustomtypes'] = 'post;' . $sd['searchinpoststext'] . '|' . $sd['showcustomtypes'];
+					}
+				}
+				unset($sd['showsearchinposts']);
+				unset($sd['searchinpoststext']);
+			}
+
+			if ( isset($sd['titlefield']) ) {
+				$sd['primary_titlefield'] = $sd['titlefield'];
+				$sd['primary_titlefield_cf'] = $sd['titlefield_cf'];
+				unset($sd['titlefield']);
+				unset($sd['titlefield_cf']);
+			}
+
+			if ( isset($sd['descriptionfield']) ) {
+				$sd['primary_descriptionfield'] = $sd['descriptionfield'];
+				$sd['primary_descriptionfield_cf'] = $sd['descriptionfield_cf'];
+				unset($sd['descriptionfield']);
+				unset($sd['descriptionfield_cf']);
+			}
+
             // At the end, update
             wd_asl()->instances->update(0, $sd);
         }
@@ -183,6 +223,25 @@ class WD_ASL_Init {
         if ( $exit1 || $exit2 )
             return false;
 
+		$single_highlight = false;
+		$single_highlight_arr = array();
+		$search = wd_asl()->instances->get();
+		if (is_array($search) && count($search)>0) {
+			foreach ($search as $s) {
+				// $style and $id needed in the include
+				if ( $s['data']['single_highlight'] == 1 ) {
+					$single_highlight = true;
+					$single_highlight_arr[] = array(
+						'id' => $s['id'],
+						'selector' => $s['data']['single_highlight_selector'],
+						'scroll' => $s['data']['single_highlight_scroll'] == 1,
+						'scroll_offset' => intval($s['data']['single_highlight_offset']),
+						'whole' => $s['data']['single_highlightwholewords'] == 1,
+					);
+				}
+			}
+		}
+
         // ------------ Dequeue some scripts causing issues on the back-end --------------
         wp_dequeue_script( 'otw-admin-colorpicker' );
         wp_dequeue_script( 'otw-admin-select2' );
@@ -196,32 +255,41 @@ class WD_ASL_Init {
 
         $prereq = 'jquery';
         $js_source = $com_opt['js_source'];
+        $scripts = array();
 
         $load_in_footer = w_isset_def($performance_options['load_in_footer'], 1) == 1 ? true : false;
         $load_mcustom = w_isset_def($com_opt['load_scroll_js'], "yes") == "yes";
+
+        // Load the wp hooks interface
+		wp_enqueue_script( 'wp-hooks' );
 
         if ($js_source == 'nomin' || $js_source == 'nomin-scoped') {
             if ($js_source == "nomin-scoped") {
                 $prereq = "wpdreams-asljquery";
                 wp_register_script('wpdreams-asljquery', ASL_URL . 'js/' . $js_source . '/asljquery.js', array(), ASL_CURR_VER_STRING, $load_in_footer);
                 wp_enqueue_script('wpdreams-asljquery');
+                $scripts[] = ASL_URL . 'js/' . $js_source . '/asljquery.js';
             }
-            wp_register_script('wpdreams-gestures', ASL_URL . 'js/' . $js_source . '/jquery.gestures.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
-            wp_enqueue_script('wpdreams-gestures');
             wp_register_script('wpdreams-highlight', ASL_URL . 'js/' . $js_source . '/jquery.highlight.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-highlight');
+			$scripts[] = ASL_URL . 'js/' . $js_source . '/jquery.highlight.js';
             if ( $load_mcustom ) {
                 wp_register_script('wpdreams-scroll', ASL_URL . 'js/' . $js_source . '/simplebar.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
                 wp_enqueue_script('wpdreams-scroll');
+				$scripts[] = ASL_URL . 'js/' . $js_source . '/simplebar.js';
             }
             wp_register_script('wpdreams-ajaxsearchlite', ASL_URL . 'js/' . $js_source . '/jquery.ajaxsearchlite.js', array($prereq), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-ajaxsearchlite');
+			$scripts[] = ASL_URL . 'js/' . $js_source . '/jquery.ajaxsearchlite.js';
+
             wp_register_script('wpdreams-asl-wrapper', ASL_URL . 'js/' . $js_source . '/asl_wrapper.js', array($prereq, "wpdreams-ajaxsearchlite"), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-asl-wrapper');
+			$scripts[] = ASL_URL . 'js/' . $js_source . '/asl_wrapper.js';
         } else {
             wp_enqueue_script('jquery');
             wp_register_script('wpdreams-ajaxsearchlite', ASL_URL . "js/" . $js_source . "/jquery.ajaxsearchlite.min.js", array(), ASL_CURR_VER_STRING, $load_in_footer);
             wp_enqueue_script('wpdreams-ajaxsearchlite');
+			$scripts[] = ASL_URL . 'js/' . $js_source . '/jquery.ajaxsearchlite.min.js';
         }
 
         $ajax_url = admin_url('admin-ajax.php');
@@ -234,14 +302,7 @@ class WD_ASL_Init {
             $scope = "jQuery";
         }
 
-        // @deprecated
-        wp_localize_script( 'wpdreams-ajaxsearchlite', 'ajaxsearchlite', array(
-            'ajaxurl' => $ajax_url,
-            'backend_ajaxurl' => admin_url( 'admin-ajax.php'),
-            'js_scope' => $scope
-        ));
-
-        wp_localize_script( 'wpdreams-ajaxsearchlite', 'ASL', array(
+        ASL_Helpers::addInlineScript( 'wpdreams-ajaxsearchlite', 'ASL', array(
             'ajaxurl' => $ajax_url,
             'backend_ajaxurl' => admin_url( 'admin-ajax.php'),
             'js_scope' => $scope,
@@ -249,6 +310,11 @@ class WD_ASL_Init {
             'scrollbar' => $load_mcustom,
             'js_retain_popstate' => $com_opt['js_retain_popstate'],
             'version' => ASL_CURRENT_VERSION,
+			'min_script_src' => $scripts,
+			'highlight' => array(
+				'enabled' => $single_highlight,
+				'data' => $single_highlight_arr
+			),
             'fix_duplicates' => $com_opt['js_fix_duplicates'],
             'analytics' => array(
                 'method' => $analytics['analytics'],
@@ -306,7 +372,7 @@ class WD_ASL_Init {
                     )
                 )
             )
-        ));
+        ), 'before', true);
 
     }
 

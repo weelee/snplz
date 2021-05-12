@@ -29,9 +29,3 @@
     $params[$o->getName()] = $o->getData();
     ?>
 </div>
-<div class="item">
-    <?php
-    $o = new wpdreamsTextarea("kw_exceptions", "Keyword exceptions (comma separated)", $sd['kw_exceptions']);
-    $params[$o->getName()] = $o->getData();
-    ?>
-</div>

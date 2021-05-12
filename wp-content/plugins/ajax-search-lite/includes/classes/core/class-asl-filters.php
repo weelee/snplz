@@ -77,7 +77,13 @@ if ( !class_exists("WD_ASL_Filters") ) {
                 "handler" => array("EtcFixes", "fixOxygenEditorJS"),
                 "priority"    => 999,
                 "args"  => 1
-            )
+            ),
+			array(
+				"filter" => "rocket_exclude_defer_js",
+				"handler" => array("EtcFixes", "wp_rocket_exclude_defer_js"),
+				"priority"    => 999,
+				"args"  => 1
+			)
         );
 
         /**

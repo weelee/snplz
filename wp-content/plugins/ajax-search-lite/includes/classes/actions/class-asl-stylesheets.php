@@ -84,6 +84,8 @@ if (!class_exists("WD_ASL_StyleSheets_Action")) {
             div[id*='ajaxsearchliteres'].wpdreams_asl_results .results div.asl_image {
                 width: ". $asl_options['image_width'] . "px;
                 height: " . $asl_options['image_height'] . "px;
+                background-size: ".$asl_options['image_display_mode'].";
+                background-repeat: no-repeat;
             }
             div.asl_r .results {
                 max-height: ". $asl_options['v_res_max_height'] .";
@@ -131,6 +133,55 @@ if (!class_exists("WD_ASL_StyleSheets_Action")) {
                 div.asl_m.asl_w .probox {border: none !important;}
                 ";
             }
+
+			if ( $asl_options['results_bg_override'] == 1 ) {
+				self::$inline_css .= "
+                .asl_r.asl_w {
+                    background-color: ".$asl_options['results_bg_override_color']." !important;
+                    background-image: none !important;
+                    -webkit-background-image: none !important;
+                    -ms-background-image: none !important;
+                }
+                ";
+			}
+			if ( $asl_options['results_item_bg_override'] == 1 ) {
+				self::$inline_css .= "
+                .asl_r.asl_w .item {
+                    background-color: ".$asl_options['results_item_bg_override_color']." !important;
+                    background-image: none !important;
+                    -webkit-background-image: none !important;
+                    -ms-background-image: none !important;
+                }
+                ";
+			}
+			if ( $asl_options['results_override_border'] == 1 ) {
+				self::$inline_css .= "
+                div.asl_r.asl_w {
+                    ".str_replace(';', ' !important;', $asl_options['results_override_border_style'])."
+                    box-shadow: none !important;
+                }
+                ";
+			}
+
+			if ( $asl_options['settings_bg_override'] == 1 ) {
+				self::$inline_css .= "
+                .asl_s.asl_w {
+                    background-color: ".$asl_options['settings_bg_override_color']." !important;
+                    background-image: none !important;
+                    -webkit-background-image: none !important;
+                    -ms-background-image: none !important;
+                }
+                ";
+			}
+			if ( $asl_options['settings_override_border'] == 1 ) {
+				self::$inline_css .= "
+                div.asl_s.asl_w {
+                    ".str_replace(';', ' !important;', $asl_options['settings_override_border_style'])."
+                    box-shadow: none !important;
+                }
+                ";
+			}
+
             if ( intval($asl_options['v_res_column_count']) > 1 ) {
                 // Columns specific
                 self::$inline_css .= "
@@ -194,6 +245,14 @@ if (!class_exists("WD_ASL_StyleSheets_Action")) {
                 ";
             }
 
+			if ( $asl_options['single_highlight'] == 1 ) {
+				self::$inline_css .= "body span.asl_single_highlighted {
+                            display: inline !important;
+                            color: ".$asl_options['single_highlightcolor']." !important;
+                            background-color: ".$asl_options['single_highlightbgcolor']." !important;
+                        }";
+			}
+
             if ( $asl_options['custom_css'] != '' && base64_decode($asl_options['custom_css'], true) == true ) {
                 self::$inline_css .= ' ' . stripcslashes( base64_decode($asl_options['custom_css']) );
             }
@@ -206,9 +265,7 @@ if (!class_exists("WD_ASL_StyleSheets_Action")) {
             if (self::$inline_css != "") {
                 ?>
                 <style type="text/css">
-                    <!--
                     <?php echo self::$inline_css; ?>
-                    -->
                 </style>
                 <?php
             }

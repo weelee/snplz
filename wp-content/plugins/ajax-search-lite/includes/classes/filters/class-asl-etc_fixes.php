@@ -44,6 +44,25 @@ if (!class_exists("WD_ASL_EtcFixes_Filter")) {
             return false;
         }
 
+
+		/**
+		 * Exclude all plugin frontend scripts from WP Rocket defer cache to prevent scope issues
+		 *
+		 * @param $exclude_defer_js
+		 * @return array
+		 */
+		function wp_rocket_exclude_defer_js($exclude_defer_js ) {
+        	if ( is_array($exclude_defer_js) ) {
+				$exclude = array(
+					'/ajax-search-lite/js/',
+					'/ajax-search-lite/js/*'
+				);
+				return array_merge($exclude_defer_js, $exclude);
+			} else {
+        		return $exclude_defer_js;
+			}
+		}
+
         // ------------------------------------------------------------
         //   ---------------- SINGLETON SPECIFIC --------------------
         // ------------------------------------------------------------

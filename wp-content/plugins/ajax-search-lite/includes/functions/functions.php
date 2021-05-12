@@ -8,6 +8,36 @@ if (!function_exists("w_isset_def")) {
     }
 }
 
+if (!function_exists('wpd_is_wp_version')) {
+	function wpd_is_wp_version($operator = '>', $version = '4.5') {
+		global $wp_version;
+
+		return version_compare($wp_version, $version, $operator);
+	}
+}
+
+if (!function_exists('wpd_is_wp_older')) {
+	function wpd_is_wp_older($version = '4.5') {
+		return wpd_is_wp_version('<', $version);
+	}
+}
+
+if (!function_exists('wpd_is_wp_newer')) {
+	function wpd_is_wp_newer($version = '4.5') {
+		return wpd_is_wp_version('>', $version);
+	}
+}
+
+if ( !function_exists('wpd_get_terms') ) {
+	function wpd_get_terms($args = array()) {
+		if ( wpd_is_wp_older('4.5') ) {
+			return get_terms($args['taxonomy'], $args);
+		} else {
+			return get_terms($args);
+		}
+	}
+}
+
 if (!function_exists("wpdreams_setval_or_getoption")) {
     function wpdreams_setval_or_getoption($options, $key, $def_key)
     {
@@ -429,6 +459,25 @@ if (!function_exists('asl_icl_t')) {
     }
 }
 
+if ( !function_exists('wd_strip_tags_ws') ) {
+	/**
+	 * Strips tags, but replaces them with whitespace
+	 *
+	 * @param string $string
+	 * @param string $allowable_tags
+	 * @return string
+	 * @link https://stackoverflow.com/a/38200395
+	 */
+	function wd_strip_tags_ws($string, $allowable_tags = '') {
+		$string = str_replace('<', ' <', $string);
+		$string = strip_tags($string, $allowable_tags);
+		$string = str_replace('  ', ' ', $string);
+		$string = trim($string);
+
+		return $string;
+	}
+}
+
 if (!function_exists("wd_closetags")) {
 	/**
 	 * Close unclosed HTML tags
@@ -526,6 +575,32 @@ if (!function_exists("wd_in_array_r")) {
   
       return false;
   }
+}
+
+if (!function_exists("wd_array_to_string")) {
+	/**
+	 * Converts a multi-depth array elements into one string, elements separated by space.
+	 *
+	 * @param $arr
+	 * @param int $level
+	 *
+	 * @return string
+	 */
+	function wd_array_to_string($arr, $level = 0) {
+		$str = "";
+		if (is_array($arr)) {
+			foreach ($arr as $sub_arr) {
+				$str .= wd_array_to_string($sub_arr, $level + 1);
+			}
+		} else {
+			$str = " " . $arr;
+		}
+		if ($level == 0) {
+			$str = trim($str);
+		}
+
+		return $str;
+	}
 }
 
 if (!function_exists("wd_substr_at_word")) {

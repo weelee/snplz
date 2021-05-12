@@ -3,7 +3,7 @@
 Plugin Name: Ajax Search Lite
 Plugin URI: http://wp-dreams.com
 Description: The lite version of the most powerful ajax powered search engine for WordPress.
-Version: 4.8.6
+Version: 4.9.3
 Author: Ernest Marcinko
 Author URI: http://wp-dreams.com
 Text Domain: ajax-search-lite
@@ -19,14 +19,15 @@ define('ASL_INCLUDES_PATH', plugin_dir_path(__FILE__)."/includes/");
 define('ASL_CLASSES_PATH', plugin_dir_path(__FILE__)."/includes/classes/");
 define('ASL_FUNCTIONS_PATH', plugin_dir_path(__FILE__)."/includes/functions/");
 define('ASL_DIR', 'ajax-search-lite');
+define('ASL_SITE_IS_PROBABLY_SSL', strpos(home_url('/'), 'https://') !== false || strpos(plugin_dir_url(__FILE__), 'https://') !== false);
 define(
-    'ASL_URL',
-    strpos(home_url('/'), 'https://') !== false || strpos(plugin_dir_url(__FILE__), 'https://') !== false ?
-    str_replace('http://', 'https://', plugin_dir_url(__FILE__)) : plugin_dir_url(__FILE__)
+	'ASL_URL',
+	ASL_SITE_IS_PROBABLY_SSL ?
+		str_replace('http://', 'https://', plugin_dir_url(__FILE__)) : plugin_dir_url(__FILE__)
 );
 define('ASL_URL_NP',  str_replace(array("http://", "https://"), "//", plugin_dir_url(__FILE__)));
-define('ASL_CURRENT_VERSION', 4743);
-define('ASL_CURR_VER_STRING', "4.8.6");
+define('ASL_CURRENT_VERSION', 4748);
+define('ASL_CURR_VER_STRING', "4.9.3");
 define('ASL_DEBUG', 0);
 define('ASL_DEMO', get_option('wd_asl_demo', 0) );
 

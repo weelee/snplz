@@ -290,6 +290,9 @@ endforeach;
 											<a href="/gift-vouchers">Gift Vouchers</a>
 										</li>
 										<li class="my-1">
+											<a href="/about/amenities-services/">Car Park</a>
+ 										</li>
+										<li class="my-1">
 											<a href="/about/amenities-services/">Amenities &amp; Services</a>
 										</li>
 									</ul>

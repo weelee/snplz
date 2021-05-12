@@ -225,10 +225,11 @@ Generic classes
   display:none;
 }
 #wpdreams legend {
-  font-size:1.22em;
-  color:#444;
-  font-weight: 700;
-  margin: 0;
+    font-size:1.22em;
+    color:#444;
+    font-weight: 700;
+    margin: 0 0 0 11px;
+    position: relative;
 }
 #wpdreams hr {
   color:#eee;
@@ -289,6 +290,12 @@ Generic classes
 #wpdreams input.threedigit {
   width: 45px;
 }
+
+#wpdreams .wd-primary-order input,
+#wpdreams .wd-secondary-order input {
+    width: 120px !important;
+}
+
 #wpdreams select {
   padding:2px;
 }
@@ -532,6 +539,24 @@ Generic classes
   height:150px;
   line-height:100%;
 }
+
+#wpdreams textarea.wd_textarea_expandable {
+    height: auto;
+    overflow-: hidden;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 16px;
+    max-height: 120px; /* optional, but recommended */
+    min-height: 31px;
+}
+
+#wpdreams label.wd_textarea_expandable {
+    vertical-align: top;
+    padding: 6px 0;
+    display: inline-block;
+}
+
 #wpdreams input:hover,#wpdreams textarea:hover,#wpdreams input:focus,#wpdreams textarea:focus {
   border-color:#C9C9C9;
   -webkit-box-shadow:rgba(0,0,0,0.15) 0px 0px 8px;
@@ -843,11 +868,47 @@ input[type=button].wd_button:active,
 }
 
 #wpdreams fieldset fieldset legend {
-  color: #333;
+    color: #333;
 }
 
 #wpdreams fieldset fieldset fieldset legend {
   color: #666;
+}
+
+#wpdreams .asl_legend_docs {
+    display: flex;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    opacity: 0;
+    transition: opacity .2s;
+    background: white;
+}
+
+#wpdreams fieldset legend .asl_legend_docs {
+    top: 2px;
+    left: 100%;
+}
+
+#wpdreams .asl_legend_docs a {
+    margin: 0 0 0 8px;
+    white-space: nowrap;
+}
+
+#wpdreams div[tabid] {
+    position: relative;
+}
+
+#wpdreams div[tabid]:hover .asl_legend_docs,
+#wpdreams fieldset fieldset:hover legend .asl_legend_docs {
+    opacity: 1;
+}
+
+#wpdreams .asl_legend_docs span.fa {
+    color: #8143b9;
+    outline: none;
+    margin: 0 6px 0 0;
+    font-size: 14px;
 }
 
 #wpdreams .wpdreamsanimationselect + span {

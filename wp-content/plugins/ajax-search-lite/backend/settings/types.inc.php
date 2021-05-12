@@ -32,6 +32,7 @@ include('class/text.class.php');
 include('class/textsmall.class.php');
 include('class/textarea.class.php');
 include('class/textarea-isparam.class.php');
+include('class/textarea-expandable.class.php');
 include('class/upload.class.php');
 include('class/yesno.class.php');
 include('class/wd_cf_search_callback.class.php');
@@ -69,6 +70,11 @@ if (!function_exists("admin_scriptsV04")) {
             'thickbox'
         ), ASL_CURR_VER_STRING, true);
         wp_enqueue_script('wpdreams-upload');
+
+		wp_register_script('wpd-textarea-autosize', ASL_URL_NP . 'backend/settings/assets/textarea-autosize/jquery.textarea-autosize.js', array(
+			'jquery'
+		), ASL_CURR_VER_STRING, true);
+		wp_enqueue_script('wpd-textarea-autosize');
 
         wp_register_script('wpdreams-misc', ASL_URL_NP . 'backend/settings/assets/misc.js', array(
             'jquery'

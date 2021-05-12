@@ -78,6 +78,7 @@ function asl_do_init_options() {
         'load_google_fonts' => 1,
         'old_browser_compatibility' => 1,
         // DB
+        'query_soft_check' => 0,
         'use_acf_getfield' => 0,
         'db_force_case' => 'none',
         'db_force_unicode' => 0,
@@ -93,13 +94,14 @@ function asl_do_init_options() {
         'override_search_form' => 0,
         'override_woo_search_form' => 0,
         'keyword_logic' => "and",
+		'mob_auto_focus_menu_selector' => '#menu-toggle',
         'trigger_on_facet_change' => 1,
         'redirect_click_to' => 'results_page',
         'redirect_enter_to' => 'results_page',
         'click_action_location' => 'same',
         'return_action_location' => 'same',
         'custom_redirect_url' => '?s={phrase}',
-        'results_per_page' => 10,
+        'results_per_page' => 'auto',
         'triggerontype' => 1,
         'customtypes' => array('post', 'page'),
         'searchintitle' => 1,
@@ -125,28 +127,19 @@ function asl_do_init_options() {
 
         'orderby_primary' => 'relevance DESC',
         'orderby_secondary' => 'date DESC',
+		'orderby_primary_cf' => '',
+		'orderby_secondary_cf' => '',
+		'orderby_primary_cf_type' => 'numeric',
+		'orderby_secondary_cf_type' => 'numeric',
 
     // General/Image
         'show_images' => 1,
-        'image_transparency' => 1,
-        'image_bg_color' => "#FFFFFF",
         'image_width' => 70,
         'image_height' => 70,
         'image_parser_image_number' => 1,
-
-        'image_crop_location' => 'c',
-        'image_crop_location_selects' => array(
-            array('option' => 'In the center', 'value' => 'c'),
-            array('option' => 'Align top', 'value' => 't'),
-            array('option' => 'Align top right', 'value' => 'tr'),
-            array('option' => 'Align top left', 'value' => 'tl'),
-            array('option' => 'Align bottom', 'value' => 'b'),
-            array('option' => 'Align bottom right', 'value' => 'br'),
-            array('option' => 'Align bottom left', 'value' => 'bl'),
-            array('option' => 'Align left', 'value' => 'l'),
-            array('option' => 'Align right', 'value' => 'r')
-        ),
-
+        'image_parser_exclude_filenames' => '',
+		'image_display_mode' => 'cover',
+		'image_apply_content_filter' => 0,
         'image_sources' => array(
             array('option' => 'Featured image', 'value' => 'featured'),
             array('option' => 'Post Content', 'value' => 'content'),
@@ -162,7 +155,6 @@ function asl_do_init_options() {
         'image_source3' => 'excerpt',
         'image_source4' => 'custom',
         'image_source5' => 'default',
-
         'image_default' => ASL_URL . "img/default.jpg",
         'image_source_featured' => 'original',
         'image_custom_field' => '',
@@ -172,8 +164,6 @@ function asl_do_init_options() {
         /* Frontend search settings Options */
         'show_frontend_search_settings' => 0,
         'showexactmatches' => 1,
-        'showsearchinposts' => 1,
-        'showsearchinpages' => 1,
         'showsearchintitle' => 1,
         'showsearchincontent' => 1,
         'showcustomtypes' => '',
@@ -184,8 +174,6 @@ function asl_do_init_options() {
         'showsearchinbpforums' => 0,
 
         'exactmatchestext' => "Exact matches only",
-        'searchinpoststext' => "Search in posts",
-        'searchinpagestext' => "Search in pages",
         'searchintitletext' => "Search in title",
         'searchincontenttext' => "Search in content",
         'searchincommentstext' => "Search in comments",
@@ -218,6 +206,19 @@ function asl_do_init_options() {
         'override_icon_color' => '#000000',
         'override_border' => 0,
         'override_border_style' => 'border:1px none rgb(0, 0, 0);border-radius:0px 0px 0px 0px;',
+
+		'results_bg_override' => 0,
+		'results_bg_override_color' => '#FFFFFF',
+		'results_item_bg_override' => 0,
+		'results_item_bg_override_color' => '#FFFFFF',
+		'results_override_border' => 0,
+		'results_override_border_style' => 'border:1px none rgb(0, 0, 0);border-radius:0px 0px 0px 0px;',
+
+		'settings_bg_override' => 0,
+		'settings_bg_override_color' => '#FFFFFF',
+		'settings_override_border' => 0,
+		'settings_override_border_style' => 'border:1px none rgb(0, 0, 0);border-radius:0px 0px 0px 0px;',
+
         // Results Layout
         'resultstype_def' => array(
             array('option' => 'Vertical Results', 'value' => 'vertical'),
@@ -252,13 +253,23 @@ function asl_do_init_options() {
         'showdate' => 0,
         'showdescription' => 1,
         'descriptionlength' => 100,
-        'description_context' => 0,
+		'description_context' => 0,
+		'description_context_depth' => 10000,
         'noresultstext' => "No results!",
         'didyoumeantext' => "Did you mean:",
         'kw_highlight' => 0,
         'kw_highlight_whole_words' => 1,
         'highlight_color' => "#d9312b",
         'highlight_bg_color' => "#eee",
+
+		'single_highlight' => 0,
+		'single_highlightwholewords' => 1,
+		'single_highlightcolor' => "#d9312b",
+		'single_highlightbgcolor' => "#eee",
+		'single_highlight_scroll' => 0,
+		'single_highlight_offset' => 0,
+		'single_highlight_selector' => "#content",
+
         'custom_css' => "",
 
         // General/Autocomplete/KW suggestions
@@ -268,7 +279,6 @@ function asl_do_init_options() {
         'kw_length' => 60,
         'kw_count' => 10,
         'kw_google_lang' => "en",
-        'kw_exceptions' => "",
 
         /* Advanced Options */
         'shortcode_op' => 'remove',
@@ -278,10 +288,16 @@ function asl_do_init_options() {
         'pageswithcategories' => 0,
 
 
-        'titlefield' => 0,
-        'titlefield_cf' => '',
-        'descriptionfield' => 0,
-        'descriptionfield_cf' => '',
+        'primary_titlefield' => 0,
+        'primary_titlefield_cf' => '',
+        'primary_descriptionfield' => 0,
+        'primary_descriptionfield_cf' => '',
+		'secondary_titlefield' => -1,
+		'secondary_titlefield_cf' => '',
+		'secondary_descriptionfield' => -1,
+		'secondary_descriptionfield_cf' => '',
+		'advtitlefield' => '{titlefield}',
+		'advdescriptionfield' => '{descriptionfield}',
 
         'woo_exclude_outofstock' => 0,
         'exclude_woo_hidden' => 1,
@@ -291,7 +307,10 @@ function asl_do_init_options() {
         //'exclude_term_ids' => '',
 
         'wpml_compatibility' => 1,
-        'polylang_compatibility' => 1
+        'polylang_compatibility' => 1,
+
+		'kw_exceptions' => '',
+		'kw_exceptions_e' => ''
     );
 }
 

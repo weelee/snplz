@@ -14,7 +14,7 @@
         <?php do_action('asl_layout_in_magnifier', $id); ?>
         <div class='innericon'>
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                <path id="magnifier-2-icon" d="M460.355,421.59L353.844,315.078c20.041-27.553,31.885-61.437,31.885-98.037
+                <path d="M460.355,421.59L353.844,315.078c20.041-27.553,31.885-61.437,31.885-98.037
                     C385.729,124.934,310.793,50,218.686,50C126.58,50,51.645,124.934,51.645,217.041c0,92.106,74.936,167.041,167.041,167.041
                     c34.912,0,67.352-10.773,94.184-29.158L419.945,462L460.355,421.59z M100.631,217.041c0-65.096,52.959-118.056,118.055-118.056
                     c65.098,0,118.057,52.959,118.057,118.056c0,65.096-52.959,118.056-118.057,118.056C153.59,335.097,100.631,282.137,100.631,217.041
@@ -31,7 +31,7 @@
         <?php do_action('asl_layout_in_settings', $id); ?>
         <div class='innericon'>
             <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                <polygon id="arrow-25-icon" transform = "rotate(90 256 256)" points="142.332,104.886 197.48,50 402.5,256 197.48,462 142.332,407.113 292.727,256 "/>
+                <polygon transform = "rotate(90 256 256)" points="142.332,104.886 197.48,50 402.5,256 197.48,462 142.332,407.113 292.727,256 "/>
             </svg>
         </div>
     </div>
@@ -44,7 +44,6 @@
         <form autocomplete="off" aria-label='Ajax search form'>
             <input aria-label='Search input' type='search' class='orig' name='phrase' placeholder='<?php echo asl_icl_t( "Search bar placeholder text", w_isset_def($style['defaultsearchtext'], '') ); ?>' value='<?php echo apply_filters('asl_print_search_query', get_search_query()); ?>' autocomplete="off"/>
             <input aria-label='Autocomplete input, do not use this' type='text' class='autocomplete' name='phrase' value='' autocomplete="off"/>
-            <span class='loading'></span>
             <input type='submit' value="Start search" style='width:0; height: 0; visibility: hidden;'>
         </form>
     </div>
@@ -66,8 +65,7 @@
                  y="0px"
                  width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512"
                  xml:space="preserve">
-            <polygon id="x-mark-icon"
-                     points="438.393,374.595 319.757,255.977 438.378,137.348 374.595,73.607 255.995,192.225 137.375,73.622 73.607,137.352 192.246,255.983 73.622,374.625 137.352,438.393 256.002,319.734 374.652,438.378 "/>
+            <polygon points="438.393,374.595 319.757,255.977 438.378,137.348 374.595,73.607 255.995,192.225 137.375,73.622 73.607,137.352 192.246,255.983 73.622,374.625 137.352,438.393 256.002,319.734 374.652,438.378 "/>
         </svg>
         </div>
     <?php endif; ?>
@@ -114,35 +112,36 @@ if ( function_exists('qtranxf_getLanguage') ) {
         <?php do_action('asl_layout_in_form', $id); ?>
 
         <?php do_action('asl_layout_settings_before_first_item', $id); ?>
+
+		<div class="asl_option_inner hiddend">
+			<input type='hidden' name='qtranslate_lang' id='qtranslate_lang<?php echo $id; ?>'
+				   value='<?php echo $qtr_lg; ?>'/>
+		</div>
+
+		<?php if (defined('ICL_LANGUAGE_CODE')
+			&& ICL_LANGUAGE_CODE != ''
+			&& defined('ICL_SITEPRESS_VERSION')
+		): ?>
+			<div class="asl_option_inner hiddend">
+				<input type='hidden' name='wpml_lang'
+					   value='<?php echo ICL_LANGUAGE_CODE; ?>'/>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( function_exists("pll_current_language") ): ?>
+			<div class="asl_option_inner hiddend">
+				<input type='hidden' name='polylang_lang'
+					   value='<?php echo pll_current_language(); ?>'/>
+			</div>
+		<?php endif; ?>
+
         <fieldset class="asl_sett_scroll">
             <legend style="display: none;">Generic selectors</legend>
-            <div class="asl_option_inner hiddend">
-                <input type='hidden' name='qtranslate_lang' id='qtranslate_lang<?php echo $id; ?>'
-                       value='<?php echo $qtr_lg; ?>'/>
-            </div>
-
-	        <?php if (defined('ICL_LANGUAGE_CODE')
-	                  && ICL_LANGUAGE_CODE != ''
-	                  && defined('ICL_SITEPRESS_VERSION')
-	        ): ?>
-		        <div class="asl_option_inner hiddend">
-			        <input type='hidden' name='wpml_lang'
-			               value='<?php echo ICL_LANGUAGE_CODE; ?>'/>
-		        </div>
-	        <?php endif; ?>
-
-            <?php if ( function_exists("pll_current_language") ): ?>
-                <div class="asl_option_inner hiddend">
-                    <input type='hidden' name='polylang_lang'
-                           value='<?php echo pll_current_language(); ?>'/>
-                </div>
-            <?php endif; ?>
-
             <div class="asl_option<?php echo(($style['showexactmatches'] != 1) ? " hiddend" : ""); ?>">
                 <div class="asl_option_inner">
-                    <input type="checkbox" value="checked" id="set_exactonly<?php echo $id; ?>"
+                    <input type="checkbox" value="exact" id="set_exactonly<?php echo $id; ?>"
                            title="<?php echo asl_icl_t('Exact matches filter', $style['exactmatchestext'], true); ?>"
-                           name="set_exactonly" <?php echo $_checked["set_exactonly"]; ?>/>
+                           name="asl_gen[]" <?php echo $_checked["set_exactonly"]; ?>/>
                     <label for="set_exactonly<?php echo $id; ?>"><?php echo asl_icl_t('Exact matches filter', $style['exactmatchestext'], true); ?></label>
                 </div>
                 <div class="asl_option_label">
@@ -151,9 +150,9 @@ if ( function_exists('qtranxf_getLanguage') ) {
             </div>
             <div class="asl_option<?php echo(($style['showsearchintitle'] != 1) ? " hiddend" : ""); ?>">
                 <div class="asl_option_inner">
-                    <input type="checkbox" value="None" id="set_intitle<?php echo $id; ?>"
+                    <input type="checkbox" value="title" id="set_intitle<?php echo $id; ?>"
                            title="<?php echo asl_icl_t('Search in title filter', $style['searchintitletext'], true); ?>"
-                           name="set_intitle" <?php echo $_checked["set_intitle"]; ?>/>
+                           name="asl_gen[]" <?php echo $_checked["set_intitle"]; ?>/>
                     <label for="set_intitle<?php echo $id; ?>"><?php echo asl_icl_t('Search in title filter', $style['searchintitletext'], true); ?></label>
                 </div>
                 <div class="asl_option_label">
@@ -162,9 +161,9 @@ if ( function_exists('qtranxf_getLanguage') ) {
             </div>
             <div class="asl_option<?php echo(($style['showsearchincontent'] != 1) ? " hiddend" : ""); ?>">
                 <div class="asl_option_inner">
-                    <input type="checkbox" value="None" id="set_incontent<?php echo $id; ?>"
+                    <input type="checkbox" value="content" id="set_incontent<?php echo $id; ?>"
                            title="<?php echo asl_icl_t('Search in content filter', $style['searchincontenttext'], true); ?>"
-                           name="set_incontent" <?php echo $_checked["set_incontent"]; ?>/>
+                           name="asl_gen[]" <?php echo $_checked["set_incontent"]; ?>/>
                     <label for="set_incontent<?php echo $id; ?>"><?php echo asl_icl_t('Search in content filter', $style['searchincontenttext'], true); ?></label>
                 </div>
                 <div class="asl_option_label">
@@ -172,50 +171,26 @@ if ( function_exists('qtranxf_getLanguage') ) {
                 </div>
             </div>
             <div class="asl_option_inner hiddend">
-                <input type="checkbox" value="None" id="set_inexcerpt<?php echo $id; ?>"
+                <input type="checkbox" value="excerpt" id="set_inexcerpt<?php echo $id; ?>"
                        title="Search in excerpt"
-                       name="set_inexcerpt" <?php echo $_checked["set_inexcerpt"]; ?>/>
+                       name="asl_gen[]" <?php echo $_checked["set_inexcerpt"]; ?>/>
                 <label for="set_inexcerpt<?php echo $id; ?>">Search in excerpt</label>
             </div>
-
-            <div class="asl_option<?php echo(($style['showsearchinposts'] != 1) ? " hiddend" : ""); ?>">
-                <div class="asl_option_inner">
-                    <input type="checkbox" value="None" id="set_inposts<?php echo $id; ?>"
-                           title="<?php echo asl_icl_t('Search in posts filter', $style['searchinpoststext'], true); ?>"
-                           name="set_inposts" <?php echo $_checked["set_inposts"]; ?>/>
-                    <label for="set_inposts<?php echo $id; ?>"><?php echo asl_icl_t('Search in posts filter', $style['searchinpoststext'], true); ?></label>
-                </div>
-                <div class="asl_option_label">
-                    <?php echo asl_icl_t('Search in posts filter', $style['searchinpoststext']); ?>
-                </div>
-            </div>
-            <div class="asl_option<?php echo(($style['showsearchinpages'] != 1) ? " hiddend" : ""); ?>">
-                <div class="asl_option_inner">
-                    <input type="checkbox" value="None" id="set_inpages<?php echo $id; ?>"
-                           title="<?php echo asl_icl_t('Search in pages filter', $style['searchinpagestext'], true); ?>"
-                           name="set_inpages" <?php echo $_checked["set_inpages"]; ?>/>
-                    <label for="set_inpages<?php echo $id; ?>"><?php echo asl_icl_t('Search in pages filter', $style['searchinpagestext'], true); ?></label>
-                </div>
-                <div class="asl_option_label">
-                    <?php echo asl_icl_t('Search in pages filter', $style['searchinpagestext']); ?>
-                </div>
-            </div>
+		</fieldset>
+		<fieldset class="asl_sett_scroll">
             <?php
 
-            $types = get_post_types(array(
-                '_builtin' => false
-            ));
             $i = 1;
             if ( !isset($style['customtypes']) || !is_array($style['customtypes']) )
                 $style['customtypes'] = array();
             if (!isset($style['selected-showcustomtypes']) || !is_array($style['selected-showcustomtypes']))
                 $style['selected-showcustomtypes'] = array();
-            $flat_show_customtypes = array('post', 'page');
+            $shown_types = array();
 
             foreach ($style['selected-showcustomtypes'] as $k => $v) {
                 $selected = in_array($v[0], $style['customtypes']);
                 $hidden = "";
-                $flat_show_customtypes[] = $v[0];
+				$shown_types[] = $v[0];
                 ?>
                 <div class="asl_option">
                     <div class="asl_option_inner">
@@ -232,27 +207,24 @@ if ( function_exists('qtranxf_getLanguage') ) {
                 <?php
                 $i++;
             }
+
+			$remaining_types = array_unique( array_diff($style['customtypes'], $shown_types) );
+			foreach ($remaining_types as $k => $v) {
+				?>
+				<div class="asl_option_inner hiddend">
+					<input type="checkbox" value="<?php echo $v; ?>"
+						   id="<?php echo $id; ?>customset_<?php echo $id . $i; ?>"
+						   title="Hidden option, ignore please"
+						   name="customset[]" checked="checked"/>
+					<label for="<?php echo $id; ?>customset_<?php echo $id . $i; ?>">Hidden</label>
+				</div>
+				<div class="asl_option_label hiddend"></div>
+
+				<?php
+				$i++;
+			}
             ?>
         </fieldset>
-        <?php
-        $hidden_types = array();
-        $hidden_types = array_diff($style['customtypes'], $flat_show_customtypes);
-
-        foreach ($hidden_types as $k => $v) {
-            ?>
-            <div class="asl_option_inner hiddend">
-                <input type="checkbox" value="<?php echo $v; ?>"
-                       id="<?php echo $id; ?>customset_<?php echo $id . $i; ?>"
-                       title="Hidden option, ignore please"
-                       name="customset[]" checked="checked"/>
-                <label for="<?php echo $id; ?>customset_<?php echo $id . $i; ?>">Hidden</label>
-            </div>
-            <div class="asl_option_label hiddend"></div>
-
-            <?php
-            $i++;
-        }
-        ?>
         <?php
         /* Category and term filters */
         if ($style['showsearchincategories']) {
@@ -373,12 +345,16 @@ if ( function_exists('qtranxf_getLanguage') ) {
     "defaultImage": "<?php echo w_isset_def($style['image_default'], "")==""?ASL_URL."img/default.jpg":$style['image_default']; ?>",
     "highlight": <?php echo $style['kw_highlight']; ?>,
     "highlightwholewords": <?php echo $style['kw_highlight_whole_words']; ?>,
+	"singleHighlight": <?php echo $style['single_highlight']; ?>,
     "scrollToResults": <?php echo w_isset_def($style['scroll_to_results'], 1); ?>,
     "resultareaclickable": <?php echo ((isset($style['resultareaclickable']) && $style['resultareaclickable']!="")?$style['resultareaclickable']:0); ?>,
     "autocomplete": {
         "enabled" : <?php echo w_isset_def($style['autocomplete'], 1); ?>,
         "lang" : "<?php echo w_isset_def($style['kw_google_lang'], 'en'); ?>"
     },
+	"mobile": {
+		"menu_selector": "<?php echo $style['mob_auto_focus_menu_selector']; ?>"
+	},
     "triggerontype": <?php echo ((isset($style['triggerontype']) && $style['triggerontype']!="")?$style['triggerontype']:1); ?>,
     "trigger_on_click": <?php echo $style['redirect_click_to'] == 'ajax_search' || $style['redirect_click_to'] == 'first_result' ? 1 : 0; ?>,
     "trigger_on_facet_change": <?php echo w_isset_def($style['trigger_on_facet_change'], 0); ?>,

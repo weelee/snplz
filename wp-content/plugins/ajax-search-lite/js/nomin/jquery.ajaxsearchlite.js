@@ -1,5 +1,5 @@
 /*! Ajax Search Lite 4.6 js */
-(function ($) {
+;if ( typeof jQuery != 'undefined' ) {(function ($) {
     var prevState;
     var firstIteration = true;
     var methods = {
@@ -45,7 +45,6 @@
                 itemsPerPage: 6
             };
 
-            $this.firstClick = true;
             $this.post = null;
             $this.postAuto = null;
             $this.cleanUp();
@@ -336,8 +335,8 @@
             }
 
             // Some kind of crazy rev-slider fix
-            $this.n.text.click(function(e){
-                $(this).focus();
+            $this.n.text.on('click', function(e){
+                $(this).trigger('focus');
                 $this.gaEvent('focus');
             });
 
@@ -352,7 +351,7 @@
                 }
             });
 
-            $($this.n.text.parent()).submit(function (e) {
+            $($this.n.text.parent()).on('submit', function (e) {
                 e.preventDefault();
                 if ( isMobile() ) {
                     if ( $this.o.redirect_on_enter ) {
@@ -369,16 +368,10 @@
                 }
             });
 
-            $this.n.text.click(function () {
-                if ($this.firstClick) {
-                    $(this).val('');
-                    $this.firstClick = false;
-                }
-            });
             $this.n.resultsDiv.css({
                 opacity: 0
             });
-            $(document).bind("click touchend", function () {
+            $(document).on("click touchend", function () {
                 $this.hideSettings();
                 if ($this.opened == false || $this.o.closeOnDocClick != 1) return;
                 $this.hideResults();
@@ -387,15 +380,15 @@
                 $this.n.text.val("");
                 $this.n.textAutocomplete.val("");
                 $this.hideResults();
-                $this.n.text.focus();
+                $this.n.text.trigger('focus');
             });
-            $($this.elem).bind("click touchend", function (e) {
+            $($this.elem).on("click touchend", function (e) {
                 e.stopImmediatePropagation();
             });
-            $this.n.resultsDiv.bind("click touchend", function (e) {
+            $this.n.resultsDiv.on("click touchend", function (e) {
                 e.stopImmediatePropagation();
             });
-            $this.n.searchsettings.bind("click touchend", function (e) {
+            $this.n.searchsettings.on("click touchend", function (e) {
                 e.stopImmediatePropagation();
             });
 
@@ -447,7 +440,7 @@
             });
 
             // Prevent zoom on IOS
-            if ( detectIOS() && isMobile() && is_touch_device() ) {
+            if ( detectIOS() && isMobile() ) {
                 if ( parseInt($this.n.text.css('font-size')) < 16 ) {
                     $this.n.text.data('fontSize', $this.n.text.css('font-size')).css('font-size', '16px');
                     $this.n.textAutocomplete.css('font-size', '16px');
@@ -493,7 +486,7 @@
                     $('input[type="checkbox"]', _this).trigger('asl_chbx_change');
                 }, 50);
             });
-            $('div.asl_option label', $this.n.searchsettings).click(function(e){
+            $('div.asl_option label', $this.n.searchsettings).on('click', function(e){
                 e.preventDefault(); // Let the previous handler handle the events, disable this
             });
 
@@ -503,7 +496,33 @@
                    'result_title': $(this).find('a.asl_res_url').text(),
                    'result_url': $(this).find('a.asl_res_url').attr('href')
                 });
+
+                // Results highlight on results page
+                if ( $this.o.singleHighlight == 1 ) {
+                    localStorage.removeItem('asl_phrase_highlight');
+                    if ( asl_unquote_phrase( $this.n.text.val() ) != '' )
+                        localStorage.setItem('asl_phrase_highlight', JSON.stringify({
+                            'phrase': asl_unquote_phrase( $this.n.text.val() ),
+                            'id': $this.o.id
+                        }));
+                }
             });
+
+            // Mobile navigation focus
+            if ( isMobile() && $this.o.mobile.menu_selector != '' ) {
+                $($this.o.mobile.menu_selector).on('touchend', function(){
+                    var _this = this;
+                    setTimeout(function () {
+                        var $input = $(_this).find('input.orig');
+                        $input = $input.length == 0 ? $(_this).next().find('input.orig') : $input;
+                        $input = $input.length == 0 ? $(_this).parent().find('input.orig') : $input;
+                        $input = $input.length == 0 ? $this.n.text : $input;
+                        if ( $this.n.container.is(':visible') ) {
+                            $input.get(0).focus();
+                        }
+                    }, 300);
+                });
+            }
         },
 
         initNavigationEvent: function () {
@@ -521,7 +540,7 @@
                 }
             );
 
-            $(document).keydown(function (e) {
+            $(document).on('keydown', function (e) {
 
                 if (window.event) {
                     var keycode = window.event.keyCode;
@@ -625,7 +644,7 @@
                 }
             });
 
-            $this.n.promagnifier.add($this.n.text).bind('click input', function (e) {
+            $this.n.promagnifier.add($this.n.text).on('click input', function (e) {
                 if (window.event) {
                     $this.keycode = window.event.keyCode;
                     $this.ktype = window.event.type;
@@ -781,6 +800,11 @@
                 var url = $this.o.redirect_url.replace('{phrase}', asl_nice_phrase($this.n.text.val()));
             }
 
+            // Is this an URL like xy.com/?x=y
+            if ( $this.o.homeurl.indexOf('?') > 1 && url.indexOf('?') === 0 ) {
+                url = url.replace('?', '&');
+            }
+
             if ( $this.o.overridewpdefault ) {
                 if ( $this.o.override_method == "post") {
                     asl_submit_to_url($this.o.homeurl + url, 'post', {
@@ -788,7 +812,7 @@
                         p_asl_data: $('form', $this.n.searchsettings).serialize()
                     }, _loc);
                 } else {
-                    var _url = $this.o.homeurl + url + "&asl_active=1&p_asid=" + $this.o.id + "&p_asl_data=" + Base64.encode($('form', $this.n.searchsettings).serialize());
+                    var _url = $this.o.homeurl + url + "&asl_active=1&p_asid=" + $this.o.id + "&p_asl_data=1&" + $('form', $this.n.searchsettings).serialize();
                     if ( _loc == 'same' )
                         location.href = _url;
                     else
@@ -820,8 +844,8 @@
             var $this = this;
             var tt;
 
-            if ($this.o.autocomplete.enabled == 1 && !isMobile()) {
-                $this.n.text.keyup(function (e) {
+            if ( $this.o.autocomplete.enabled == 1 && !isMobile() ) {
+                $this.n.text.on('keyup', function (e) {
                     if (window.event) {
                         $this.keycode = window.event.keyCode;
                         $this.ktype = window.event.type;
@@ -905,6 +929,8 @@
                 options: $('form', $this.n.searchsettings).serialize()
             };
 
+            data = apply_filters('asl_search_data', data);
+
             if ( JSON.stringify(data) === JSON.stringify($this.lastSearchData) ) {
                 if ( !$this.resultsOpened )
                     $this.showResults();
@@ -923,14 +949,14 @@
                 response = response.replace(/^\s*[\r\n]/gm, "");
                 response = response.match(/!!ASLSTART!!(.*[\s\S]*)!!ASLEND!!/)[1];
 
-                // bye bye JSON
+                response = apply_filters('asl_search_html', response);
 
                 $this.n.resdrg.html("");
                 $this.n.resdrg.html(response);
 
-                $(".asl_keyword", $this.n.resdrg).bind('click', function () {
+                $(".asl_keyword", $this.n.resdrg).on('click', function () {
                     $this.n.text.val($(this).html());
-                    $('input.orig', $this.n.container).val($(this).html()).keydown();
+                    $('input.orig', $this.n.container).val($(this).html()).trigger('keydown');
                     $('form', $this.n.container).trigger('submit', 'ajax');
                     $this.search();
                 });
@@ -980,7 +1006,7 @@
                                         p_asl_data: $('form', $this.n.searchsettings).serialize()
                                     });
                                 } else {
-                                    location.href = $this.o.homeurl + url + "&asl_active=1&p_asid=" + $this.o.id + "&p_asl_data=" + Base64.encode($('form', $this.n.searchsettings).serialize());
+                                    location.href = $this.o.homeurl + url + "&asl_active=1&p_asid=" + $this.o.id + "&p_asl_data=1&" + $('form', $this.n.searchsettings).serialize()
                                 }
                             } else {
                                 asl_submit_to_url($this.o.homeurl + url, 'post', {
@@ -1237,7 +1263,7 @@
                     "visibility": "visible",
                     "display": "block",
                     "opacity": 1,
-                    "animation-duration": animDur
+                    "animation-duration": animDur + 'ms'
                 },
                 "hideClass": "asl_an_fadeOutDrop",
                 "hideCSS": {
@@ -1264,7 +1290,7 @@
                     "visibility": "visible",
                     "display": "block",
                     "opacity": 1,
-                    "animation-duration": animDur
+                    "animation-duration": animDur  + 'ms'
                 },
                 "hideClass": "asl_an_fadeOutDrop",
                 "hideCSS": {
@@ -1435,8 +1461,12 @@
         }
     };
 
-    function is_touch_device() {
-        return !!("ontouchstart" in window) ? 1 : 0;
+    function apply_filters() {
+        if ( typeof wp != 'undefined' && typeof wp.hooks != 'undefined' && typeof wp.hooks.applyFilters != 'undefined' ) {
+            return wp.hooks.applyFilters.apply(null, arguments);
+        } else {
+            return typeof arguments[1] != 'undefined' ? arguments[1] : false;
+        }
     }
 
     /* Mobile detection - Touch desktop device safe! */
@@ -1456,8 +1486,8 @@
                 if (this.name && !this.disabled && (this.checked
                     || /select|textarea/i.test(this.nodeName)
                     || /text/i.test(this.type)) &&
-                    !$(this).hasClass('asp_datepicker_field') &&
-                    !$(this).hasClass('asp_datepicker')
+                    !$(this).hasClass('asl_datepicker_field') &&
+                    !$(this).hasClass('asl_datepicker')
                 ) {
                     if(data[this.name] == undefined){
                         data[this.name] = [];
@@ -1501,6 +1531,10 @@
         return encodeURIComponent(s).replace(/\%20/g, '+');
     }
 
+    function asl_unquote_phrase(s) {
+        return s.replace(/"|'/g, '');
+    }
+
     function asl_submit_to_url(action, method, input, target) {
         'use strict';
         var form;
@@ -1520,7 +1554,7 @@
         }
         if ( typeof (target) != 'undefined' && target == 'new')
             form.attr('target', '_blank');
-        form.appendTo('body').submit();
+        form.appendTo('body').trigger('submit');
     }
 
     function open_in_new_tab(url) {
@@ -1727,4 +1761,4 @@
         }
 
     }
-})(jQuery);
+})(jQuery);}
